@@ -1094,7 +1094,15 @@ def _es_titulo_basura(texto):
 _RE_LINEA_ETIQUETA = re.compile(
     r"^(?:\W)*"
     r"(?:cup[oó]n|c[oó]digo|code|calificaci[oó]n|precio|aportes|ir\s+a|"
-    r"compra(?:r)?(?:\s+aqu[ií])?|ver\s+oferta|enlace|agregar\s+cup[oó]n|"
+    r"compra(?:r)?(?:\s+aqu[ií])?|ver\s+oferta|enlace|"
+    # Instrucciones de cupón de Clubgratis: "Agrega 3 al carrito",
+    # "Agregas 2 unidades", "Agregar algún Producto para completar los 60
+    # dólares". No son el nombre del producto; el nombre viene en la línea
+    # siguiente. Antes se publicaba "Producto: Agrega dos al carrito".
+    r"agreg(?:a|as|ar)\b|pille\s+este\s+combo|"
+    # Precio con cupón pegado (Clubgratis: "40.27 con bancolblack"): es la
+    # línea del precio, no el nombre del producto.
+    r"\d+(?:[.,]\d+)?\s+(?:con|por)\s+\w+|"
     r"la\s+oferta\s+puede|oferta\s+puede\s+expirar|unete|únete|"
     # Líneas de envío (ofertU: "🚚 ¡Envío Prime!", "🚚 ¡Elegible para envío
     # gratis!") -- son estado del envío, nunca el nombre del producto.
@@ -1138,6 +1146,10 @@ def _limpiar_candidata(texto_bruto):
     # no el nombre de un producto -- un nombre real tiene espacios o
     # mayúsculas y minúsculas mezcladas.
     if " " not in limpia and limpia.isupper():
+        return None
+    # Instrucción de cupón suelta (Clubgratis: "3 unidades", "3 cupones"):
+    # no es el producto, aunque no traiga el "Agrega" delante.
+    if re.match(r"^\d+\s+(?:unidades?|cupones?)$", limpia, re.IGNORECASE):
         return None
     # Los canales traen títulos algo largos (p.ej. televisores): se respeta
     # casi todo (160) y solo se corta en palabra para no dejar el final a
