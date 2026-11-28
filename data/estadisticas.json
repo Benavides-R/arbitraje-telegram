@@ -15,7 +15,7 @@
     "captcha": 5839,
     "navegador_tras_captcha": 300,
     "asin": 855,
-    "api_creators": 6480
+    "api_creators": 6487
   },
   "tiempo_navegador": {
     "segundos": 23151.7,
@@ -24,9 +24,9 @@
   "auto_publicadas": {
     "ReviuDescuentos": 986,
     "ofertu": 193,
-    "ElPromoHunter": 1459,
+    "ElPromoHunter": 1462,
     "Clubgratis": 240,
-    "Manual": 39,
-    "DescuentosTech": 25
+    "Manual": 41,
+    "DescuentosTech": 28
   }
 }
