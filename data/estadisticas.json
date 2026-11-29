@@ -4,19 +4,19 @@
   "imagenes_origen": {
     "fallo": 237,
     "navegador": 607,
-    "html": 2674,
-    "captcha": 5851,
+    "html": 2675,
+    "captcha": 5855,
     "navegador_tras_captcha": 300,
     "asin": 860,
-    "api_creators": 6947
+    "api_creators": 6954
   },
   "tiempo_navegador": {
-    "segundos": 23220.5,
-    "intentos": 6890
+    "segundos": 23233.5,
+    "intentos": 6894
   },
   "auto_publicadas": {
     "ElPromoHunter": 23,
-    "ReviuDescuentos": 1,
+    "ReviuDescuentos": 7,
     "Clubgratis": 1
   }
 }
