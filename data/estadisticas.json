@@ -5,18 +5,18 @@
     "fallo": 238,
     "navegador": 607,
     "html": 2675,
-    "captcha": 5855,
+    "captcha": 5856,
     "navegador_tras_captcha": 300,
     "asin": 860,
-    "api_creators": 6966
+    "api_creators": 6978
   },
   "tiempo_navegador": {
-    "segundos": 23236.7,
-    "intentos": 6895
+    "segundos": 23239.8,
+    "intentos": 6896
   },
   "auto_publicadas": {
     "ElPromoHunter": 23,
-    "ReviuDescuentos": 16,
+    "ReviuDescuentos": 26,
     "Clubgratis": 1
   }
 }
