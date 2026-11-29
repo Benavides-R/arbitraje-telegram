@@ -5,16 +5,17 @@
     "fallo": 237,
     "navegador": 607,
     "html": 2674,
-    "captcha": 5849,
+    "captcha": 5851,
     "navegador_tras_captcha": 300,
     "asin": 860,
-    "api_creators": 6942
+    "api_creators": 6944
   },
   "tiempo_navegador": {
-    "segundos": 23214.1,
-    "intentos": 6888
+    "segundos": 23220.5,
+    "intentos": 6890
   },
   "auto_publicadas": {
-    "ElPromoHunter": 23
+    "ElPromoHunter": 23,
+    "ReviuDescuentos": 1
   }
 }
