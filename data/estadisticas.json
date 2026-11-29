@@ -8,11 +8,13 @@
     "captcha": 5849,
     "navegador_tras_captcha": 300,
     "asin": 860,
-    "api_creators": 6916
+    "api_creators": 6920
   },
   "tiempo_navegador": {
     "segundos": 23214.1,
     "intentos": 6888
   },
-  "auto_publicadas": {}
+  "auto_publicadas": {
+    "ElPromoHunter": 3
+  }
 }
