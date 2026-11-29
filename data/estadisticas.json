@@ -15,16 +15,16 @@
     "captcha": 5849,
     "navegador_tras_captcha": 300,
     "asin": 860,
-    "api_creators": 6898
+    "api_creators": 6914
   },
   "tiempo_navegador": {
     "segundos": 23214.1,
     "intentos": 6888
   },
   "auto_publicadas": {
-    "ReviuDescuentos": 1124,
+    "ReviuDescuentos": 1131,
     "ofertu": 232,
-    "ElPromoHunter": 1623,
+    "ElPromoHunter": 1625,
     "Clubgratis": 243,
     "Manual": 41,
     "DescuentosTech": 49
