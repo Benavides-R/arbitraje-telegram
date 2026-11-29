@@ -2,21 +2,21 @@
   "conteo_por_canal": {},
   "ultimo_reporte": "2026-11-29",
   "imagenes_origen": {
-    "fallo": 237,
+    "fallo": 238,
     "navegador": 607,
     "html": 2675,
     "captcha": 5855,
     "navegador_tras_captcha": 300,
     "asin": 860,
-    "api_creators": 6954
+    "api_creators": 6966
   },
   "tiempo_navegador": {
-    "segundos": 23233.5,
-    "intentos": 6894
+    "segundos": 23236.7,
+    "intentos": 6895
   },
   "auto_publicadas": {
     "ElPromoHunter": 23,
-    "ReviuDescuentos": 7,
+    "ReviuDescuentos": 16,
     "Clubgratis": 1
   }
 }
