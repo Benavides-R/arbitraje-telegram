@@ -15,15 +15,15 @@
     "captcha": 5849,
     "navegador_tras_captcha": 300,
     "asin": 860,
-    "api_creators": 6733
+    "api_creators": 6753
   },
   "tiempo_navegador": {
     "segundos": 23214.1,
     "intentos": 6888
   },
   "auto_publicadas": {
-    "ReviuDescuentos": 1054,
-    "ofertu": 222,
+    "ReviuDescuentos": 1064,
+    "ofertu": 230,
     "ElPromoHunter": 1563,
     "Clubgratis": 243,
     "Manual": 41,
