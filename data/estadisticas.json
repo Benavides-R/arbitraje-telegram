@@ -8,15 +8,15 @@
     "captcha": 5856,
     "navegador_tras_captcha": 300,
     "asin": 860,
-    "api_creators": 6991
+    "api_creators": 7010
   },
   "tiempo_navegador": {
     "segundos": 23239.8,
     "intentos": 6896
   },
   "auto_publicadas": {
-    "ElPromoHunter": 23,
-    "ReviuDescuentos": 34,
+    "ElPromoHunter": 26,
+    "ReviuDescuentos": 44,
     "Clubgratis": 1
   }
 }
