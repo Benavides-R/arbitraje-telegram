@@ -8,18 +8,19 @@
     "navegador": 608,
     "html": 2677,
     "captcha": 5872,
-    "navegador_tras_captcha": 302,
-    "asin": 866,
-    "api_creators": 7199
+    "navegador_tras_captcha": 308,
+    "asin": 867,
+    "api_creators": 7207
   },
   "tiempo_navegador": {
-    "segundos": 23335.4,
-    "intentos": 6924
+    "segundos": 23372.1,
+    "intentos": 6931
   },
   "auto_publicadas": {
     "ElPromoHunter": 131,
-    "ReviuDescuentos": 101,
+    "ReviuDescuentos": 104,
     "Clubgratis": 5,
-    "DescuentosTech": 11
+    "DescuentosTech": 11,
+    "ofertu": 7
   }
 }
