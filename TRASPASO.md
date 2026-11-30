@@ -1,13 +1,142 @@
-# Traspaso — estado del bot (22-nov-2026)
+# Traspaso — estado del bot (30-nov-2026)
 
 Documento para continuar el trabajo en otro equipo/IA. Resume qué quedó
 desplegado, qué reglas rigen hoy, qué se midió con datos reales y qué falta
 decidir. **No sustituye al código**: si algo aquí no coincide con
 `config.py` / `revisar_canales.py`, manda el código.
 
-Último commit de este cambio: el más reciente de `main` con fecha
-**22-nov-2026** (para verlo: `git log --oneline -1`; el bot agrega después
-commits de estado con los datos de `data/`).
+Último cambio de código: `cf30ea89` (30-nov-2026). Después de ese commit el
+bot sigue agregando commits de estado con los datos de `data/` en cada
+corrida (para ver el último: `git log --oneline -1`).
+
+---
+
+## 0. Plan en curso (30-nov-2026): afiliado Éxito (Clickam)
+
+Esta sección es lo que hay que leer primero si se retoma el trabajo en otra
+máquina o con otra IA. Lo demás del documento sigue vigente.
+
+### 0.1 Hecho en esta sesión (27–30 nov 2026)
+
+| Commit | Qué cambió |
+|---|---|
+| `ccfe6d3` | Títulos de Clubgratis: "Agrega 3 al carrito", "Agregas 2 unidades", "3 unidades" y "40.27 con bancolblack" ya no se toman como nombre del producto (se ignoran como líneas de etiqueta). |
+| `cf30ea89` | Las ofertas **manuales** del admin ya no se bloquean por duplicado: ni en `preparar_oferta` (ASIN publicado <24 h) ni en el botón "Publicar" de `aprobaciones.py` (<12 h). El escaneo automático sigue bloqueando igual. |
+| `9dd31654` (previo) | Links `meli.la` de ElPromoHunter que caen en `/social/`: se saca el producto real del primer polycard, se usa su `og:image` como respaldo y se conserva el `MCO` exacto de `pdp_filters`. Precio tachado de MELI sin colchón. |
+
+### 0.2 Qué es Clickam y cómo es el link de Éxito
+
+- **Clickam** es el programa de referidos de Éxito (`referidosexito.com`).
+  No es una red multimarca: es la plataforma propia de Éxito.
+- El link de afiliado **no usa un tag** como Amazon. Toda la identidad va en
+  los UTM:
+
+  ```
+  https://www.exito.com/<slug>-<id>/p
+    ?utm_source=clickam
+    &utm_medium=referral
+    &utm_campaign=<nombre><idUsuario>[/<idLink>]
+  ```
+
+- Ejemplos reales:
+  - Jorge: `utm_campaign=jorge102903%2F3482643` (`%2F` = `/`).
+  - Cristian: `utm_campaign=cristian%20david106944` (sin número).
+  - Cristian: `utm_campaign=cristian%20david106944/3490660` y `/3490659`.
+- **El número final es un ID por link**, no una campaña fija: los dos links
+  de Cristian son consecutivos (3490659 y 3490660) y el de Jorge es otro
+  (3482643). Lo genera el panel de Clickam al crear cada link. **No se debe
+  copiar el número de otra persona** (Jorge): podría atribuir mal o quedar
+  inválido.
+
+### 0.3 Verificado con navegador real (30-nov-2026)
+
+- Los links de Cristian **abren bien**: el del colchón carga el producto y
+  entrega `og:image` del CDN oficial (`exitocol.vtexassets.com`); el de la
+  home carga la portada de Éxito.
+- Éxito responde **403 / "Un momento…"** a requests simples desde IP de
+  servidor (Cloudflare). Con Playwright (Chromium headless) pasa y devuelve
+  título, precio y `og:image`.
+- Si se abren varias fichas seguidas desde la misma IP, Cloudflare empieza a
+  pedir verificación: hay que ir **de a una, con espera** (10–20 s). El
+  scraper ya trabaja así (una oferta a la vez).
+
+### 0.4 Qué canales mandan Éxito hoy
+
+- **Clubgratis**: sí, vía acortador `btz.es` ("Comprar en exito
+  https://btz.es/..."). En las últimas ~230 publicaciones había 3 de Éxito:
+  volumen bajo (unos pocos por semana).
+- **ReviuDescuentos y ofertU**: ya no. Sus links `joylink.io` resuelven a
+  Amazon (probados 6). El comentario viejo de `config.py` que decía
+  "éxito u Olímpica" quedó desactualizado.
+- Las ofertas **manuales** del admin también funcionarían.
+
+### 0.5 Decisión pendiente (bloqueante)
+
+Hay que confirmar si Clickam atribuye con la campaña **sin** el número final:
+
+1. En el panel de Clickam, crear un link del mismo producto y otro "a mano"
+   con solo `cristian david106944`.
+2. Abrir los dos y mirar en el panel cuál registra clic.
+
+- **Plan A (preferido)**: si el link sin número registra → se deja
+  `EXITO_CAMPANA = "cristian david106944"` fijo en `config.py` y sale
+  automático.
+- **Plan B**: si solo registra el del panel → guardar el token de sesión de
+  Clickam como secret y pedir el link a su API interna cada vez que haya una
+  oferta de Éxito. Endpoints detectados en el bundle del panel:
+  `galio.grupo-exito.com/apiew/clickam/v1/<clave>/link/geturl`,
+  `link/savelinkreferred`, `link/savelinkwidget`. Están detrás de Cloudflare
+  y piden `Authorization: Bearer <token>`.
+
+### 0.6 Implementación propuesta (cuando se decida A o B)
+
+1. `config.py`: agregar `"exito.com"` a `TIENDAS` con
+   `afiliado_activo: True`, `id_afiliado`/campaña y el parámetro a usar.
+2. `revisar_canales.py`:
+   - `detectar_dominio_tienda`: reconocer `exito.com` por sufijo de host.
+   - `limpiar_link_tienda`: quitar query y dejar
+     `https://www.exito.com/<slug>/p` (conservar solo el path).
+   - `generar_link_afiliado`: agregar los tres UTM de Clickam.
+   - Duplicados: clave `EXITO:<id del path>` (el número antes de `/p`), para
+     no repetir el mismo producto.
+   - `btz.es` ya se resuelve solo si `exito.com` está en `TIENDAS`
+     (`resolver_link_final` acepta el redirect aunque la ficha dé 403).
+3. `procesar_oferta.py`: la imagen ya cae por la ruta de navegador
+   (`og:image`); verificar que no marque "captcha" falso.
+4. Pruebas: 3 links reales de Clubgratis + 1 manual; comprobar título,
+   precio, imagen y link con la campaña.
+5. **Primero en revisión**, no auto: dejar 1–2 días en la cola para validar
+   que el link atribuye antes de soltarlo automático.
+
+### 0.7 Pendientes de la auditoría de 20 corridas (sin implementar)
+
+Números reales del 28-nov (07:00–16:30 UTC): 20/20 corridas OK, 128
+preparadas, 108 auto (84 %), 20 a revisión, Radar 108/108, Facebook 108/108,
+máximo 12.6 min.
+
+1. **Reintentar links**: 48 descartes por link no resuelto (30 `meli.la`,
+   11 genéricos, 7 Amazon). 5 de 6 probados resolvieron al reintentar →
+   fallo transitorio. Tocar `resolver_link_final` y `_resolver_acortador_meli`
+   (2–3 intentos, `domcontentloaded` en vez de `networkidle`).
+2. **Lista negra sin cola**: 57 de los 91 pendientes son lista negra; se
+   pueden descartar de una sin mandarlos a revisión.
+3. **MELI sin foto no debe consumir cupo**: en una corrida DescuentosTech
+   gastó 4/4 cupos en MELI que igual iban a revisión.
+4. **Cupo de `ofertU` ocioso**: no publica desde el 24-nov 15:09; reasignar
+   mientras esté seco.
+
+### 0.8 Reglas para quien continúe
+
+- `git pull --rebase --autostash` antes de tocar nada (el bot commitea
+  estado en cada corrida).
+- Subir **solo código**; nunca `data/`.
+- Push solo con aprobación explícita del dueño; verificar con
+  `git ls-remote origin refs/heads/main` (PowerShell devuelve exit 1 aunque
+  el push haya funcionado).
+- Timeout del job: 60 min. Caché de pip/Playwright activa.
+- Nunca ropa interior/lencería de dama.
+- Fotos: de la página/CDN del producto, **no** la del mensaje de origen.
+- Corridas en orden (viejo → nuevo), sin recortar la ventana.
 
 ---
 
