@@ -42,7 +42,10 @@ _RE_HASHTAGS = re.compile(r"#ad\s+(.+)")
 _RE_ASIN_EN_LINK = re.compile(r"/dp/([A-Za-z0-9]{10})", re.IGNORECASE)
 _RE_MCO_CATALOGO = re.compile(r"/p/(MCO\d{6,})", re.IGNORECASE)
 _RE_MCO_ITEM = re.compile(r"/(MCO-?\d{6,})(?:[/?#-]|$)", re.IGNORECASE)
-_RE_MCO_QUERY = re.compile(r"[?&](?:item_id|itemId)=(MCO-?\d{6,})", re.IGNORECASE)
+_RE_MCO_QUERY = re.compile(
+    r"(?:[?&](?:item_id|itemId)=|pdp_filters=item_id(?:%3A|:))(MCO-?\d{6,})",
+    re.IGNORECASE,
+)
 
 
 def _detectar_tienda(link):

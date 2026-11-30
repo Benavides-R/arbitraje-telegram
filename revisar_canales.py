@@ -383,6 +383,84 @@ def _resolver_acortador_meli(link):
     return final if "mercadolibre." in urlsplit(final).netloc.lower() else None
 
 
+# Imagen del producto compartido, leída de la misma página social que se
+# usa para sacar el link real. Evita depender de la ficha de MercadoLibre,
+# que desde IPs de servidor suele responder con captcha/verificación.
+_IMAGEN_SOCIAL_MELI = {}
+
+
+def _producto_desde_social_meli(link):
+    """Los links meli.la de ElPromoHunter caen en /social/<perfil>?ref=...
+    Esa página es el perfil del afiliado, pero el parámetro 'ref' hace que
+    el primer polycard sea el producto compartido. Se lee ese primer
+    producto del estado JSON de la página y se devuelve (URL real, imagen).
+
+    Devuelve (None, None) si la página no trae un producto reconocible."""
+    try:
+        resp = requests.get(link, headers=HEADERS, timeout=20, allow_redirects=True)
+    except Exception as e:
+        print(f"[WARN] No se pudo abrir el perfil social de MercadoLibre {link}: {e}")
+        return None, None
+
+    if "mercadolibre." not in urlsplit(resp.url).netloc.lower():
+        return None, None
+
+    # La imagen que MercadoLibre pone en og:image es la del producto
+    # compartido (la misma que muestra la ficha). Se guarda como respaldo
+    # por si la ficha del producto no deja extraerla.
+    match_img = re.search(
+        r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"',
+        resp.text, re.IGNORECASE,
+    )
+    imagen = match_img.group(1) if match_img else None
+
+    match = re.search(
+        r'<script id="__NORDIC_RENDERING_CTX__"[^>]*>(.*?)</script>',
+        resp.text, re.DOTALL,
+    )
+    if not match:
+        return None, imagen
+
+    cuerpo = match.group(1)
+    # El script arranca con "_n.ctx.r=" y puede traer más JS después del
+    # JSON; raw_decode se queda solo con el objeto JSON.
+    inicio = cuerpo.find("{")
+    if inicio < 0:
+        return None, imagen
+    try:
+        data, _ = json.JSONDecoder().raw_decode(cuerpo[inicio:])
+    except (ValueError, TypeError):
+        return None, imagen
+
+    def _primer_polycard(obj):
+        if isinstance(obj, dict):
+            polycards = obj.get("polycards")
+            if isinstance(polycards, list):
+                for card in polycards:
+                    metadata = card.get("metadata") or {}
+                    url = metadata.get("url")
+                    if url and "mercadolibre." in url:
+                        params = metadata.get("url_params") or ""
+                        return f"{url}{params}"
+            for valor in obj.values():
+                encontrado = _primer_polycard(valor)
+                if encontrado:
+                    return encontrado
+        elif isinstance(obj, list):
+            for valor in obj:
+                encontrado = _primer_polycard(valor)
+                if encontrado:
+                    return encontrado
+        return None
+
+    producto = _primer_polycard(data)
+    if not producto:
+        return None, imagen
+    if not producto.startswith("http"):
+        producto = "https://" + producto
+    return producto, imagen
+
+
 def _desenvolver_verificacion_meli(link, intentos=3):
     """MercadoLibre a veces responde con su pantalla de "verifica tu cuenta"
     y mete el link real dentro del parámetro 'go':
@@ -413,8 +491,8 @@ def _avisar_perfil_meli(link):
         return
     _PERFILES_MELI_AVISADOS.add(clave)
     enviar_alerta(
-        "⚠️ Oferta de MercadoLibre descartada: el link es una vitrina/perfil, "
-        "no un producto (no dice cuál es la oferta).\n\n"
+        "⚠️ Oferta de MercadoLibre descartada: el link abre un perfil/vitrina "
+        "y no se pudo sacar de ahí el producto compartido.\n\n"
         f"Link: {link}\n\n"
         "Mándame el link del producto (abre el producto, Compartir, Copiar link) "
         "y la publico con tu afiliado."
@@ -442,11 +520,20 @@ def _limpiar_link_meli(link):
         # comisión para ti.
         print(f"[SKIP] MercadoLibre de otro país ({host}): solo se publica Colombia")
         return None
+    imagen_social = None
     if "/social/" in partes.path:
-        print("[SKIP] MercadoLibre: el link es un perfil social (no un producto), "
-              "se descarta -- hay que mandar el link del producto")
-        _avisar_perfil_meli(link)
-        return None  # perfil/colección social, no es un producto
+        # ElPromoHunter comparte con meli.la y el redirect cae en su perfil
+        # social. El primer producto del perfil es el que se compartió; se
+        # saca de la página y se sigue con ese link real.
+        producto, imagen_social = _producto_desde_social_meli(link)
+        if not producto:
+            print("[SKIP] MercadoLibre: el link es un perfil social y no se "
+                  "pudo extraer el producto compartido")
+            _avisar_perfil_meli(link)
+            return None
+        print(f"[INFO] MercadoLibre: producto extraído del perfil social: {producto}")
+        link = _desenvolver_verificacion_meli(producto)
+        partes = urlsplit(link)
     if not _MELI_ID_RE.search(partes.path):
         return None  # sin ID no hay deduplicación ni link propio confiable
     # pdp_filters=item_id:MCO... NO es un parámetro de afiliado: es la oferta
@@ -454,7 +541,10 @@ def _limpiar_link_meli(link):
     # comprador caiga en el mismo producto y no en otro vendedor más caro.
     filtro = dict(parse_qsl(partes.query)).get("pdp_filters")
     query = urlencode({"pdp_filters": filtro}) if filtro else ""
-    return urlunsplit((partes.scheme or "https", partes.netloc, partes.path, query, ""))
+    limpio = urlunsplit((partes.scheme or "https", partes.netloc, partes.path, query, ""))
+    if imagen_social:
+        _IMAGEN_SOCIAL_MELI[limpio] = imagen_social
+    return limpio
 
 
 def _link_de_tienda_pausada(link):
@@ -815,16 +905,19 @@ def extraer_precio_original(texto_original, link):
     valor = "$" + re.sub(r"^[\$💰]\s?", "", m.group(1)).strip()
     resto = texto[m.end():m.end() + 6]
     moneda = re.match(r"\s*(COP|USD|MXN|JPY|PEN|ARS|CLP|CAD|GBP)\b", resto)
+    # MercadoLibre Colombia no convierte moneda: el precio tachado también
+    # debe mostrarse exacto, sin el colchón del 3.7% que se usa en Amazon.
+    es_meli = "mercadolibre." in urlsplit(link).netloc.lower()
 
     if moneda:
-        texto_cop = _convertir_a_cop(valor, moneda.group(1))
+        texto_cop = _convertir_a_cop(valor, moneda.group(1), sin_colchon=es_meli)
     elif re.match(r"^\$\d{1,3}(?:\.\d{3})+$", valor):
         # Formato COP sin la palabra "COP" ("$130.909" = 130.909 pesos)
-        texto_cop = _convertir_a_cop(valor, "COP")
+        texto_cop = _convertir_a_cop(valor, "COP", sin_colchon=es_meli)
     elif urlsplit(link).netloc.endswith("amazon.com"):
         texto_cop = _convertir_a_cop(valor, "USD")
     else:
-        texto_cop = _convertir_a_cop(valor, "COP")
+        texto_cop = _convertir_a_cop(valor, "COP", sin_colchon=es_meli)
 
     if "COP" not in texto_cop:
         return None  # no se pudo convertir: mejor no mandar precio que mandarlo mal
@@ -1802,6 +1895,12 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
         url_imagen = url_imagen_manual
     else:
         url_imagen = extraer_imagen_producto(link_limpio)
+        if not url_imagen:
+            # MercadoLibre suele responder con captcha a la ficha del
+            # producto desde IPs de servidor. La imagen del producto
+            # compartido ya se leyó de la página social, así que se usa
+            # como respaldo antes de mandar la oferta sin foto.
+            url_imagen = _IMAGEN_SOCIAL_MELI.get(link_limpio)
 
     if asins_en_vuelo is not None and asin:
         asins_en_vuelo.add(asin)
