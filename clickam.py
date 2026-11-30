@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import time
 from datetime import datetime
 from urllib.parse import urlparse
@@ -42,8 +43,14 @@ class ClickamError(RuntimeError):
 
 
 class Clickam:
-    def __init__(self, headless: bool = True):
+    def __init__(self, headless: bool | None = None):
+        if headless is None:
+            headless = os.environ.get("CLICKAM_HEADLESS", "1") != "0"
         self.headless = headless
+        # En CI se usa el Chrome del sistema (channel="chrome") en modo
+        # ventana con xvfb: Cloudflare castiga menos al navegador real que al
+        # Chromium headless de Playwright.
+        self.canal = os.environ.get("CLICKAM_CANAL", "").strip() or None
         self.token: str | None = None
         self.identification: str | None = None
         self.nombre: str | None = None
@@ -73,14 +80,29 @@ class Clickam:
         from playwright.sync_api import sync_playwright
 
         self._pw = sync_playwright().start()
-        self._browser = self._pw.chromium.launch(
+        opciones = dict(
             headless=self.headless,
-            args=["--disable-blink-features=AutomationControlled"],
+            args=[
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+            ],
+            ignore_default_args=["--enable-automation"],
         )
+        self._browser = None
+        if self.canal:
+            try:
+                self._browser = self._pw.chromium.launch(
+                    channel=self.canal, **opciones
+                )
+            except Exception:
+                self._browser = None
+        if self._browser is None:
+            self._browser = self._pw.chromium.launch(**opciones)
         contexto = self._browser.new_context(
             user_agent=UA,
             locale="es-CO",
             viewport={"width": 1366, "height": 900},
+            timezone_id="America/Bogota",
         )
         self._page = contexto.new_page()
         # Cargar el panel primero: es el que abre la sesión contra la API y
@@ -179,6 +201,19 @@ class Clickam:
     def _es_reto(texto: str) -> bool:
         muestra = texto[:800].lower()
         return "<!doctype html" in muestra or "just a moment" in muestra
+
+    def diagnostico(self) -> dict:
+        """Datos para entender por qué Cloudflare corta (sin secretos)."""
+        info: dict = {"navegador": self.canal or "chromium", "headless": self.headless}
+        if not self._page:
+            return info
+        try:
+            info["url"] = self._page.url[:120]
+            info["titulo"] = (self._page.title() or "")[:80]
+            info["cookies"] = sorted({c["name"] for c in self._page.context.cookies()})
+        except Exception as exc:
+            info["error"] = str(exc)[:120]
+        return info
 
     def iniciar_sesion(self, usuario: str, clave: str) -> dict:
         cuerpo = {

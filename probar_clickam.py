@@ -6,6 +6,7 @@ token completo: solo confirma que el login entra y que Clickam devuelve un
 link con el número de registro.
 """
 
+import json
 import os
 import sys
 
@@ -31,12 +32,11 @@ def main() -> int:
             info = clickam.iniciar_sesion(usuario, clave)
         except ClickamError as exc:
             print("LOGIN FALLÓ:", exc)
+            print("diagnóstico:", json.dumps(clickam.diagnostico(), ensure_ascii=False))
             try:
-                print("url:", clickam._page.url[:120])
-                print("titulo:", (clickam._page.title() or "")[:80])
                 print("cuerpo:", clickam._page.inner_text("body")[:200].replace("\n", " | "))
-            except Exception as detalle:
-                print("sin diagnóstico:", detalle)
+            except Exception:
+                pass
             return 1
 
         print("login:", info["state"])

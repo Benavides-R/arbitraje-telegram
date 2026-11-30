@@ -33,4 +33,6 @@ jobs:
         env:
           CLICKAM_USER: ${{ secrets.CLICKAM_USER }}
           CLICKAM_PASS: ${{ secrets.CLICKAM_PASS }}
-        run: python probar_clickam.py
+          CLICKAM_CANAL: chrome
+          CLICKAM_HEADLESS: "0"
+        run: xvfb-run -a --server-args="-screen 0 1366x900x24" python probar_clickam.py
