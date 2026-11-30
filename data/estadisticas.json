@@ -7,22 +7,22 @@
   "imagenes_origen": {
     "fallo": 289,
     "navegador": 609,
-    "html": 2681,
+    "html": 2682,
     "captcha": 5872,
     "navegador_tras_captcha": 322,
     "asin": 868,
-    "api_creators": 7376
+    "api_creators": 7388
   },
   "tiempo_navegador": {
     "segundos": 23627.3,
     "intentos": 6995
   },
   "auto_publicadas": {
-    "ElPromoHunter": 195,
+    "ElPromoHunter": 204,
     "ReviuDescuentos": 142,
     "Clubgratis": 19,
     "DescuentosTech": 27,
-    "ofertu": 58,
+    "ofertu": 61,
     "Manual": 1
   }
 }
