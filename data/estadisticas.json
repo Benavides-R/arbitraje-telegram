@@ -2,7 +2,7 @@
   "conteo_por_canal": {},
   "ultimo_reporte": "2026-11-29",
   "imagenes_origen": {
-    "fallo": 240,
+    "fallo": 241,
     "navegador": 608,
     "html": 2677,
     "captcha": 5872,
@@ -11,8 +11,8 @@
     "api_creators": 7197
   },
   "tiempo_navegador": {
-    "segundos": 23331.8,
-    "intentos": 6923
+    "segundos": 23335.4,
+    "intentos": 6924
   },
   "auto_publicadas": {
     "ElPromoHunter": 131,
