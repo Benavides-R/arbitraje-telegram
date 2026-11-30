@@ -1,0 +1,215 @@
+"""Cliente de Clickam (Referidos Éxito).
+
+Reproduce lo que hace el panel cuando uno pega una URL y le da "Convertir":
+
+  1. POST  Authentication/login          {Username, Password: base64(clave)}
+     ->    {state: "Success", objectResponse: {token, refreshToken, ...}}
+
+  2. POST  Link/SaveLink                 (Authorization: Bearer <token>)
+     {link: "<url>?utm_source=clickam&utm_medium=referral&utm_campaign={1}",
+      identification, plu: <path>, business: 1 (Éxito) | 2 (Carulla),
+      creationDate: "YYYY-MM-DD HH:MM"}
+     ->    {state: "Success", objectResponse: {link: "<link con el /numero>"}}
+
+El `{1}` lo reemplaza el servidor por la campaña de la cuenta
+(nombre + identificación) y el número final (`/3490668`) lo asigna Clickam
+al registrar el link. Por eso no se puede armar a mano.
+
+La API está detrás de Cloudflare y responde 403 a requests normales, así que
+todo se hace desde un navegador real (Playwright) y `fetch` dentro de la
+misma página.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import time
+from datetime import datetime
+from urllib.parse import urlparse
+
+URL_SECURITY = "https://galio.grupo-exito.com/apiew/clickam/v1/WCMJXFCDTR/"
+URL_REFERAL = "https://galio.grupo-exito.com/apiew/clickam/v1/ALPDQLKDKG/"
+
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+)
+
+
+class ClickamError(RuntimeError):
+    """Falla de login, de Cloudflare o de la API."""
+
+
+class Clickam:
+    def __init__(self, headless: bool = True):
+        self.headless = headless
+        self.token: str | None = None
+        self.identification: str | None = None
+        self.nombre: str | None = None
+        self._pw = None
+        self._browser = None
+        self._page = None
+
+    # -- ciclo de vida ----------------------------------------------------
+    def __enter__(self) -> "Clickam":
+        return self
+
+    def __exit__(self, *_exc) -> None:
+        self.cerrar()
+
+    def cerrar(self) -> None:
+        try:
+            if self._browser:
+                self._browser.close()
+        finally:
+            if self._pw:
+                self._pw.stop()
+            self._browser = self._pw = self._page = None
+
+    def _abrir(self) -> None:
+        if self._page is not None:
+            return
+        from playwright.sync_api import sync_playwright
+
+        self._pw = sync_playwright().start()
+        self._browser = self._pw.chromium.launch(
+            headless=self.headless,
+            args=["--disable-blink-features=AutomationControlled"],
+        )
+        contexto = self._browser.new_context(
+            user_agent=UA,
+            locale="es-CO",
+            viewport={"width": 1366, "height": 900},
+        )
+        self._page = contexto.new_page()
+        self._pasar_cloudflare()
+
+    def _pasar_cloudflare(self) -> None:
+        """Abre el dominio de la API hasta que Cloudflare deje pasar."""
+        ultimo = ""
+        for intento in range(4):
+            try:
+                self._page.goto(
+                    URL_SECURITY + "Authentication/login",
+                    wait_until="domcontentloaded",
+                    timeout=60000,
+                )
+            except Exception as exc:  # timeout del goto: se reintenta
+                ultimo = str(exc)
+                time.sleep(5)
+                continue
+            if self._paso():
+                return
+            ultimo = self._page.title() or ""
+            time.sleep(10)
+        raise ClickamError(f"Cloudflare no dejó entrar ({ultimo})")
+
+    def _paso(self) -> bool:
+        titulo = (self._page.title() or "").lower()
+        return "momento" not in titulo and "just a moment" not in titulo
+
+    # -- llamadas ---------------------------------------------------------
+    def _fetch(self, metodo: str, url: str, cuerpo: dict | None = None,
+               con_token: bool = False) -> dict:
+        self._abrir()
+        cabeceras = {"Content-Type": "application/json"}
+        if con_token:
+            if not self.token:
+                raise ClickamError("No hay token: primero hay que iniciar sesión")
+            cabeceras["Authorization"] = "Bearer " + self.token
+        crudo = self._page.evaluate(
+            """async ({url, metodo, cabeceras, cuerpo}) => {
+                const opciones = {method: metodo, headers: cabeceras};
+                if (cuerpo !== null) opciones.body = JSON.stringify(cuerpo);
+                try {
+                    const r = await fetch(url, opciones);
+                    return {status: r.status, texto: await r.text()};
+                } catch (e) {
+                    return {status: 0, texto: String(e)};
+                }
+            }""",
+            {"url": url, "metodo": metodo, "cabeceras": cabeceras, "cuerpo": cuerpo},
+        )
+        texto = (crudo or {}).get("texto") or ""
+        try:
+            datos = json.loads(texto) if texto.strip() else {}
+        except json.JSONDecodeError:
+            datos = {"crudo": texto[:300]}
+        datos["_status"] = (crudo or {}).get("status")
+        return datos
+
+    def iniciar_sesion(self, usuario: str, clave: str) -> dict:
+        cuerpo = {
+            "Username": usuario.strip(),
+            "Password": base64.b64encode(clave.encode("utf-8")).decode("ascii"),
+        }
+        datos = self._fetch("POST", URL_SECURITY + "Authentication/login", cuerpo)
+        if datos.get("state") != "Success":
+            mensaje = datos.get("userMessage") or datos.get("crudo") or datos
+            raise ClickamError(f"Login rechazado: {mensaje}")
+
+        respuesta = datos.get("objectResponse") or {}
+        self.token = respuesta.get("token")
+        if not self.token:
+            raise ClickamError("Login sin token en la respuesta")
+
+        # La identificación y el nombre vienen en la misma respuesta
+        # (el panel los usa para armar la campaña). Se buscan sin asumir
+        # el nombre exacto del campo.
+        plano = json.dumps(respuesta, ensure_ascii=False)
+        self.identification = (
+            respuesta.get("identification")
+            or respuesta.get("identificacion")
+            or respuesta.get("document")
+        )
+        for llave in ("name", "fullName", "names", "firstName", "username"):
+            if respuesta.get(llave):
+                self.nombre = respuesta[llave]
+                break
+        return {
+            "state": datos.get("state"),
+            "claves": sorted(respuesta.keys()),
+            "identificacion": self.identification,
+            "nombre": self.nombre,
+            "resumen": plano[:400],
+        }
+
+    def total_links(self) -> int | None:
+        datos = self._fetch(
+            "GET", URL_REFERAL + "Link/GetTotalLinksGenerated", con_token=True
+        )
+        respuesta = datos.get("objectResponse")
+        if isinstance(respuesta, int):
+            return respuesta
+        if isinstance(respuesta, dict):
+            for llave in ("total", "totalLinks", "count", "value"):
+                if isinstance(respuesta.get(llave), int):
+                    return respuesta[llave]
+        return None
+
+    def crear_link(self, url_producto: str, identificacion: str | None = None,
+                   negocio: int = 1) -> str:
+        if not self.token:
+            raise ClickamError("No hay token: primero hay que iniciar sesión")
+        identificacion = identificacion or self.identification
+        if not identificacion:
+            raise ClickamError("Falta la identificación de la cuenta")
+
+        base = url_producto.split("?")[0].rstrip("/")
+        ruta = urlparse(base).path
+        cuerpo = {
+            "link": base + "?utm_source=clickam&utm_medium=referral&utm_campaign={1}",
+            "identification": identificacion,
+            "plu": ruta,
+            "business": negocio,
+            "creationDate": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        }
+        datos = self._fetch("POST", URL_REFERAL + "Link/SaveLink", cuerpo, con_token=True)
+        if datos.get("state") != "Success":
+            mensaje = datos.get("userMessage") or datos.get("crudo") or datos
+            raise ClickamError(f"No se pudo crear el link: {mensaje}")
+        link = (datos.get("objectResponse") or {}).get("link")
+        if not link:
+            raise ClickamError("La API no devolvió el link")
+        return link
