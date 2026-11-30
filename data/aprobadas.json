@@ -1998,5 +1998,77 @@
     "precio": "$90.937 COP",
     "categoria": "#AccesoriosMoto #Mercadolibre",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:30:34-05:00",
+    "canal": "ReviuDescuentos",
+    "titulo": "Creatina Platinum Muscletech 450g Sin Sabor",
+    "precio": "$86.497 COP",
+    "categoria": "#MercadoLibre #Creatina",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:31:42-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Casual Lite Racer 4.0 Hombre Negro Ie6133",
+    "precio": "$103.104 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:32:50-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Running Response Pace Kj1774",
+    "precio": "$134.965 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:33:59-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Lifestyle Cloudfoam Flex Hombre Beige Kj7278",
+    "precio": "$112.477 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:35:07-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Running Response 2 Unisex Violeta Kj1746",
+    "precio": "$115.474 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:36:17-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Lifestyle Lite Racer 4.0 Mujer Morado Kj2417",
+    "precio": "$97.480 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:37:25-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Lifestyle Cloudfoam Flex Mujer Morado Kj4804",
+    "precio": "$112.477 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:38:33-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Lifestylecloudfoam Flex Mujer Verde Kj7282",
+    "precio": "$112.477 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-11-30T16:39:42-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Lifestyle Lite Racer 4.0 Hombre Verde Kk4801",
+    "precio": "$112.477 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
   }
 ]
