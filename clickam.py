@@ -83,14 +83,25 @@ class Clickam:
             viewport={"width": 1366, "height": 900},
         )
         self._page = contexto.new_page()
+        # Cargar el panel primero: es el que abre la sesión contra la API y
+        # deja la cookie de Cloudflare para galio.grupo-exito.com.
+        try:
+            self._page.goto(
+                "https://www.referidosexito.com/",
+                wait_until="domcontentloaded",
+                timeout=60000,
+            )
+        except Exception:
+            pass
+        self._page.wait_for_timeout(6000)
         self._pasar_cloudflare()
 
     def _pasar_cloudflare(self) -> None:
         """Abre el dominio de la API hasta que Cloudflare deje pasar."""
         ultimo = ""
-        for intento in range(4):
+        for intento in range(5):
             try:
-                self._page.goto(
+                respuesta = self._page.goto(
                     URL_SECURITY + "Authentication/login",
                     wait_until="domcontentloaded",
                     timeout=60000,
@@ -99,15 +110,28 @@ class Clickam:
                 ultimo = str(exc)
                 time.sleep(5)
                 continue
-            if self._paso():
-                return
-            ultimo = self._page.title() or ""
-            time.sleep(10)
+            estado = respuesta.status if respuesta else 0
+            # El reto de Cloudflare se resuelve solo en el navegador; se le
+            # da tiempo y se comprueba que la página ya no sea el reto.
+            for _ in range(20):
+                if self._paso():
+                    return
+                self._page.wait_for_timeout(2000)
+            ultimo = f"HTTP {estado} / {(self._page.title() or '')[:40]}"
+            time.sleep(5)
         raise ClickamError(f"Cloudflare no dejó entrar ({ultimo})")
 
     def _paso(self) -> bool:
-        titulo = (self._page.title() or "").lower()
-        return "momento" not in titulo and "just a moment" not in titulo
+        try:
+            titulo = (self._page.title() or "").lower()
+            cuerpo = (self._page.content() or "")[:600].lower()
+        except Exception:
+            return False
+        if "momento" in titulo or "just a moment" in titulo:
+            return False
+        if "just a moment" in cuerpo or "verificación de seguridad" in cuerpo:
+            return False
+        return True
 
     # -- llamadas ---------------------------------------------------------
     def _fetch(self, metodo: str, url: str, cuerpo: dict | None = None,
@@ -118,19 +142,31 @@ class Clickam:
             if not self.token:
                 raise ClickamError("No hay token: primero hay que iniciar sesión")
             cabeceras["Authorization"] = "Bearer " + self.token
-        crudo = self._page.evaluate(
-            """async ({url, metodo, cabeceras, cuerpo}) => {
-                const opciones = {method: metodo, headers: cabeceras};
-                if (cuerpo !== null) opciones.body = JSON.stringify(cuerpo);
-                try {
-                    const r = await fetch(url, opciones);
-                    return {status: r.status, texto: await r.text()};
-                } catch (e) {
-                    return {status: 0, texto: String(e)};
-                }
-            }""",
-            {"url": url, "metodo": metodo, "cabeceras": cabeceras, "cuerpo": cuerpo},
-        )
+
+        crudo = {}
+        for intento in range(3):
+            crudo = self._page.evaluate(
+                """async ({url, metodo, cabeceras, cuerpo}) => {
+                    const opciones = {method: metodo, headers: cabeceras};
+                    if (cuerpo !== null) opciones.body = JSON.stringify(cuerpo);
+                    try {
+                        const r = await fetch(url, opciones);
+                        return {status: r.status, texto: await r.text()};
+                    } catch (e) {
+                        return {status: 0, texto: String(e)};
+                    }
+                }""",
+                {"url": url, "metodo": metodo, "cabeceras": cabeceras,
+                 "cuerpo": cuerpo},
+            )
+            texto = (crudo or {}).get("texto") or ""
+            if not self._es_reto(texto):
+                break
+            # Cloudflare interceptó la llamada: se vuelve a abrir el dominio
+            # para refrescar la cookie y se reintenta.
+            self._pasar_cloudflare()
+            self._page.wait_for_timeout(4000)
+
         texto = (crudo or {}).get("texto") or ""
         try:
             datos = json.loads(texto) if texto.strip() else {}
@@ -138,6 +174,11 @@ class Clickam:
             datos = {"crudo": texto[:300]}
         datos["_status"] = (crudo or {}).get("status")
         return datos
+
+    @staticmethod
+    def _es_reto(texto: str) -> bool:
+        muestra = texto[:800].lower()
+        return "<!doctype html" in muestra or "just a moment" in muestra
 
     def iniciar_sesion(self, usuario: str, clave: str) -> dict:
         cuerpo = {
