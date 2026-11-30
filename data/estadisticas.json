@@ -7,15 +7,15 @@
     "html": 2677,
     "captcha": 5872,
     "navegador_tras_captcha": 302,
-    "asin": 865,
-    "api_creators": 7193
+    "asin": 866,
+    "api_creators": 7197
   },
   "tiempo_navegador": {
-    "segundos": 23328.7,
-    "intentos": 6922
+    "segundos": 23331.8,
+    "intentos": 6923
   },
   "auto_publicadas": {
-    "ElPromoHunter": 126,
+    "ElPromoHunter": 131,
     "ReviuDescuentos": 101,
     "Clubgratis": 3,
     "DescuentosTech": 11
