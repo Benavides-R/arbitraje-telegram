@@ -368,8 +368,11 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 asin = oferta.get("asin")
                 # Anti-duplicado: si el mismo producto ya se publicó hace
                 # menos de 12h (p. ej. te llegaron dos copias de la misma
-                # oferta), esta segunda copia NO se publica.
-                if asin_publicado_func and asin_publicado_func(asin):
+                # oferta), esta segunda copia NO se publica. Las ofertas
+                # manuales del admin sí se publican: a veces el cupón cambió
+                # o se agotó y quiere subir el mismo producto otra vez.
+                es_manual = str(oferta_id).startswith("Manual:")
+                if asin_publicado_func and not es_manual and asin_publicado_func(asin):
                     print(f"[REVISION] {oferta_id}: ASIN {asin} ya publicado hace <12h, se evita duplicado")
                     try:
                         requests.post(f"{API}/sendMessage", data={

@@ -1862,8 +1862,13 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     elif dominio == "mercadolibre.com":
         clave_dup = _id_producto_meli(link_limpio)
 
+    # Las ofertas que manda el admin a mano NUNCA se bloquean por duplicado:
+    # a veces el cupón cambia o se agota y vuelve a subir el mismo producto
+    # con otro cupón. El bloqueo de 24h es solo para el escaneo automático.
+    es_manual = str(oferta_id).startswith("Manual:")
+
     asin = clave_dup
-    if clave_dup:
+    if clave_dup and not es_manual:
         if asins_en_vuelo is not None and clave_dup in asins_en_vuelo:
             print(f"[SKIP] {oferta_id}: producto {clave_dup} ya preparado en esta corrida, se descarta")
             return None
@@ -1874,6 +1879,9 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
             print(f"[SKIP] {oferta_id}: producto {clave_dup} ya se publicó, "
                   f"faltan {horas_falta:.1f}h para poder repetirlo, se descarta")
             return
+    elif clave_dup:
+        print(f"[INFO] {oferta_id}: oferta manual, se ignora el bloqueo de "
+              f"duplicados ({clave_dup})")
 
     link_con_afiliado = generar_link_afiliado(link_limpio, dominio)
     if not link_con_afiliado:
