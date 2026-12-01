@@ -2070,5 +2070,29 @@
     "precio": "$112.477 COP",
     "categoria": "#Zapatillas #Moda",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-01T17:30:48-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Torre De Sonido LG Xboom Rnc9 1800 Watts Rms Color Negro 110-240V",
+    "precio": "$1.099.901 COP",
+    "categoria": "#Audio #Tecnologia",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-01T17:31:58-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis Evacol 0540-026 Niños Cordones Casual",
+    "precio": "$35.910 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-01T17:33:06-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Parlante Portátil Inalámbrico Sony Ult Field 1 Srs-ult10",
+    "precio": "$182.665 COP",
+    "categoria": "#Audio #Tecnologia",
+    "con_imagen": true
   }
 ]
