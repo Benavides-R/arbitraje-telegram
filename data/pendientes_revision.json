@@ -488,5 +488,15 @@
     "exito_manual": true,
     "auto_bloqueada": false,
     "message_id": 32766
+  },
+  "DescuentosTech:55077": {
+    "texto": "📦 <b>Producto:</b> Zapatillas Puma Club II Era, diseño clásico con tacón y puntera de gamuza cuero negro\n\n💸 Precio: ~$170.200 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0D32JWHM5?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+    "url_imagen": "https://m.media-amazon.com/images/I/31jBkVyrjqL._SL500_.jpg",
+    "creado": 1796117732.2071774,
+    "texto_original": "#Calzado ✨Por solo✨ USD$47✅\n\nZapatillas Puma Club II Era, diseño clásico con tacón y puntera de gamuza cuero negro\n\n👉 Ver oferta: https://joylink.io/critical-club-ii-shoes\n\n¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "B0D32JWHM5",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 32767
   }
 }
