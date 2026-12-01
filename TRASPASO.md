@@ -480,3 +480,52 @@ repo en `C:\Users\CUENTA\AppData\Local\Temp\opencode\`; genera 6 muestras
 verifica los cortes y el contraste con la letra blanca. Hay que stubear
 `requests` antes de importar `procesar_oferta` (en este equipo no está
 instalado).
+
+---
+
+## 11. Caída de la noche del 30-nov al 1-dic-2026 (arreglada)
+
+**Qué pasó.** 13 corridas seguidas (runs 2741 a 2753, entre 02:30 y 08:30
+UTC) fallaron en el paso `python -u revisar_canales.py`, a los 8-11
+segundos. Las de antes y después salieron en verde; no hubo ningún commit
+de código entre la buena y la mala.
+
+**La causa fue una sola línea.** Al sumar Éxito a la familia MercadoLibre,
+la variable `es_meli` se renombró a `es_cop_exacto` en
+`extraer_precio_original`, pero quedó un `es_meli` viejo en
+`reescribir_texto` (rama del enlace de prueba de Prime). Python no lo
+detecta al leer el archivo, solo al ejecutar esa rama:
+
+```
+NameError: name 'es_meli' is not defined
+```
+
+**Por qué era intermitente.** El `es_meli` estaba a la derecha de un `and`:
+
+```python
+if (insignia de Prime) and not es_meli:
+    ...  # enlace "Prueba gratis de Prime"
+```
+
+Python solo evalúa el lado derecho si la oferta **trae insignia de
+Prime**. Por eso las corridas 2740, 2754 y 2755 pasaron: ninguna topó una
+oferta Prime en ese momento.
+
+**Arreglo.** `and not es_meli` → `and not es_cop_exacto`, con comentario
+de por qué (el enlace de Prime es exclusivo de Amazon). Además se renombró
+la variable local que quedaba con el nombre viejo, para que nadie se
+confunda después.
+
+**No se perdió nada.** Las corridas malas sí alcanzaron a guardar el
+estado (`estadisticas.json` subió de 7566 a 7610 `api_creators`), así que
+solo se perdió la publicación de esa franja, no los datos.
+
+**Cómo comprobarlo.** `probar_prime.py`, fuera del repo en
+`C:\Users\CUENTA\AppData\Local\Temp\opencode\` (mismo stub de `requests`).
+Cubre los cuatro casos: Amazon con Prime (era el que tumbaba la corrida),
+MercadoLibre con la misma insignia, Éxito con la misma insignia y Amazon
+sin insignia. Debe imprimir `TODO OK`.
+
+**Chequeo de nombres viejos.** `chk_nombres.py`, también fuera del repo:
+recorre el árbol de sintaxis de los 15 `.py` y avisa de cualquier nombre
+usado y no definido (el mismo tipo de bug). Hoy da 0 problemas.

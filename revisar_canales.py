@@ -957,17 +957,17 @@ def extraer_precio_original(texto_original, link):
     moneda = re.match(r"\s*(COP|USD|MXN|JPY|PEN|ARS|CLP|CAD|GBP)\b", resto)
     # MercadoLibre y Éxito no convierten moneda: el precio tachado también
     # debe mostrarse exacto, sin el colchón del 3.7% que se usa en Amazon.
-    es_meli = _precio_exacto(link)
+    es_cop_exacto = _precio_exacto(link)
 
     if moneda:
-        texto_cop = _convertir_a_cop(valor, moneda.group(1), sin_colchon=es_meli)
+        texto_cop = _convertir_a_cop(valor, moneda.group(1), sin_colchon=es_cop_exacto)
     elif re.match(r"^\$\d{1,3}(?:\.\d{3})+$", valor):
         # Formato COP sin la palabra "COP" ("$130.909" = 130.909 pesos)
-        texto_cop = _convertir_a_cop(valor, "COP", sin_colchon=es_meli)
+        texto_cop = _convertir_a_cop(valor, "COP", sin_colchon=es_cop_exacto)
     elif urlsplit(link).netloc.endswith("amazon.com"):
         texto_cop = _convertir_a_cop(valor, "USD")
     else:
-        texto_cop = _convertir_a_cop(valor, "COP", sin_colchon=es_meli)
+        texto_cop = _convertir_a_cop(valor, "COP", sin_colchon=es_cop_exacto)
 
     if "COP" not in texto_cop:
         return None  # no se pudo convertir: mejor no mandar precio que mandarlo mal
@@ -1571,7 +1571,9 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None):
     # config.py, así que se publica con el tag real: el mensaje de revisión
     # lo oculta con quitar_tag_afiliado() igual que cualquier otro link, pero
     # el texto guardado y publicado lo conserva.
-    if (BADGE_ENVIO_PRIME in badges or BADGE_PRIME_EXCLUSIVA in badges) and not es_meli:
+    # es_cop_exacto (MercadoLibre y Éxito): el enlace de Prime es solo de
+    # Amazon, así que en esas dos tiendas no se agrega.
+    if (BADGE_ENVIO_PRIME in badges or BADGE_PRIME_EXCLUSIVA in badges) and not es_cop_exacto:
         id_afiliado_amazon = TIENDAS.get("amazon.", {}).get("id_afiliado")
         if id_afiliado_amazon:
             # Línea en blanco antes para separar el bloque del enlace de la
