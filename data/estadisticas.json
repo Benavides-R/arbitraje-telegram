@@ -8,11 +8,11 @@
   "imagenes_origen": {
     "fallo": 291,
     "navegador": 614,
-    "html": 2684,
+    "html": 2685,
     "captcha": 5872,
     "navegador_tras_captcha": 357,
     "asin": 868,
-    "api_creators": 7565
+    "api_creators": 7566
   },
   "tiempo_navegador": {
     "segundos": 23867.9,
