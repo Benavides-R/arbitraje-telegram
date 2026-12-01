@@ -8,22 +8,22 @@
   "imagenes_origen": {
     "fallo": 294,
     "navegador": 615,
-    "html": 2686,
+    "html": 2689,
     "captcha": 5872,
     "navegador_tras_captcha": 357,
     "asin": 868,
-    "api_creators": 7809
+    "api_creators": 7841
   },
   "tiempo_navegador": {
     "segundos": 23883.9,
     "intentos": 7041
   },
   "auto_publicadas": {
-    "ElPromoHunter": 358,
-    "ReviuDescuentos": 277,
-    "Clubgratis": 56,
-    "DescuentosTech": 63,
-    "ofertu": 71,
+    "ElPromoHunter": 370,
+    "ReviuDescuentos": 289,
+    "Clubgratis": 59,
+    "DescuentosTech": 66,
+    "ofertu": 73,
     "Manual": 1
   }
 }
