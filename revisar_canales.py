@@ -310,9 +310,51 @@ def limpiar_link_tienda(link, dominio):
     if dominio == "mercadolibre.com":
         return _limpiar_link_meli(link)
 
+    if dominio == "exito.com":
+        return _limpiar_link_exito(link)
+
     # Otras tiendas: por ahora se dejan tal cual (se puede limpiar cada una
     # cuando conectemos su afiliado específico).
     return link
+
+
+def _limpiar_link_exito(link):
+    """Deja solo https://www.exito.com/<slug>-<id>/p, sin query.
+
+    El link de afiliado de Éxito lo genera el panel de Clickam para CADA
+    producto y no se puede armar a mano, así que aquí solo se limpia el link
+    del producto: el dueño lo reemplaza desde el interno con el suyo.
+    Devuelve None si lo que llegó no es una ficha (home, búsqueda, roto)."""
+    partes = urlsplit(link)
+    ruta = partes.path.rstrip("/")
+    if not re.search(r"/p$", ruta):
+        return None
+    if not re.search(r"-\d{4,}/p$", ruta):
+        return None  # sin ID de producto no hay ficha que publicar
+    return f"https://www.exito.com{ruta}"
+
+
+def _id_producto_exito(link):
+    """ID del producto de Éxito (el número antes de /p), para el
+    anti-duplicado. Se devuelve con prefijo para no chocar con ASIN/MCO."""
+    m = re.search(r"-(\d{4,})/p$", urlsplit(link).path.rstrip("/"))
+    return f"EXITO:{m.group(1)}" if m else None
+
+
+def _titulo_desde_slug(link):
+    """Título legible sacado del link ("colchon-spring-doble-...-3225456"),
+    para cuando el mensaje del canal no trae un título usable. Éxito se lee a
+    mano, así que esto es solo un respaldo; el dueño puede corregirlo con
+    "titulo: ..." desde el interno."""
+    ruta = urlsplit(link).path.strip("/")
+    if not ruta:
+        return None
+    slug = re.sub(r"-\d{4,}$", "", ruta.split("/")[0])
+    palabras = [p for p in slug.split("-") if p and not p.isdigit()]
+    if not palabras:
+        return None
+    titulo = " ".join(palabras)[:120]
+    return titulo[:1].upper() + titulo[1:]
 
 
 # Acortadores propios de Amazon (EE.UU.). Muchos canales no pegan el link
@@ -763,6 +805,14 @@ def extraer_cupon(texto_original):
     return codigos
 
 
+def _precio_exacto(link):
+    """True si el precio del link es el que se cobra tal cual, sin colchón de
+    cambio: MercadoLibre y Éxito son tiendas colombianas con precio en pesos
+    (no hay conversión de por medio)."""
+    netloc = urlsplit(link).netloc.lower()
+    return "mercadolibre." in netloc or "exito.com" in netloc
+
+
 def extraer_precio(texto_original, link, sin_colchon=False):
     """
     Busca el primer valor de precio ($XX.XX o similar) en el mensaje original.
@@ -905,9 +955,9 @@ def extraer_precio_original(texto_original, link):
     valor = "$" + re.sub(r"^[\$💰]\s?", "", m.group(1)).strip()
     resto = texto[m.end():m.end() + 6]
     moneda = re.match(r"\s*(COP|USD|MXN|JPY|PEN|ARS|CLP|CAD|GBP)\b", resto)
-    # MercadoLibre Colombia no convierte moneda: el precio tachado también
+    # MercadoLibre y Éxito no convierten moneda: el precio tachado también
     # debe mostrarse exacto, sin el colchón del 3.7% que se usa en Amazon.
-    es_meli = "mercadolibre." in urlsplit(link).netloc.lower()
+    es_meli = _precio_exacto(link)
 
     if moneda:
         texto_cop = _convertir_a_cop(valor, moneda.group(1), sin_colchon=es_meli)
@@ -954,8 +1004,8 @@ def _convertir_a_cop(precio_texto, moneda, sin_colchon=False):
     ningún lado. Aplica un colchón de seguridad y redondea hacia ARRIBA,
     a la centena, para no mostrar menos de lo que realmente se cobra.
 
-    sin_colchon=True (MercadoLibre): el precio se muestra EXACTO, tal como
-    aparece en la publicación -- sin +3.7%, sin redondeo y sin el "~" de
+    sin_colchon=True (MercadoLibre y Éxito): el precio se muestra EXACTO, tal
+    como aparece en la publicación -- sin +3.7%, sin redondeo y sin el "~" de
     aproximado. Ahí no hay conversión de moneda, es el precio que se cobra."""
     if moneda == "COP":
         # Ya viene en COP, pero igual se le aplica el mismo colchón del
@@ -1468,7 +1518,7 @@ def generar_hashtags(titulo, texto_original):
     return ["#Ofertas", "#Descuentos"]
 
 
-def reescribir_texto(texto_original, link):
+def reescribir_texto(texto_original, link, titulo_respaldo=None):
     """
     Arma el mensaje final con campos fijos: producto, calificación (si se
     detecta), precio (si se detecta), cupón (o "no necesita"), link, y aviso
@@ -1476,15 +1526,21 @@ def reescribir_texto(texto_original, link):
     Calificación y precio se extraen del texto original con reglas simples
     (no con IA), para no inventar datos que no estaban ahí.
 
+    titulo_respaldo (opcional): título a usar si el mensaje no trae uno
+    usable (hoy solo Éxito, que saca el nombre del link).
+
     Devuelve (mensaje, titulo, precio) -- titulo y precio se devuelven
     aparte para que quien llama pueda decidir si la oferta cumple el
     mínimo de campos requeridos antes de mandarla a revisión.
     """
     titulo = _extraer_titulo(texto_original)
-    # MercadoLibre: precio exacto de la publicación, sin colchón del 3.7%
-    # ni redondeo (el cliente paga justo eso, no hay conversión de moneda).
-    es_meli = "mercadolibre." in urlsplit(link).netloc
-    precio = extraer_precio(texto_original, link, sin_colchon=es_meli)
+    if not titulo and titulo_respaldo:
+        titulo = titulo_respaldo
+    # MercadoLibre y Éxito: precio exacto de la publicación, sin colchón del
+    # 3.7% ni redondeo (el cliente paga justo eso, no hay conversión de
+    # moneda -- las dos son tiendas colombianas con precio en pesos).
+    es_cop_exacto = _precio_exacto(link)
+    precio = extraer_precio(texto_original, link, sin_colchon=es_cop_exacto)
     badges = extraer_badges(texto_original)
     calificacion = extraer_calificacion(texto_original)
     cupon = extraer_cupon(texto_original)
@@ -1861,6 +1917,8 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
             clave_dup = m_asin.group(1)
     elif dominio == "mercadolibre.com":
         clave_dup = _id_producto_meli(link_limpio)
+    elif dominio == "exito.com":
+        clave_dup = _id_producto_exito(link_limpio)
 
     # Las ofertas que manda el admin a mano NUNCA se bloquean por duplicado:
     # a veces el cupón cambia o se agota y vuelve a subir el mismo producto
@@ -1887,19 +1945,38 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     if not link_con_afiliado:
         print(f"[SKIP] {oferta_id}: no se pudo generar link de afiliado propio, se descarta")
         return
-    texto_nuevo, titulo, precio = reescribir_texto(texto_analisis, link_con_afiliado)
+    texto_nuevo, titulo, precio = reescribir_texto(
+        texto_analisis,
+        link_con_afiliado,
+        titulo_respaldo=_titulo_desde_slug(link_limpio) if dominio == "exito.com" else None,
+    )
 
     # Filtro de mínimos: si no se pudo sacar título o precio, no vale la
     # pena mandarla a revisión -- el link (link_con_afiliado) ya está
     # garantizado en este punto, siempre lo tiene toda oferta que llega aquí.
+    # Excepción: Éxito. Su ficha responde 403 al bot, así que si el mensaje
+    # del canal no trae precio se manda igual al interno y el dueño lo
+    # completa con "precio: $X" antes de responder con su link.
     if not titulo or not precio:
-        faltante = "título" if not titulo else "precio"
-        print(f"[SKIP] {oferta_id}: sin {faltante}, no cumple el mínimo, se descarta")
-        return
+        if dominio == "exito.com" and titulo:
+            print(f"[INFO] {oferta_id}: Éxito sin precio en el mensaje, "
+                  f"va al interno para completarlo a mano")
+        else:
+            faltante = "título" if not titulo else "precio"
+            print(f"[SKIP] {oferta_id}: sin {faltante}, no cumple el mínimo, se descarta")
+            return
 
     # La imagen se pide con el link LIMPIO (sin tag de afiliado): ninguna
     # petición automática del script debe contar como clic nuestro.
-    if url_imagen_manual and _es_imagen_valida(url_imagen_manual) and _imagen_descargable(url_imagen_manual):
+    if dominio == "exito.com":
+        # La ficha de Éxito da 403 a los servidores (Cloudflare) y abrirla
+        # solo gasta ~1 min. La foto la manda el dueño desde el interno;
+        # solo se usa si él la puso explícitamente en una oferta manual.
+        url_imagen = None
+        if url_imagen_manual and _es_imagen_valida(url_imagen_manual) \
+                and _imagen_descargable(url_imagen_manual):
+            url_imagen = url_imagen_manual
+    elif url_imagen_manual and _es_imagen_valida(url_imagen_manual) and _imagen_descargable(url_imagen_manual):
         url_imagen = url_imagen_manual
     else:
         url_imagen = extraer_imagen_producto(link_limpio)
@@ -1926,6 +2003,10 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
         # así que la oferta nunca se auto-publica: va al interno para que el
         # dueño la revise a mano.
         "revision_manual": dominio == "amazon." and _es_amazon_jp(urlsplit(link_limpio).netloc),
+        # Éxito: el link de afiliado es por producto (panel de Clickam) y la
+        # ficha da 403 al bot. Va al interno; se publica sola cuando el dueño
+        # responde con la foto y con su link (ver aprobaciones.py).
+        "exito_manual": dominio == "exito.com",
         "fecha_mensaje": fecha_mensaje,
     }
 
@@ -2052,7 +2133,9 @@ def finalizar_oferta(prep):
         print(f"[OFERTA] {dominio} -> {motivo}, enviada a revisión manual ({oferta_id})")
         # Mandar a revisión NO marca el ASIN: si no se publica, el producto
         # queda libre para volver a aparecer cuando quiera.
-        enviar_para_revision(oferta_id, texto_nuevo, url_imagen, texto_original=texto, asin=asin)
+        enviar_para_revision(oferta_id, texto_nuevo, url_imagen, texto_original=texto, asin=asin,
+                             exito_manual=prep.get("exito_manual", False),
+                             auto_bloqueada=hay_prohibida)
     else:
         print(f"[OFERTA] {dominio} -> publicando directo")
         publicado = publicar_oferta_completa(texto_nuevo, url_imagen, texto_original=texto)

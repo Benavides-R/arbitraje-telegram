@@ -46,7 +46,7 @@ AUTO_PUBLICAR_SI_COMPLETA = True
 # oferta completa puede auto-publicarse igual que Amazon. Si algún día
 # quieres volver a revisarlas todas a mano, basta con agregar
 # "mercadolibre.com" a esta lista.
-TIENDAS_SIEMPRE_MANUAL = ["temu.com", "aliexpress.com"]
+TIENDAS_SIEMPRE_MANUAL = ["temu.com", "aliexpress.com", "exito.com"]
 
 # Ofertas que se DESCARTAN al instante: ni a revisión ni a auto-publicación
 # (se saltan apenas se detecta el dominio). Ahorra tiempo de revisión con
@@ -319,6 +319,16 @@ TIENDAS = {
         "parametro": "matt_tool",
         "palabra": "mm20260910150339745",
     },
+    # Éxito (Clickam). No hay forma de armar el link de afiliado solo: el
+    # panel de Clickam genera UN link por producto (el número final,
+    # /3490668, es el registro del link) y su API está detrás de Cloudflare,
+    # que bloquea a los servidores (403). Además la ficha del producto
+    # responde 403 al bot, así que tampoco se puede sacar la foto sola.
+    #
+    # Flujo (mensual, pocas ofertas): la oferta te llega al interno, tú
+    # respondes con la FOTO y luego con tu LINK de afiliado, y el bot la
+    # publica sola en cuanto tenga las dos cosas.
+    "exito.com": {"afiliado_activo": False, "id_afiliado": None},
 }
 
 # Palabras clave: si el mensaje del canal origen NO contiene ninguno de estos

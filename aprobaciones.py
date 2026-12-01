@@ -30,6 +30,10 @@ _RE_LINK_IMAGEN = re.compile(
     r"https?://(?:\S*media-amazon\.com/images/\S+|\S*?\.(?:jpe?g|png|webp)\b\S*)", re.IGNORECASE
 )
 
+# Link de Éxito (producto o de afiliado de Clickam).
+_RE_LINK_EXITO = re.compile(r"https?://\S*exito\.com/\S+", re.IGNORECASE)
+_LINEA_VER_OFERTA = re.compile(r"⚡ Ver oferta: \S+")
+
 PENDIENTES_FILE = Path(__file__).parent / "data" / "pendientes_revision.json"
 OFFSET_FILE = Path(__file__).parent / "data" / "ultimo_update_id.txt"
 
@@ -153,12 +157,21 @@ def quitar_tag_afiliado(texto):
     return re.sub(r"https?://\S+", lambda m: _quitar_tag_de_url(m.group(0)), texto)
 
 
-def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin=None):
+def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin=None,
+                         exito_manual=False, auto_bloqueada=False):
     """Manda la oferta candidata al chat del admin, con botones para decidir.
     Guarda el message_id del envío, para poder detectar después si le
     respondes con una foto propia. Guarda también el ASIN: solo se marcará
     como "usado" (bloqueo 12h) si la oferta termina PUBLICADA (✅), no al
-    mandarla a revisión."""
+    mandarla a revisión.
+
+    exito_manual: oferta de Éxito, que no se puede completar sola (link de
+    afiliado por producto y ficha bloqueada por Cloudflare). Se publica sola
+    en cuanto el admin responde con la foto y con su link.
+
+    auto_bloqueada: el título está en la lista negra (ropa interior/lencería).
+    Esas nunca se publican solas: aunque el admin complete foto y link, hay
+    que tocar Publicar."""
     if not ADMIN_CHAT_ID:
         print("[WARN] MODO_REVISION activo pero ADMIN_CHAT_ID no está configurado -- se descarta")
         return
@@ -167,6 +180,8 @@ def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin
     pendientes[oferta_id] = {
         "texto": texto, "url_imagen": url_imagen, "creado": time.time(),
         "texto_original": texto_original, "asin": asin,
+        "exito_manual": bool(exito_manual),
+        "auto_bloqueada": bool(auto_bloqueada),
     }
     _guardar_pendientes(pendientes)
 
@@ -176,9 +191,23 @@ def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin
             {"text": "❌ Descartar", "callback_data": f"rechazar:{oferta_id}"},
         ]]
     }
-    pie = "\n\n💬 <i>O responde a este mensaje con \"si\" para publicar, o \"no\" para descartar.</i>"
 
-    encabezado = "🕵️ <b>Oferta pendiente de revisión</b>\n\n"
+    if exito_manual:
+        encabezado = (
+            "🛒 <b>Oferta de Éxito</b>\n\n"
+            "Responde a este mensaje con la <b>foto</b> del producto y luego "
+            "con tu <b>link de afiliado</b> (el que genera Clickam).\n"
+            "En cuanto tenga las dos cosas se publica sola, sin tocar Publicar.\n\n"
+        )
+        pie = ("\n\n💬 <i>Si falta el precio: responde \"precio: $X\". "
+               "Si el título salió mal: \"titulo: ...\".</i>")
+        if auto_bloqueada:
+            encabezado += ("⚠️ <b>Lista negra</b> (ropa interior/lencería): esta oferta "
+                           "no se publica sola; si de verdad la quieres, toca Publicar.\n\n")
+    else:
+        encabezado = "🕵️ <b>Oferta pendiente de revisión</b>\n\n"
+        pie = "\n\n💬 <i>O responde a este mensaje con \"si\" para publicar, o \"no\" para descartar.</i>"
+
     imagen_bytes = preparar_imagen_con_logo(url_imagen, tienda=tienda_de_url(texto)) if url_imagen else None
 
     # En el mensaje que ves tú, los links van SIN el tag de afiliado (tus
@@ -188,6 +217,8 @@ def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin
     texto_visible = quitar_tag_afiliado(texto)
 
     if imagen_bytes:
+        cuerpo_texto = encabezado + texto_visible + pie
+    elif exito_manual:
         cuerpo_texto = encabezado + texto_visible + pie
     else:
         cuerpo_texto = (encabezado + texto_visible + "\n\n📸 <i>Sin imagen -- responde a "
@@ -269,6 +300,76 @@ def _avisar_no_encontrada():
         }, timeout=15)
     except Exception:
         pass
+
+
+def _avisar(texto):
+    """Mensaje corto al chat del admin (nunca tumba la corrida)."""
+    try:
+        requests.post(f"{API}/sendMessage", data={
+            "chat_id": ADMIN_CHAT_ID, "text": texto,
+        }, timeout=15)
+    except Exception:
+        pass
+
+
+def _exito_falta(oferta):
+    """Qué le falta a una oferta de Éxito para publicarse sola.
+    None = está completa. Para las demás tiendas siempre None."""
+    if not oferta or not oferta.get("exito_manual"):
+        return None
+    if not oferta.get("imagen_base64") and not oferta.get("url_imagen"):
+        return "la foto"
+    if not oferta.get("link_exito"):
+        return "tu link de afiliado"
+    return None
+
+
+def _exito_auto(oferta_id, pendientes, publicar_func, marcar_publicado_func):
+    """Publica sola una oferta de Éxito ya completa (foto + link), salvo que
+    el título esté en la lista negra (ropa interior/lencería): esas nunca se
+    auto-publican, solo con el botón Publicar."""
+    oferta = pendientes.get(oferta_id)
+    if not oferta or _exito_falta(oferta):
+        return False
+    if oferta.get("auto_bloqueada"):
+        _avisar("⚠️ Esa oferta está en la lista negra (ropa interior/lencería): "
+                "no se publica sola. Toca Publicar si de verdad la quieres.")
+        return False
+    return _exito_publicar(oferta_id, pendientes, publicar_func, marcar_publicado_func)
+
+
+def _exito_publicar(oferta_id, pendientes, publicar_func, marcar_publicado_func):
+    """Publica una oferta de Éxito que ya tiene foto y link de afiliado.
+    Si no sale, la deja otra vez en la cola. Devuelve True si publicó."""
+    oferta = pendientes.pop(oferta_id, None)
+    if not oferta:
+        return False
+    try:
+        imagen_bytes = io.BytesIO(base64.b64decode(oferta["imagen_base64"])) \
+            if oferta.get("imagen_base64") else None
+        imagen_original_bytes = io.BytesIO(base64.b64decode(oferta["imagen_original_base64"])) \
+            if oferta.get("imagen_original_base64") else None
+        print(f"[EXITO] Publicando {oferta_id}")
+        publicado = publicar_func(
+            oferta["texto"], oferta.get("url_imagen"), imagen_bytes,
+            imagen_original_bytes, texto_original=oferta.get("texto_original"),
+        )
+    except Exception as e:
+        print(f"[ERROR] Éxito {oferta_id}: falló la publicación: {e}")
+        publicado = False
+
+    if publicado is False:
+        pendientes[oferta_id] = oferta
+        _avisar("⚠️ No se pudo publicar la de Éxito. Sigue en la cola: "
+                "respóndeme otra vez con tu link para reintentar.")
+        return False
+
+    if marcar_publicado_func:
+        marcar_publicado_func(oferta.get("asin"))
+    registrar_publicacion(oferta_id.split(":", 1)[0], texto=oferta["texto"], con_imagen=True)
+    time.sleep(60)  # mismo espaciado entre publicaciones que las demás
+    _avisar("✅ Éxito publicada.")
+    return True
 
 
 def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_func=None, asin_publicado_func=None):
@@ -356,15 +457,24 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                     pass
                 continue
 
+            falta_exito = _exito_falta(oferta) if accion == "aprobar" else None
             try:
                 requests.post(f"{API}/answerCallbackQuery", data={
                     "callback_query_id": callback["id"],
-                    "text": "Publicado ✅" if accion == "aprobar" else "Descartado ❌",
+                    "text": "Descartado ❌" if accion != "aprobar" else
+                            (f"⏳ Falta {falta_exito}" if falta_exito else "Publicado ✅"),
                 }, timeout=15)
             except Exception as e:
                 print(f"[WARN] No se pudo responder al botón: {e}")
 
             if accion == "aprobar":
+                # Éxito: no se publica hasta tener foto y link de afiliado.
+                # Si el admin toca Publicar antes, se le queda en la cola.
+                if falta_exito:
+                    pendientes[oferta_id] = oferta
+                    _avisar(f"⚠️ A la oferta de Éxito le falta {falta_exito}. "
+                            "Respóndeme con eso y se publica sola.")
+                    continue
                 asin = oferta.get("asin")
                 # Anti-duplicado: si el mismo producto ya se publicó hace
                 # menos de 12h (p. ej. te llegaron dos copias de la misma
@@ -495,9 +605,31 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                     # timeout), la foto se perdía y la oferta salía sin ella.
                     _guardar_pendientes(pendientes)
                     guardada = True
+                    # Si mandó el link en el pie de la foto, se toma igual
+                    # (evita un ida y vuelta extra).
+                    if pendientes[oferta_id_encontrada].get("exito_manual"):
+                        m_cap = _RE_LINK_EXITO.search(msg.get("caption") or "")
+                        if m_cap:
+                            link_cap = m_cap.group(0).rstrip(".,;)")
+                            pendientes[oferta_id_encontrada]["texto"] = _LINEA_VER_OFERTA.sub(
+                                lambda _m: f"⚡ Ver oferta: {link_cap}",
+                                pendientes[oferta_id_encontrada]["texto"], count=1,
+                            )
+                            pendientes[oferta_id_encontrada]["link_exito"] = link_cap
+                            _guardar_pendientes(pendientes)
+                    if pendientes[oferta_id_encontrada].get("exito_manual"):
+                        if _exito_falta(pendientes[oferta_id_encontrada]):
+                            ack = ("📸 Foto guardada. Ahora respóndeme con tu link de "
+                                   "afiliado de Éxito.")
+                        elif pendientes[oferta_id_encontrada].get("auto_bloqueada"):
+                            ack = "📸 Foto guardada. Está en lista negra: no se publica sola."
+                        else:
+                            ack = "📸 Foto guardada. Publicando..."
+                    else:
+                        ack = "📸 Imagen actualizada para esa oferta. Toca Publicar cuando quieras."
                     requests.post(f"{API}/sendMessage", data={
                         "chat_id": ADMIN_CHAT_ID,
-                        "text": "📸 Imagen actualizada para esa oferta. Toca Publicar cuando quieras.",
+                        "text": ack,
                     }, timeout=15)
             except Exception as e:
                 print(f"[WARN] No se pudo procesar la foto manual: {e}")
@@ -514,7 +646,56 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                     }, timeout=15)
                 except Exception:
                     pass
+                continue
+
+            # Éxito: si con esta foto ya quedó completa (el link llegó antes),
+            # se publica sola aquí mismo.
+            if pendientes.get(oferta_id_encontrada, {}).get("exito_manual") \
+                    and not _exito_falta(pendientes[oferta_id_encontrada]):
+                hubo_cambios_pendientes = True
+                _exito_auto(oferta_id_encontrada, pendientes, publicar_func, marcar_publicado_func)
+                _guardar_pendientes(pendientes)
             continue
+
+        # Caso 2a: respondiste con tu LINK DE AFILIADO a una oferta de Éxito.
+        # Se guarda en lugar del link del producto y, si ya hay foto, la
+        # oferta se publica sola (no hace falta tocar Publicar).
+        if msg and "text" in msg and "reply_to_message" in msg:
+            respondido_id = msg["reply_to_message"]["message_id"]
+            oferta_id_encontrada = next(
+                (oid for oid, datos in pendientes.items() if datos.get("message_id") == respondido_id),
+                None,
+            )
+            if oferta_id_encontrada and pendientes[oferta_id_encontrada].get("exito_manual"):
+                m_link = _RE_LINK_EXITO.search(msg["text"])
+                if m_link:
+                    link = m_link.group(0).rstrip(".,;)")
+                    datos = pendientes[oferta_id_encontrada]
+                    datos["texto"] = _LINEA_VER_OFERTA.sub(
+                        lambda _m: f"⚡ Ver oferta: {link}", datos["texto"], count=1
+                    )
+                    datos["link_exito"] = link
+                    hubo_cambios_pendientes = True
+                    _guardar_pendientes(pendientes)
+                    print(f"[EXITO] Link recibido para {oferta_id_encontrada}")
+                    if "utm_campaign" not in link:
+                        _avisar("⚠️ Ese link no parece de Clickam (no trae utm_campaign). "
+                                "Lo guardé igual, pero tal vez no te cuente la comisión.")
+                    falta = _exito_falta(datos)
+                    if falta:
+                        _avisar(f"🔗 Link guardado. Me falta {falta}.")
+                    else:
+                        _exito_auto(oferta_id_encontrada, pendientes,
+                                    publicar_func, marcar_publicado_func)
+                        _guardar_pendientes(pendientes)
+                    continue
+                # Respondió con algún link que no es de Éxito: se avisa y NO
+                # se toma como corrección de título (antes ese link se perdía
+                # y el título quedaba con una URL adentro).
+                if re.search(r"https?://\S+", msg["text"]):
+                    _avisar("⚠️ Ese link no es de Éxito, no lo guardé. "
+                            "Mándame el link de afiliado de Clickam (exito.com/...).")
+                    continue
 
         # Caso 2b: respondiste con un LINK DE IMAGEN (ej. el que copia la
         # extensión de Chrome) a una oferta de revisión que llegó sin foto.
@@ -534,6 +715,7 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                     continue
                 url_img = m_img.group(0)
                 aviso = "⚠️ No pude descargar esa imagen -- revisa el link o responde con una foto."
+                publicar_exito = False
                 try:
                     m = re.search(r"💸 Precio: (.+)", pendientes[oferta_id_encontrada]["texto"])
                     precio_badge = m.group(1).strip().lstrip("~").strip() if m else None
@@ -545,13 +727,27 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                         pendientes[oferta_id_encontrada]["url_imagen"] = url_img
                         hubo_cambios_pendientes = True
                         _guardar_pendientes(pendientes)
-                        aviso = "📸 Imagen actualizada para esa oferta. Toca Publicar cuando quieras."
+                        if pendientes[oferta_id_encontrada].get("exito_manual"):
+                            falta = _exito_falta(pendientes[oferta_id_encontrada])
+                            if falta:
+                                aviso = "📸 Foto guardada. Ahora respóndeme con tu link de afiliado de Éxito."
+                            elif pendientes[oferta_id_encontrada].get("auto_bloqueada"):
+                                aviso = "📸 Foto guardada. Está en lista negra: no se publica sola."
+                            else:
+                                aviso = "📸 Foto guardada. Publicando..."
+                                publicar_exito = True
+                        else:
+                            aviso = "📸 Imagen actualizada para esa oferta. Toca Publicar cuando quieras."
                 except Exception as e:
                     print(f"[WARN] No se pudo procesar el link de imagen: {e}")
                 try:
                     requests.post(f"{API}/sendMessage", data={"chat_id": ADMIN_CHAT_ID, "text": aviso}, timeout=15)
                 except Exception:
                     pass
+                if publicar_exito:
+                    _exito_auto(oferta_id_encontrada, pendientes,
+                                publicar_func, marcar_publicado_func)
+                    _guardar_pendientes(pendientes)
                 continue
 
         # Caso 3: respondiste con una PALABRA (alternativa a los botones, por
@@ -577,6 +773,12 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 if not oferta:
                     continue
                 if palabra in aprobar_palabras:
+                    falta_exito = _exito_falta(oferta)
+                    if falta_exito:
+                        pendientes[oferta_id_encontrada] = oferta
+                        _avisar(f"⚠️ A la oferta de Éxito le falta {falta_exito}. "
+                                "Respóndeme con eso y se publica sola.")
+                        continue
                     print(f"[REVISION] Aprobada por texto: {oferta_id_encontrada}")
                     publicada_ok = None
                     try:
@@ -658,10 +860,17 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 )
             pendientes[oferta_id_encontrada]["texto"] = texto_actualizado
             hubo_cambios_pendientes = True
+            if pendientes[oferta_id_encontrada].get("exito_manual"):
+                falta = _exito_falta(pendientes[oferta_id_encontrada])
+                mensaje_ack = (f"✏️ {etiqueta} actualizado. Me falta {falta} y se publica sola."
+                               if falta else f"✏️ {etiqueta} actualizado.")
+            else:
+                mensaje_ack = (f"✏️ {etiqueta} actualizado. Toca Publicar "
+                               f"(o responde \"si\") cuando quieras.")
             try:
                 requests.post(f"{API}/sendMessage", data={
                     "chat_id": ADMIN_CHAT_ID,
-                    "text": f"✏️ {etiqueta} actualizado. Toca Publicar (o responde \"si\") cuando quieras.",
+                    "text": mensaje_ack,
                 }, timeout=15)
             except Exception:
                 pass

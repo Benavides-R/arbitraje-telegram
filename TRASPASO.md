@@ -11,7 +11,7 @@ corrida (para ver el último: `git log --oneline -1`).
 
 ---
 
-## 0. Plan en curso (30-nov-2026): afiliado Éxito (Clickam)
+## 0. Plan en curso (30-nov-2026): Éxito entra por flujo MANUAL
 
 Esta sección es lo que hay que leer primero si se retoma el trabajo en otra
 máquina o con otra IA. Lo demás del documento sigue vigente.
@@ -23,42 +23,59 @@ máquina o con otra IA. Lo demás del documento sigue vigente.
 | `ccfe6d3` | Títulos de Clubgratis: "Agrega 3 al carrito", "Agregas 2 unidades", "3 unidades" y "40.27 con bancolblack" ya no se toman como nombre del producto (se ignoran como líneas de etiqueta). |
 | `cf30ea89` | Las ofertas **manuales** del admin ya no se bloquean por duplicado: ni en `preparar_oferta` (ASIN publicado <24 h) ni en el botón "Publicar" de `aprobaciones.py` (<12 h). El escaneo automático sigue bloqueando igual. |
 | `9dd31654` (previo) | Links `meli.la` de ElPromoHunter que caen en `/social/`: se saca el producto real del primer polycard, se usa su `og:image` como respaldo y se conserva el `MCO` exacto de `pdp_filters`. Precio tachado de MELI sin colchón. |
+| (pendiente de push) | **Éxito pasa a flujo manual** (ver 0.2). Logo de Éxito en la pastilla de la foto. Precio de Éxito exacto, sin colchón del 3.7 %. |
 
-### 0.2 Qué es Clickam y cómo es el link de Éxito
+### 0.2 Cómo funciona ahora Éxito (flujo manual)
 
-- **Clickam** es el programa de referidos de Éxito (`referidosexito.com`).
-  No es una red multimarca: es la plataforma propia de Éxito.
-- El link de afiliado **no usa un tag** como Amazon. Toda la identidad va en
-  los UTM:
+Clickam **no se puede automatizar**: su API y el panel están detrás de
+Cloudflare y bloquean a los servidores de GitHub Actions (403 "Un momento…",
+sin `cf_clearance`) incluso con Chrome real + xvfb. Se probó 3 veces en
+Actions (`46504276176`, `46504744699`, `46506280998`) y siempre falló, así
+que se borró el código de Clickam (`clickam.py`, `probar_clickam.py` y su
+workflow, commit `2c4b4d1c`). Los secrets `CLICKAM_USER` / `CLICKAM_PASS`
+quedaron creados pero **sin uso**.
 
-  ```
-  https://www.exito.com/<slug>-<id>/p
-    ?utm_source=clickam
-    &utm_medium=referral
-    &utm_campaign=<nombre><idUsuario>[/<idLink>]
-  ```
+Además la ficha de Éxito responde 403 al bot, así que tampoco se puede sacar
+la foto del producto sola. Por eso:
 
-- Ejemplos reales:
-  - Jorge: `utm_campaign=jorge102903%2F3482643` (`%2F` = `/`).
-  - Cristian: `utm_campaign=cristian%20david106944` (sin número).
-  - Cristian: `utm_campaign=cristian%20david106944/3490660` y `/3490659`.
-- **El número final es un ID por link**, no una campaña fija: los dos links
-  de Cristian son consecutivos (3490659 y 3490660) y el de Jorge es otro
-  (3482643). Lo genera el panel de Clickam al crear cada link. **No se debe
-  copiar el número de otra persona** (Jorge): podría atribuir mal o quedar
-  inválido.
+1. La oferta de Éxito que llega por un canal (hoy solo Clubgratis, vía
+   `btz.es`, que sí resuelve a `exito.com` desde el servidor) **no se
+   descarta**: `limpiar_link_tienda` deja
+   `https://www.exito.com/<slug>-<id>/p`, se toma el título del mensaje (o
+   del slug como respaldo) y el precio del texto.
+2. Va al chat interno con un encabezado especial: **"responde con la foto y
+   luego con tu link de afiliado"**. No se auto-publica aunque tenga todo.
+3. El dueño responde al mensaje con la **foto** (o pega el link de la
+   imagen) y luego con su **link de Clickam** (`exito.com/...utm_campaign=…`).
+   El bot guarda la foto, reemplaza el link del producto por el suyo y
+   **publica sola en esa misma corrida** cuando ya tiene las dos cosas (no
+   hace falta tocar Publicar). Si manda el link en el pie de la foto, también
+   sirve. Excepción: si el título está en la **lista negra** (ropa
+   interior/lencería), no se publica sola ni aunque esté completa; hay que
+   tocar Publicar a propósito.
+4. Si toca "Publicar" antes de tener foto + link, el bot avisa qué falta y
+   la deja en la cola. Si manda un link que no es de Éxito, avisa y no lo
+   guarda.
 
-### 0.3 Verificado con navegador real (30-nov-2026)
+Puntos del código: `config.py` (`TIENDAS["exito.com"]`,
+`TIENDAS_SIEMPRE_MANUAL`), `revisar_canales.py` (`_limpiar_link_exito`,
+`_id_producto_exito` clave `EXITO:<id>`, `_titulo_desde_slug`,
+`exito_manual` en el prep) y `aprobaciones.py` (`enviar_para_revision(...,
+exito_manual=True)`, `_exito_falta`, `_exito_publicar`, ramas de foto y de
+link en `revisar_actividad_admin`).
 
-- Los links de Cristian **abren bien**: el del colchón carga el producto y
-  entrega `og:image` del CDN oficial (`exitocol.vtexassets.com`); el de la
-  home carga la portada de Éxito.
-- Éxito responde **403 / "Un momento…"** a requests simples desde IP de
-  servidor (Cloudflare). Con Playwright (Chromium headless) pasa y devuelve
-  título, precio y `og:image`.
-- Si se abren varias fichas seguidas desde la misma IP, Cloudflare empieza a
-  pedir verificación: hay que ir **de a una, con espera** (10–20 s). El
-  scraper ya trabaja así (una oferta a la vez).
+### 0.3 Reglas del link de Clickam (para el dueño)
+
+- El link de afiliado **no usa tag**: la identidad va en los UTM
+  (`utm_source=clickam`, `utm_medium=referral`,
+  `utm_campaign=<nombre><idUsuario>/<idLink>`).
+- El número final (`/3490668`, `/3490660`…) **es un ID por link** que asigna
+  el panel de Clickam. No se puede inventar ni copiar de otra persona.
+- Los links viejos del dueño quedaron muertos cuando recreó la cuenta
+  (con Google no podía poner contraseña); hay que generar links nuevos.
+- Links de Éxito que llegan por canales traen la campaña de **otra** persona
+  (`bryan alexander82880/3347733`, `jorge102903/…`). Al limpiar el link se
+  quita esa query completa: nunca se publica la comisión ajena.
 
 ### 0.4 Qué canales mandan Éxito hoy
 
@@ -68,45 +85,22 @@ máquina o con otra IA. Lo demás del documento sigue vigente.
 - **ReviuDescuentos y ofertU**: ya no. Sus links `joylink.io` resuelven a
   Amazon (probados 6). El comentario viejo de `config.py` que decía
   "éxito u Olímpica" quedó desactualizado.
-- Las ofertas **manuales** del admin también funcionarían.
+- Las ofertas **manuales** del admin también funcionan (link pegado al bot).
 
-### 0.5 Decisión pendiente (bloqueante)
+### 0.5 Precio y logo de Éxito
 
-Hay que confirmar si Clickam atribuye con la campaña **sin** el número final:
-
-1. En el panel de Clickam, crear un link del mismo producto y otro "a mano"
-   con solo `cristian david106944`.
-2. Abrir los dos y mirar en el panel cuál registra clic.
-
-- **Plan A (preferido)**: si el link sin número registra → se deja
-  `EXITO_CAMPANA = "cristian david106944"` fijo en `config.py` y sale
-  automático.
-- **Plan B**: si solo registra el del panel → guardar el token de sesión de
-  Clickam como secret y pedir el link a su API interna cada vez que haya una
-  oferta de Éxito. Endpoints detectados en el bundle del panel:
-  `galio.grupo-exito.com/apiew/clickam/v1/<clave>/link/geturl`,
-  `link/savelinkreferred`, `link/savelinkwidget`. Están detrás de Cloudflare
-  y piden `Authorization: Bearer <token>`.
-
-### 0.6 Implementación propuesta (cuando se decida A o B)
-
-1. `config.py`: agregar `"exito.com"` a `TIENDAS` con
-   `afiliado_activo: True`, `id_afiliado`/campaña y el parámetro a usar.
-2. `revisar_canales.py`:
-   - `detectar_dominio_tienda`: reconocer `exito.com` por sufijo de host.
-   - `limpiar_link_tienda`: quitar query y dejar
-     `https://www.exito.com/<slug>/p` (conservar solo el path).
-   - `generar_link_afiliado`: agregar los tres UTM de Clickam.
-   - Duplicados: clave `EXITO:<id del path>` (el número antes de `/p`), para
-     no repetir el mismo producto.
-   - `btz.es` ya se resuelve solo si `exito.com` está en `TIENDAS`
-     (`resolver_link_final` acepta el redirect aunque la ficha dé 403).
-3. `procesar_oferta.py`: la imagen ya cae por la ruta de navegador
-   (`og:image`); verificar que no marque "captcha" falso.
-4. Pruebas: 3 links reales de Clubgratis + 1 manual; comprobar título,
-   precio, imagen y link con la campaña.
-5. **Primero en revisión**, no auto: dejar 1–2 días en la cola para validar
-   que el link atribuye antes de soltarlo automático.
+- Precio **exacto** en COP, sin el colchón del 3.7 % ni redondeo (igual que
+  MercadoLibre: es una tienda colombiana, no hay conversión de moneda). Ver
+  `_precio_exacto()` en `revisar_canales.py`.
+- Logo de Éxito (`assets/tiendas/exito.png`, círculo amarillo) en la pastilla
+  blanca de arriba a la derecha, como Amazon y MercadoLibre. El texto de la
+  pastilla va en minúscula ("éxito") porque así es el logo oficial.
+- Si el mensaje del canal no trae precio, la oferta **igual va al interno**
+  para completarlo (`precio: $X`) antes de responder con el link.
+- **Oferta Radar**: Éxito se omite por ahora (`enviar_a_oferta_radar` lo
+  detecta y sale). El sitio solo tiene tiendas Amazon y MercadoLibre; si se
+  mandara, entraría como "amazon" con link de exito.com y quedaría rota.
+  Cuando el sitio tenga la tienda "exito" se quita ese filtro.
 
 ### 0.7 Pendientes de la auditoría de 20 corridas (sin implementar)
 

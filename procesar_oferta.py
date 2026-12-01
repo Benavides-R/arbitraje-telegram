@@ -40,6 +40,8 @@ def tienda_de_url(url):
         return "mercadolibre.com"
     if "amazon." in url or "amzn.to" in url or "link.amazon" in url:
         return "amazon."
+    if "exito.com" in url:
+        return "exito.com"
     return None
 
 
@@ -461,8 +463,12 @@ def _cargar_fuente(tamano, estilo=None):
 
 
 # Logos de tienda que se pegan arriba a la derecha de la foto, para que se
-# vea de un vistazo si la oferta es de Amazon o de MercadoLibre.
-_TIENDAS_CON_LOGO = {"amazon.": "amazon", "mercadolibre.com": "mercadolibre"}
+# vea de un vistazo si la oferta es de Amazon, MercadoLibre o Éxito.
+_TIENDAS_CON_LOGO = {
+    "amazon.": "amazon",
+    "mercadolibre.com": "mercadolibre",
+    "exito.com": "exito",
+}
 _RUTA_LOGOS_TIENDA = Path(__file__).resolve().parent / "assets" / "tiendas"
 
 
@@ -470,6 +476,7 @@ _RUTA_LOGOS_TIENDA = Path(__file__).resolve().parent / "assets" / "tiendas"
 _COLORES_TIENDA = {
     "amazon": (255, 153, 0),         # naranja Amazon
     "mercadolibre": (52, 131, 250),  # azul MercadoLibre
+    "exito": (255, 232, 0),          # amarillo Éxito
 }
 
 # Rango de precio -> (relleno, borde) del badge. El corte es el precio en

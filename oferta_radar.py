@@ -328,6 +328,14 @@ def enviar_a_oferta_radar(texto_nuevo, url_imagen, precio_original=None):
     if not OFERTA_RADAR_API_KEY or not OFERTA_RADAR_URL:
         return None  # integración no configurada todavía -- no hace nada
 
+    # Éxito: el sitio todavía no tiene esa tienda (solo Amazon y MercadoLibre).
+    # Si se mandara, entraría como "amazon" con un link de exito.com y quedaría
+    # una oferta rota. Se omite hasta que el sitio la soporte.
+    m_link = re.search(r"⚡ Ver oferta: (https?://\S+)", texto_nuevo or "")
+    if m_link and "exito.com" in m_link.group(1).lower():
+        print("[Oferta Radar] SKIP: Éxito aún no está soportado en el sitio")
+        return None
+
     if not url_imagen:
         # No se descarga ni se genera otra imagen -- si la oferta se
         # aprobó con una foto subida a mano (sin URL pública), simplemente
