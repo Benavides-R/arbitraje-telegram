@@ -6,20 +6,20 @@
   },
   "ultimo_reporte": "2026-11-29",
   "imagenes_origen": {
-    "fallo": 335,
+    "fallo": 342,
     "navegador": 616,
     "html": 2691,
     "captcha": 5872,
     "navegador_tras_captcha": 357,
     "asin": 868,
-    "api_creators": 8323
+    "api_creators": 8326
   },
   "tiempo_navegador": {
-    "segundos": 24031.2,
-    "intentos": 7083
+    "segundos": 24057.1,
+    "intentos": 7090
   },
   "auto_publicadas": {
-    "ElPromoHunter": 543,
+    "ElPromoHunter": 553,
     "ReviuDescuentos": 432,
     "Clubgratis": 114,
     "DescuentosTech": 106,
