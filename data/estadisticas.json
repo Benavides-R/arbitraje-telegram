@@ -9,19 +9,19 @@
     "fallo": 343,
     "navegador": 616,
     "html": 2691,
-    "captcha": 5872,
+    "captcha": 5873,
     "navegador_tras_captcha": 357,
-    "asin": 868,
-    "api_creators": 8331
+    "asin": 869,
+    "api_creators": 8332
   },
   "tiempo_navegador": {
-    "segundos": 24061.1,
-    "intentos": 7091
+    "segundos": 24067.8,
+    "intentos": 7093
   },
   "auto_publicadas": {
     "ElPromoHunter": 558,
     "ReviuDescuentos": 432,
-    "Clubgratis": 115,
+    "Clubgratis": 117,
     "DescuentosTech": 106,
     "ofertu": 111,
     "Manual": 1
