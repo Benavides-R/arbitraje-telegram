@@ -1518,7 +1518,7 @@ def generar_hashtags(titulo, texto_original):
     return ["#Ofertas", "#Descuentos"]
 
 
-def reescribir_texto(texto_original, link, titulo_respaldo=None):
+def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario=None):
     """
     Arma el mensaje final con campos fijos: producto, calificación (si se
     detecta), precio (si se detecta), cupón (o "no necesita"), link, y aviso
@@ -1528,6 +1528,12 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None):
 
     titulo_respaldo (opcional): título a usar si el mensaje no trae uno
     usable (hoy solo Éxito, que saca el nombre del link).
+
+    link_secundario (opcional): el otro producto del mensaje, el que completa
+    el mínimo de compra del cupón. Va en su PROPIA línea, debajo de
+    "⚡ Ver oferta:" -- nunca en la misma línea y nunca con el prefijo
+    "⚡ Ver oferta:", para que Oferta Radar siga leyendo solo el producto
+    principal (sus patrones son por línea).
 
     Devuelve (mensaje, titulo, precio) -- titulo y precio se devuelven
     aparte para que quien llama pueda decidir si la oferta cumple el
@@ -1563,6 +1569,13 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None):
     ]
     lineas.append(f"🏷️ Cupón: {' + '.join(_partes_cupon) if cupon else '¡No necesita!'}")
     lineas.append(f"⚡ Ver oferta: {link}")
+
+    # Segundo producto: los cupones con mínimo de compra a veces necesitan
+    # otro artículo para llegar al monto. Va en su PROPIA línea y con su
+    # propio prefijo (nunca "⚡ Ver oferta:") para no confundir a Oferta
+    # Radar, que lee solo el producto principal.
+    if link_secundario:
+        lineas.append(f"➕ Suma este para llegar al mínimo: {link_secundario}")
 
     # Enlace de la prueba de Prime: cuando la oferta muestra la insignia
     # "🅿️ ¡Envío Gratis Con PRIME!" o la de "🅿️ Solo con Prime" (badges.py),
@@ -1842,6 +1855,73 @@ def publicar_pendientes_gratis():
     guardar_estado(estado)
 
 
+# Links de los canales aliados (Clubgratis manda joylink.io/clubgratis/...):
+# NO son productos, así que nunca sirven como "segundo producto".
+_RE_LINK_ALIADO = re.compile(r"joylink\.io|clubgratis", re.IGNORECASE)
+
+
+def _segundo_link_tienda(links, link_elegido, dominio_elegido, url_imagen_manual=None,
+                         link_limpio_elegido=None):
+    """Busca el SEGUNDO producto de un mensaje que trae dos links.
+
+    Sirve para los mensajes donde el cupón exige un mínimo de compra: el
+    primer link es el producto de la oferta y el segundo es el que completa
+    ese mínimo. Devuelve (link_limpio, dominio) o (None, None) si el mensaje
+    no trae otro producto de verdad.
+
+    Reglas:
+    - Nunca devuelve el link ya elegido ni el de la imagen del mensaje.
+    - Se saltan los links de canales aliados (joylink.io/clubgratis) y los de
+      tiendas pausadas o ignoradas.
+    - Se prefiere un link de la MISMA tienda que el principal; si no hay, se
+      usa el primero de otra tienda válida.
+    - Si el segundo link es el mismo producto (mismo ASIN / mismo ID), no
+      cuenta: no es otro producto.
+    """
+    candidatos = []
+    asin_principal = _asin_en_url(link_elegido) if dominio_elegido == "amazon." else None
+
+    for link in links:
+        if link == link_elegido or link == url_imagen_manual:
+            continue
+        if _RE_LINK_ALIADO.search(link):
+            continue
+        if _link_de_tienda_pausada(link):
+            continue
+
+        dominio = detectar_dominio_tienda(link)
+        if not dominio or dominio in TIENDAS_IGNORADAS:
+            continue
+
+        if dominio == "amazon.":
+            # Amazon JP / otras tiendas de Amazon no se usan como segundo
+            # producto (mismo criterio que la oferta principal, y de paso
+            # evita la verificación de ASIN contra amazon.com).
+            netloc = urlsplit(link).netloc.lower().split(":")[0]
+            if not _es_amazon_us(netloc) and not _es_acortador_amazon(link):
+                continue
+
+        limpio = limpiar_link_tienda(link, dominio)
+        if not limpio or limpio == link_elegido:
+            continue
+        if link_limpio_elegido and limpio == link_limpio_elegido:
+            continue  # es el mismo producto ya elegido, solo que sin limpiar
+
+        if dominio == "amazon." and asin_principal:
+            if _asin_en_url(limpio) == asin_principal:
+                continue  # es el mismo producto, no un segundo producto
+
+        candidatos.append((limpio, dominio))
+
+    if not candidatos:
+        return None, None
+
+    for limpio, dominio in candidatos:
+        if dominio == dominio_elegido:
+            return limpio, dominio
+    return candidatos[0]
+
+
 def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     """FASE 1: todos los filtros y la extracción (link, afiliado, texto,
     imagen) SIN decidir todavía nada. Devuelve el pedido preparado (dict)
@@ -1943,6 +2023,18 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
         print(f"[INFO] {oferta_id}: oferta manual, se ignora el bloqueo de "
               f"duplicados ({clave_dup})")
 
+    # Segundo producto del mensaje (el que completa el mínimo de compra del
+    # cupón). No entra en el bloqueo de duplicados ni se marca como
+    # publicado: ese control es solo del producto principal, para no
+    # gastarle el turno cuando después salga solo como oferta principal.
+    link_sec_limpio, dominio_sec = _segundo_link_tienda(
+        links_en_mensaje, link_final, dominio, url_imagen_manual,
+        link_limpio_elegido=link_limpio,
+    )
+    link_sec_afiliado = (
+        generar_link_afiliado(link_sec_limpio, dominio_sec) if link_sec_limpio else None
+    )
+
     link_con_afiliado = generar_link_afiliado(link_limpio, dominio)
     if not link_con_afiliado:
         print(f"[SKIP] {oferta_id}: no se pudo generar link de afiliado propio, se descarta")
@@ -1951,6 +2043,7 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
         texto_analisis,
         link_con_afiliado,
         titulo_respaldo=_titulo_desde_slug(link_limpio) if dominio == "exito.com" else None,
+        link_secundario=link_sec_afiliado,
     )
 
     # Filtro de mínimos: si no se pudo sacar título o precio, no vale la

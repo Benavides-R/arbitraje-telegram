@@ -15,6 +15,10 @@ CANALES_ORIGEN = [
     # Reviu/ofertU: ~15 mensajes/hora, ~2/3 son Amazon y el resto Éxito u
     # Olímpica, que se descartan solos porque no son tiendas soportadas.
     "DescuentosTech",
+    # Republicadescuentos: canal nuevo (2026-12-01). Entra con cupo propio de
+    # 4 por corrida, que sale de bajar ElPromoHunter y ReviuDescuentos de 12
+    # a 10 -- el tope de 40 por corrida NO cambia.
+    "Republicadescuentos",
     # "Gio_Makers" -- quitado: falló en las 2 corridas (antes y después del
     # arreglo de Playwright), sus links de btz.es no se resuelven bien.
 ]
@@ -386,10 +390,12 @@ MAX_OFERTAS_POR_CORRIDA = 40
 
 # Cuota por canal (en vez de repartir parejo) -- los que más rinden reciben
 # más cupo. Si un canal no está aquí, usa 5 por defecto.
-# Reparto: 12 + 12 + 4 + 8 + 4 = 40 (justo el tope de la corrida).
+# Reparto: 10 + 10 + 4 + 8 + 4 + 4 = 40 (justo el tope de la corrida).
+# 2026-12-01: entra Republicadescuentos con 4. Ese cupo sale de bajar
+# ElPromoHunter y ReviuDescuentos de 12 a 10 (no se toca el tope de 40).
 CUOTA_POR_CANAL = {
-    "ElPromoHunter": 12,
-    "ReviuDescuentos": 12,
+    "ElPromoHunter": 10,
+    "ReviuDescuentos": 10,
     # Clubgratis baja de 8 a 4: publica ~4 mensajes/hora (2 por corrida), así
     # que nunca usaba el cupo de 8 -- en las últimas 10 corridas preparó ~3.4
     # por corrida. El cupo que sobraba se le da a DescuentosTech.
@@ -404,6 +410,9 @@ CUOTA_POR_CANAL = {
     # Con 4 por corrida alcanza para lo nuevo: lo que repite de Reviu o
     # ElPromoHunter lo frena el bloqueo de duplicados sin gastar cupo.
     "DescuentosTech": 4,
+    # Republicadescuentos: canal nuevo, entra con 4 por corrida. Si en las
+    # próximas corridas rinde más, se le puede subir el cupo.
+    "Republicadescuentos": 4,
 }
 
 # Si el mismo producto de Amazon (mismo ASIN) ya se publicó hace menos de

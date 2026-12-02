@@ -5,9 +5,11 @@ desplegado, qué reglas rigen hoy, qué se midió con datos reales y qué falta
 decidir. **No sustituye al código**: si algo aquí no coincide con
 `config.py` / `revisar_canales.py`, manda el código.
 
-Último cambio de código: `cf30ea89` (30-nov-2026). Después de ese commit el
-bot sigue agregando commits de estado con los datos de `data/` en cada
-corrida (para ver el último: `git log --oneline -1`).
+Último cambio de código: 1-dic-2026 (segundo producto en el mensaje y canal
+`Republicadescuentos`; ver §12). Antes, `cf30ea89` (30-nov-2026) y el
+arreglo del `NameError` de Prime (§11). Después de cada cambio el bot sigue
+agregando commits de estado con los datos de `data/` en cada corrida (para
+ver el último: `git log --oneline -1`).
 
 ---
 
@@ -529,3 +531,90 @@ sin insignia. Debe imprimir `TODO OK`.
 **Chequeo de nombres viejos.** `chk_nombres.py`, también fuera del repo:
 recorre el árbol de sintaxis de los 15 `.py` y avisa de cualquier nombre
 usado y no definido (el mismo tipo de bug). Hoy da 0 problemas.
+
+---
+
+## 12. Segundo producto en el mensaje + canal Republicadescuentos (1-dic-2026)
+
+Dos cambios de esta sesión: una **segunda línea con otro link** para cuando
+un cupón exige comprar más de un producto, y **un canal de origen nuevo**.
+
+### 12.1 Qué se publica ahora
+
+Cuando el mensaje del canal trae **más de un link de tienda válido**, el
+post sale con dos líneas de link en vez de una:
+
+```
+📦 <b>Producto:</b> Cafetera Oster 12 tazas
+🏷️ Cupón: 20% en la segunda unidad
+⚡ Ver oferta: https://www.amazon.com/dp/B0C1AAAAAA?tag=benatechs00-20
+➕ Suma este para llegar al mínimo: https://www.amazon.com/dp/B0C2BBBBBB?tag=benatechs00-20
+```
+
+- La línea nueva es `➕ Suma este para llegar al mínimo: <link>`.
+- Antes **solo se publicaba el primer link válido** y los demás se
+  descartaban sin aviso; por eso el cupón de "mínimo de compra" quedaba
+  incompleto.
+- Si el mensaje trae **un solo link**, el post sale exactamente igual que
+  antes (no aparece la línea nueva).
+
+### 12.2 Qué link se elige como segundo
+
+`_segundo_link_tienda()` (en `revisar_canales.py`, justo antes de
+`preparar_oferta`) decide. Orden de preferencia:
+
+1. Un link de **la misma tienda** que el principal (así el cupón suele
+   aplicar al mismo carrito).
+2. Si no hay, el primero de **otra tienda válida**.
+
+Se descartan siempre: el link ya elegido como principal, el de la línea
+`imagen:`, los de `joylink.io` / `clubgratis` (links de afiliado ajenos),
+los de tiendas pausadas (`TIENDAS_IGNORADAS`) y cualquier link con el mismo
+ASIN/ID que el principal (mismo producto repetido con otro parámetro).
+
+### 12.3 Lo que NO hace (a propósito)
+
+- **No marca el ASIN como publicado** ni entra en el bloqueo de 24 h. Si
+  después ese producto sale como oferta principal, se publica normal.
+- **No toca Oferta Radar.** `oferta_radar.py` lee por línea
+  `📦 <b>Producto:</b> …` y `⚡ Ver oferta: …`; la línea `➕ …` no coincide
+  con ninguno de los dos patrones, así que Radar sigue leyendo **solo el
+  producto principal**. Hay pruebas que lo confirman.
+- **No reutiliza el prefijo** `⚡ Ver oferta:` (era el riesgo de que Radar
+  tomara dos ofertas del mismo post).
+
+### 12.4 Cuántas ofertas lo usan en la práctica
+
+Medido sobre las 62 ofertas reales de `data/pendientes_revision.json`:
+**43 traen 1 link**, **19 traen 2**, **ninguna trae 3 o más**. De esas 19,
+**12 son producto + link del canal Clubgratis** (se descartan por
+`joylink.io`/`clubgratis`) y **7 son dos links cortos de Amazon distintos**.
+O sea: la línea nueva aparece en **~1 de cada 9 ofertas o menos**.
+
+### 12.5 Canal Republicadescuentos
+
+- Agregado a `CANALES_ORIGEN` en `config.py`.
+- Entra con **cupo 4** en `CUOTA_POR_CANAL`. Para que el total siguiera
+  siendo 40, se bajaron dos canales de 12 a 10:
+  `ElPromoHunter` 12→10 y `ReviuDescuentos` 12→10.
+- Reparto vigente: `ElPromoHunter 10 + ReviuDescuentos 10 + Clubgratis 4 +
+  ofertu 8 + DescuentosTech 4 + Republicadescuentos 4 = 40`.
+- `MAX_OFERTAS_POR_CORRIDA` sigue en 40 (no se tocó).
+- No se implementó repartir "cupo sobrante" en una segunda pasada (idea
+  descartada). Lo que no se alcanza a procesar se retoma en la corrida
+  siguiente; solo se descarta lo de más de 6 horas.
+
+### 12.6 Cómo comprobarlo
+
+Dos scripts fuera del repo, en `C:\Users\CUENTA\AppData\Local\Temp\opencode\`
+(necesitan el stub de `requests` porque en este equipo no está instalado):
+
+- `prueba_producto2.py` — 19 comprobaciones: dos productos, un solo
+  producto, casos que NO son segundo producto (Clubgratis, repetido, mismo
+  ASIN, link de la imagen, tienda distinta, preferencia por la misma
+  tienda) y que Oferta Radar siga leyendo solo el principal.
+- `pruebas_seco.py` — 30 comprobaciones en seco del flujo normal.
+
+Ambos deben salir sin fallos. En Facebook el post con dos links muestra una
+sola vista previa (la del primer link): es comportamiento normal de
+Facebook, no un error.
