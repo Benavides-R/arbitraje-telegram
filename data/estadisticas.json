@@ -12,17 +12,17 @@
     "captcha": 5873,
     "navegador_tras_captcha": 357,
     "asin": 869,
-    "api_creators": 8476
+    "api_creators": 8487
   },
   "tiempo_navegador": {
     "segundos": 24096.9,
     "intentos": 7101
   },
   "auto_publicadas": {
-    "ElPromoHunter": 599,
-    "ReviuDescuentos": 474,
-    "Clubgratis": 120,
-    "DescuentosTech": 125,
+    "ElPromoHunter": 603,
+    "ReviuDescuentos": 476,
+    "Clubgratis": 121,
+    "DescuentosTech": 128,
     "ofertu": 119,
     "Manual": 1,
     "Republicadescuentos": 1

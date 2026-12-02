@@ -179,16 +179,6 @@
     "auto_bloqueada": true,
     "message_id": 32873
   },
-  "ofertu:15340": {
-    "texto": "📦 <b>Producto:</b> Sartén de Titanio de 12 Pulgadas con Tapa Libre de PFAS/PFOA/PTFE + BANCOLMARTES\n\n💸 Precio: ~$152.500 COP\n🚚 ¡Envío GRATIS!\n🏷️ Cupón: <code>EP9M67MP</code> + <code>BANCOLMARTES</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H1N5T2FH?smid=ALZJ4WV7O9AU1&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-    "url_imagen": null,
-    "creado": 1796220113.3047721,
-    "texto_original": "Sartén de Titanio de 12 Pulgadas con Tapa Libre de PFAS/PFOA/PTFE + BANCOLMARTES\n💲 $ 147.003💰\n🔻 Código: EP9M67MP🏷️\n🚚 ¡Envío gratis!🚀\n🔗 https://joylink.io/amazon/superb-tagine-design-frying-pan",
-    "asin": "B0H1N5T2FH",
-    "exito_manual": false,
-    "auto_bloqueada": false,
-    "message_id": 32877
-  },
   "Clubgratis:63484": {
     "texto": "📦 <b>Producto:</b> Apple MacBook Pro 2026 de 16,3 pulgadas, M5 Max, 36 GB de memoria unificada, plata\n\n💸 Precio: ~$1.380.200 COP\n📦 Requiere Casillero USA\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0HPMGM3QW?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #MacBookPro #Apple",
     "url_imagen": "https://m.media-amazon.com/images/I/31cSPQ2GJIL._SL500_.jpg",
@@ -558,5 +548,15 @@
     "exito_manual": false,
     "auto_bloqueada": false,
     "message_id": 32926
+  },
+  "ElPromoHunter:92285": {
+    "texto": "📦 <b>Producto:</b> Vasos de plástico con tapa y pajitas de 16 oz, paquete de 100 unidades.\n\n⭐️ Calificación: 4.9 (43)\n💸 Precio: ~$58.300 COP\n🅿️ ¡Envío Gratis Con PRIME!\n🏷️ Cupón: <code>GOTOCUP16</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0HDYN8PNT?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/41R+UImI6wL._SL500_.jpg",
+    "creado": 1796243728.1465526,
+    "texto_original": "🅿️¡Envío Gratis Con PRIME!🅿️\n\n📦 Producto: Vasos de plástico con tapa y pajitas de 16 oz, paquete de 100 unidades.\n\n⭐️ Calificación: 4.9 (43)\n💸 Precio: $56.182 COP (original $156.655 COP)\n🏷️ Cupón: GOTOCUP16\n🔗 Ir a Amazon: https://link.amazon/B0d8tNYd5\n\n🅿️ Prueba gratis de Prime: https://amzn.to/3Hp47EB\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
+    "asin": "B0HDYN8PNT",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 32927
   }
 }
