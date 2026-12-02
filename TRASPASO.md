@@ -1,12 +1,13 @@
-# Traspaso — estado del bot (30-nov-2026)
+# Traspaso — estado del bot (01-dic-2026)
 
 Documento para continuar el trabajo en otro equipo/IA. Resume qué quedó
 desplegado, qué reglas rigen hoy, qué se midió con datos reales y qué falta
 decidir. **No sustituye al código**: si algo aquí no coincide con
 `config.py` / `revisar_canales.py`, manda el código.
 
-Último cambio de código: 1-dic-2026 (segundo producto en el mensaje y canal
-`Republicadescuentos`; ver §12). Antes, `cf30ea89` (30-nov-2026) y el
+Último cambio de código: 1-dic-2026 (reenvío manual sin bloqueo de
+duplicados y extracción de links meli.la/social; además, segundo producto en
+el mensaje y canal `Republicadescuentos`, ver §8.2 y §12). Antes, `cf30ea89` (30-nov-2026) y el
 arreglo del `NameError` de Prime (§11). Después de cada cambio el bot sigue
 agregando commits de estado con los datos de `data/` en cada corrida (para
 ver el último: `git log --oneline -1`).
@@ -404,6 +405,51 @@ Pruebas (sin red ni claves):
 ```bash
 python -m unittest test_oferta_radar.py
 ```
+
+---
+
+## 8.2 Links `meli.la` de PromoHunter y envíos manuales (30-nov-2026)
+
+### MercadoLibre: links cortos que caen en `/social/`
+
+ElPromoHunter comparte MercadoLibre con links `meli.la/...`. Esos links ya no
+redirigen a la ficha del producto: caen en
+`https://www.mercadolibre.com.co/social/<perfil>?ref=...`, la página de perfil
+del afiliado. Antes el scraper los descartaba como "perfil/vitrina" y las
+ofertas de MercadoLibre de ese canal se perdían.
+
+Ahora `_producto_desde_social_meli()` (en `revisar_canales.py`) abre esa
+página, lee el JSON `__NORDIC_RENDERING_CTX__` y saca el primer polycard, que
+es el producto compartido (el `ref` del link es el que lo selecciona). De ahí
+salen la URL real y la imagen `og:image`. La imagen se guarda en
+`_IMAGEN_SOCIAL_MELI` y se usa como respaldo si la ficha del producto responde
+con captcha. El link se limpia y se le agrega el afiliado propio como siempre.
+
+Esto **no es exclusivo de PromoHunter**: sirve para cualquier canal que use el
+mismo patrón `meli.la`/`mercadol.ink` → `/social/`. Los links directos
+(`/p/MCO...`, `/MCO-...`, `/up/MCOU...`) ya funcionaban y siguen igual.
+
+También se ajustó `_RE_MCO_QUERY` en `oferta_radar.py` para reconocer
+`pdp_filters=item_id%3AMCO...`, y `extraer_precio_original()` para que el
+precio tachado de MercadoLibre salga exacto (sin el colchón del 3.7% de
+Amazon).
+
+### Envíos manuales del admin
+
+Los mensajes nuevos del admin con una URL (`Manual:<message_id>`) ya no pasan
+por el bloqueo de duplicados de `HORAS_BLOQUEO_DUPLICADO` (24 h). Así se puede
+volver a publicar el mismo producto con otro cupón o precio aunque haya salido
+hace minutos. El bloqueo sigue aplicando a los canales automáticos.
+
+El bypass está en dos puntos:
+
+- `preparar_oferta()`: omite el chequeo de `ultimos_publicados_asin` si el
+  `oferta_id` empieza por `Manual:`.
+- `revisar_actividad_admin()`: al aprobar con botón una oferta `Manual:`, no
+  llama a `asin_publicado_func`.
+
+La oferta manual **sí se marca** como publicada al salir, para que los canales
+automáticos no la repitan de inmediato.
 
 ---
 

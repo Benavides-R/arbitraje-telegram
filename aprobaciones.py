@@ -387,9 +387,11 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
     `imagen_original_bytes` (sin logo) solo viene poblado cuando subiste la
     foto a mano; se usa para Oferta Radar/Storage, nunca para Telegram/FB.
     `marcar_publicado_func(asin)` se llama SOLO cuando la oferta se publica
-    de verdad (✅) -- así el bloqueo de 12h es únicamente por publicación.
-    `asin_publicado_func(asin)` devuelve True si ese producto ya se publicó
-    hace menos de 12h: evita publicar dos copias de la misma oferta.
+    de verdad (✅) -- así el bloqueo de duplicados es únicamente por
+    publicación. `asin_publicado_func(asin)` devuelve True si ese producto
+    ya se publicó dentro de HORAS_BLOQUEO_DUPLICADO: evita publicar dos
+    copias de la misma oferta. Los envíos manuales del admin (Manual:<id>)
+    se saltan ese chequeo a propósito.
     """
     offset = _cargar_offset()
     try:
@@ -476,18 +478,18 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                             "Respóndeme con eso y se publica sola.")
                     continue
                 asin = oferta.get("asin")
-                # Anti-duplicado: si el mismo producto ya se publicó hace
-                # menos de 12h (p. ej. te llegaron dos copias de la misma
-                # oferta), esta segunda copia NO se publica. Las ofertas
-                # manuales del admin sí se publican: a veces el cupón cambió
-                # o se agotó y quiere subir el mismo producto otra vez.
+                # Anti-duplicado: si el mismo producto ya se publicó dentro
+                # de HORAS_BLOQUEO_DUPLICADO (p. ej. te llegaron dos copias
+                # de la misma oferta), esta segunda copia NO se publica. Las
+                # ofertas manuales del admin sí se publican: a veces el cupón
+                # cambió o se agotó y quiere subir el mismo producto otra vez.
                 es_manual = str(oferta_id).startswith("Manual:")
                 if asin_publicado_func and not es_manual and asin_publicado_func(asin):
-                    print(f"[REVISION] {oferta_id}: ASIN {asin} ya publicado hace <12h, se evita duplicado")
+                    print(f"[REVISION] {oferta_id}: ASIN {asin} ya publicado hace poco, se evita duplicado")
                     try:
                         requests.post(f"{API}/sendMessage", data={
                             "chat_id": ADMIN_CHAT_ID,
-                            "text": "⚠️ No se publicó: ese mismo producto ya salió hace menos de 12h (duplicado evitado).",
+                            "text": "⚠️ No se publicó: ese mismo producto ya salió hace poco (duplicado evitado).",
                         }, timeout=15)
                     except Exception:
                         pass
