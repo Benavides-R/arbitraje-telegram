@@ -26,6 +26,14 @@ TEXTO_AMAZON = (
     "#ad #audio"
 )
 
+TEXTO_EXITO = (
+    "📦 <b>Producto:</b> Freidora de aire 5 litros\n"
+    "⭐️ Calificación: 4.5 (87)\n"
+    "💸 Precio: $249.900 COP\n"
+    "⚡ Ver oferta: https://www.exito.com/freidora-de-aire-5-litros-3242622/p?utm_source=telegram\n"
+    "#ad #hogar"
+)
+
 
 class ExtraccionTest(unittest.TestCase):
     def test_mercadolibre_extrae_tienda_y_mco(self):
@@ -60,6 +68,21 @@ class ExtraccionTest(unittest.TestCase):
         self.assertEqual(datos["tienda"], "mercadolibre")
         self.assertEqual(datos["externalId"], "MCO987654321")
 
+    def test_exito_extrae_tienda_y_id(self):
+        datos = oferta_radar._extraer_datos_de_texto(TEXTO_EXITO)
+        self.assertEqual(datos["tienda"], "exito")
+        self.assertEqual(datos["externalId"], "EXITO:3242622")
+        self.assertIsNone(datos["amazonUrl"])
+        self.assertFalse(datos["isPrime"])
+        self.assertEqual(datos["price"], 249900)
+        self.assertEqual(datos["currency"], "COP")
+
+    def test_exito_descarta_prime(self):
+        texto = TEXTO_EXITO.replace("#ad #hogar", "🚚 Envío Prime\n#ad #hogar")
+        datos = oferta_radar._extraer_datos_de_texto(texto)
+        self.assertIsNone(datos["shipping"])
+        self.assertFalse(datos["isPrime"])
+
 
 class EnvioTest(unittest.TestCase):
     def _enviar(self, texto):
@@ -91,6 +114,21 @@ class EnvioTest(unittest.TestCase):
         self.assertEqual(payload["tienda"], "amazon")
         self.assertEqual(payload["externalId"], "B0G5SF8CX4")
         self.assertEqual(payload["amazonUrl"], "https://www.amazon.com/dp/B0G5SF8CX4")
+
+    def test_payload_exito(self):
+        resultado, payload, guardar = self._enviar(TEXTO_EXITO)
+        self.assertEqual(payload["tienda"], "exito")
+        self.assertEqual(payload["externalId"], "EXITO:3242622")
+        self.assertIsNone(payload["amazonUrl"])
+        self.assertFalse(payload["isPrime"])
+        self.assertIsNone(payload["shipping"])
+        self.assertEqual(payload["currency"], "COP")
+        self.assertEqual(
+            payload["affiliateUrl"],
+            "https://www.exito.com/freidora-de-aire-5-litros-3242622/p?utm_source=telegram",
+        )
+        self.assertIsNone(resultado)
+        guardar.assert_not_called()
 
     def test_mercadolibre_en_usd_se_descarta(self):
         texto = TEXTO_ML.replace("COP", "USD")

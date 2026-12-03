@@ -46,10 +46,13 @@ _RE_MCO_QUERY = re.compile(
     r"(?:[?&](?:item_id|itemId)=|pdp_filters=item_id(?:%3A|:))(MCO-?\d{6,})",
     re.IGNORECASE,
 )
+# Id de producto de Éxito: va al final del slug (/agil-max-hyundai-3242622/p)
+# o como /p/3242622. Solo el path: el query es de campaña.
+_RE_EXITO_ID = re.compile(r"(?:-|/p/)(\d{4,})/p?/?$", re.IGNORECASE)
 
 
 def _detectar_tienda(link):
-    """Devuelve 'amazon' o 'mercadolibre' según el host del enlace aprobado."""
+    """Devuelve 'amazon', 'mercadolibre' o 'exito' según el host del enlace."""
     if not link:
         return "amazon"
     try:
@@ -62,6 +65,8 @@ def _detectar_tienda(link):
         or host in {"meli.la", "mercadol.ink"}
     ):
         return "mercadolibre"
+    if host == "exito.com" or host.endswith(".exito.com"):
+        return "exito"
     return "amazon"
 
 
@@ -172,6 +177,13 @@ def _extraer_datos_de_texto(texto_nuevo):
                 datos["marketplaceId"] = mco
             # MercadoLibre no tiene ASIN ni URL de Amazon.
             datos["amazonUrl"] = None
+        elif datos["tienda"] == "exito":
+            # Éxito tampoco usa ASIN: la deduplicación la hace el sitio con
+            # el id del producto que va al final del slug (/...-3242622/p).
+            datos["amazonUrl"] = None
+            m_exito = _RE_EXITO_ID.search(urlsplit(link).path)
+            if m_exito:
+                datos["externalId"] = f"EXITO:{m_exito.group(1)}"
         else:
             m_asin = _RE_ASIN_EN_LINK.search(link)
             if m_asin:
@@ -190,8 +202,9 @@ def _extraer_datos_de_texto(texto_nuevo):
     # fuente que escribe la insignia en el mensaje -- si no hay ninguna,
     # queda en None (no se inventa envío).
     datos["shipping"] = detectar_envio(texto_nuevo)
-    if datos["tienda"] == "mercadolibre":
-        # En MercadoLibre no existe Prime: se descarta en vez de etiquetarlo.
+    if datos["tienda"] in ("mercadolibre", "exito"):
+        # Ni MercadoLibre ni Éxito tienen Prime: se descarta en vez de
+        # etiquetarlo como si fuera Amazon.
         if datos["shipping"] == "prime":
             datos["shipping"] = None
         datos["isPrime"] = False
@@ -327,14 +340,6 @@ def enviar_a_oferta_radar(texto_nuevo, url_imagen, precio_original=None):
     """
     if not OFERTA_RADAR_API_KEY or not OFERTA_RADAR_URL:
         return None  # integración no configurada todavía -- no hace nada
-
-    # Éxito: el sitio todavía no tiene esa tienda (solo Amazon y MercadoLibre).
-    # Si se mandara, entraría como "amazon" con un link de exito.com y quedaría
-    # una oferta rota. Se omite hasta que el sitio la soporte.
-    m_link = re.search(r"⚡ Ver oferta: (https?://\S+)", texto_nuevo or "")
-    if m_link and "exito.com" in m_link.group(1).lower():
-        print("[Oferta Radar] SKIP: Éxito aún no está soportado en el sitio")
-        return None
 
     if not url_imagen:
         # No se descarga ni se genera otra imagen -- si la oferta se

@@ -26,7 +26,8 @@ máquina o con otra IA. Lo demás del documento sigue vigente.
 | `ccfe6d3` | Títulos de Clubgratis: "Agrega 3 al carrito", "Agregas 2 unidades", "3 unidades" y "40.27 con bancolblack" ya no se toman como nombre del producto (se ignoran como líneas de etiqueta). |
 | `cf30ea89` | Las ofertas **manuales** del admin ya no se bloquean por duplicado: ni en `preparar_oferta` (ASIN publicado <24 h) ni en el botón "Publicar" de `aprobaciones.py` (<12 h). El escaneo automático sigue bloqueando igual. |
 | `9dd31654` (previo) | Links `meli.la` de ElPromoHunter que caen en `/social/`: se saca el producto real del primer polycard, se usa su `og:image` como respaldo y se conserva el `MCO` exacto de `pdp_filters`. Precio tachado de MELI sin colchón. |
-| (pendiente de push) | **Éxito pasa a flujo manual** (ver 0.2). Logo de Éxito en la pastilla de la foto. Precio de Éxito exacto, sin colchón del 3.7 %. |
+| `a2409372`+ | **Éxito pasa a flujo manual** (ver 0.2). Logo de Éxito en la pastilla de la foto. Precio de Éxito exacto, sin colchón del 3.7 %. |
+| (2-dic-2026) | **Éxito ya se importa a Oferta Radar**: `tienda: exito`, `EXITO:<id>`, sin `amazonUrl` y sin Prime. Ver 0.5. |
 
 ### 0.2 Cómo funciona ahora Éxito (flujo manual)
 
@@ -100,10 +101,12 @@ link en `revisar_actividad_admin`).
   pastilla va en minúscula ("éxito") porque así es el logo oficial.
 - Si el mensaje del canal no trae precio, la oferta **igual va al interno**
   para completarlo (`precio: $X`) antes de responder con el link.
-- **Oferta Radar**: Éxito se omite por ahora (`enviar_a_oferta_radar` lo
-  detecta y sale). El sitio solo tiene tiendas Amazon y MercadoLibre; si se
-  mandara, entraría como "amazon" con link de exito.com y quedaría rota.
-  Cuando el sitio tenga la tienda "exito" se quita ese filtro.
+- **Oferta Radar**: desde el 2-dic-2026 Éxito **sí se envía** al sitio. El
+  import ya acepta `tienda: "exito"`, guarda el link de afiliado intacto y
+  deduplica con `EXITO:<id>`. `oferta_radar.py` detecta el host, deja
+  `amazonUrl` vacío y fuerza `isPrime: false`. Limitación: si la oferta se
+  aprueba con una foto subida a mano (sin `url_imagen`), no se puede importar
+  porque el sitio exige una URL de imagen pública.
 
 ### 0.7 Pendientes de la auditoría de 20 corridas (sin implementar)
 
