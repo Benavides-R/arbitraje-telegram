@@ -239,16 +239,6 @@
     "auto_bloqueada": false,
     "message_id": 32926
   },
-  "ElPromoHunter:92285": {
-    "texto": "📦 <b>Producto:</b> Vasos de plástico con tapa y pajitas de 16 oz, paquete de 100 unidades.\n\n⭐️ Calificación: 4.9 (43)\n💸 Precio: ~$58.300 COP\n🅿️ ¡Envío Gratis Con PRIME!\n🏷️ Cupón: <code>GOTOCUP16</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0HDYN8PNT?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://m.media-amazon.com/images/I/41R+UImI6wL._SL500_.jpg",
-    "creado": 1796243728.1465526,
-    "texto_original": "🅿️¡Envío Gratis Con PRIME!🅿️\n\n📦 Producto: Vasos de plástico con tapa y pajitas de 16 oz, paquete de 100 unidades.\n\n⭐️ Calificación: 4.9 (43)\n💸 Precio: $56.182 COP (original $156.655 COP)\n🏷️ Cupón: GOTOCUP16\n🔗 Ir a Amazon: https://link.amazon/B0d8tNYd5\n\n🅿️ Prueba gratis de Prime: https://amzn.to/3Hp47EB\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
-    "asin": "B0HDYN8PNT",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 32927
-  },
   "ElPromoHunter:92291": {
     "texto": "📦 <b>Producto:</b> Escurridor de platos de 2 niveles sobre el fregadero.\n\n⭐️ Calificación: 4.5 (5.124)\n💸 Precio: ~$70.500 COP\n🅿️ ¡Envío Gratis Con PRIME!\n🏷️ Cupón: Seleccionable 30%\n⚡ Ver oferta: https://www.amazon.com/dp/B0BJD3654J?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
     "url_imagen": "https://m.media-amazon.com/images/I/51TMIA7D7HL._SL500_.jpg",
@@ -648,5 +638,25 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 32972
+  },
+  "Clubgratis:63569": {
+    "texto": "📦 <b>Producto:</b> Stanley Quencher H2.0 Flow State - Vaso de 14 onzas, cielo azul Mango y popote Tapa de 3 posiciones Portavasos compatible para viajes Taza aislada de acero\n\n💸 Precio: ~$51.300 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0G77SVPCZ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #VasoTermico #Stanley",
+    "url_imagen": "https://m.media-amazon.com/images/I/31sAUMgmdhL._SL500_.jpg",
+    "creado": 1796268203.6494942,
+    "texto_original": "➡️  💰14.38\n\nStanley Quencher H2.0 Flow State - Vaso de 14 onzas, cielo azul | Mango y popote | Tapa de 3 posiciones | Portavasos compatible para viajes | Taza aislada de acero inoxidable | Sin BPA.\n#VasoTermico #Stanley #Outdoor\n#ad\n\n\n\n Comprar en Amazon https://joylink.io/clubgratis/2yXejHf\n\nAportes con @Aclubgrabot",
+    "asin": "B0G77SVPCZ",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 32973
+  },
+  "DescuentosTech:55359": {
+    "texto": "📦 <b>Producto:</b> Zapatos adidas Terrex Eastrail 3 para mujer, senderismo trail running, carbón negro aqua, talla 6\n\n💸 Precio: ~$114.200 COP\n📦 Requiere Casillero USA\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0F2GBZ88S?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+    "url_imagen": "https://m.media-amazon.com/images/I/21lRr342qrL._SL500_.jpg",
+    "creado": 1796268457.7463162,
+    "texto_original": "#Calzado ✨Por solo✨ USD$32✅\n\nZapatos adidas Terrex Eastrail 3 para mujer, senderismo trail running, carbón negro aqua, talla 6\n*Casillero 🇺🇸\n\n👉 Ver oferta: https://joylink.io/outstanding-terrex-shoes\n\nGracias Valentina ¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "B0F2GBZ88S",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "message_id": 32974
   }
 }
