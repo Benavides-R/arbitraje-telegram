@@ -410,16 +410,6 @@
     "auto_bloqueada": true,
     "message_id": 33080
   },
-  "ReviuDescuentos:114524": {
-    "texto": "📦 <b>Producto:</b> Calzoncillos bóxer de modal para hombre, paquete de 3 o 6, transpirables y elásticos\n\n💸 Precio: ~$36.000 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>X36OQDHY</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0DT3DXVRJ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
-    "url_imagen": "https://m.media-amazon.com/images/I/311xzMXUQhL._SL500_.jpg",
-    "creado": 1796350102.699198,
-    "texto_original": "🔥¡Oferta Imperdible!🔥📦AMAZON🛒  \n¡50% Off! ✅$9.99 ¡Elegible para ENVÍO GRATIS 🇨🇴! \n\nCalzoncillos bóxer de modal para hombre, paquete de 3 o 6, transpirables y elásticos\n\n🎫 CUPÓN: X36OQDHY\nCompra aquí➡️: https://joylink.io/reviudescuentos/aRkMcwV\n\n#ad #Amazon #Ropa",
-    "asin": "B0DT3DXVRJ",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 33081
-  },
   "ElPromoHunter:92731": {
     "texto": "📦 <b>Producto:</b> Batería de Cocina Umite Chef, incluye utensilios de cocina.\n\n⭐️ Calificación: 4.6 (1.255)\n💸 Precio: ~$327.700 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GH6QFPY7?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
     "url_imagen": "https://m.media-amazon.com/images/I/51Y1bsziDUL._SL500_.jpg",
@@ -429,16 +419,6 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 33082
-  },
-  "ElPromoHunter:92735": {
-    "texto": "📦 <b>Producto:</b> Contenedores de almacenamiento para frutas en refrigerador, 5 unidades, con colador y tapas con asa.\n\n⭐️ Calificación: 4.7 (522)\n💸 Precio: ~$51.300 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>D3X2C6ZZ</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0FFB3ZG18?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://m.media-amazon.com/images/I/51yj0j7ATnL._SL500_.jpg",
-    "creado": 1796350418.8404467,
-    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Contenedores de almacenamiento para frutas en refrigerador, 5 unidades, con colador y tapas con asa.\n\n⭐️ Calificación: 4.7 (522)\n💸 Precio: $49.408 COP (original $82.370 COP)\n🏷️ Cupón: D3X2C6ZZ\n🔗 Ir a Amazon: https://link.amazon/B0hT0sjDC\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #hogar",
-    "asin": "B0FFB3ZG18",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 33083
   },
   "Clubgratis:63669": {
     "texto": "📦 <b>Producto:</b> Apple MacBook Air de 13 pulgadas con chip M5, 16 GB, 1 TB, azul cielo\n\n💸 Precio: ~$428.200 COP\n📦 Requiere Casillero USA\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GR17VY8W?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
@@ -719,5 +699,15 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 33111
+  },
+  "ElPromoHunter:92816": {
+    "texto": "📦 <b>Producto:</b> Lesure Falda de árbol de Navidad en forma de dona para gatos.\n\n⭐️ Calificación: 4.6 (1.293)\n💸 Precio: ~$72.100 COP\n🏷️ Cupón: <code>VJZVUF4R</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0CTH3Y4PX?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Juguetes #Niños",
+    "url_imagen": "https://m.media-amazon.com/images/I/51S68LwZSgL._SL500_.jpg",
+    "creado": 1796373363.386505,
+    "texto_original": "📦 Producto: Lesure Falda de árbol de Navidad en forma de dona para gatos.\n\n⭐️ Calificación: 4.6 (1.293)\n💸 Precio: $69.505 COP (original $139.045 COP)\n🏷️ Cupón: VJZVUF4R\n🔗 Ir a Amazon: https://link.amazon/B0iW9d2St\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #juguetes",
+    "asin": "B0CTH3Y4PX",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33112
   }
 }
