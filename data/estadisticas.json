@@ -6,7 +6,7 @@
   },
   "ultimo_reporte": "2026-11-29",
   "imagenes_origen": {
-    "fallo": 408,
+    "fallo": 409,
     "navegador": 621,
     "html": 2697,
     "captcha": 5875,
@@ -15,8 +15,8 @@
     "api_creators": 9282
   },
   "tiempo_navegador": {
-    "segundos": 24343.3,
-    "intentos": 7170
+    "segundos": 24347.1,
+    "intentos": 7171
   },
   "auto_publicadas": {
     "ElPromoHunter": 942,
