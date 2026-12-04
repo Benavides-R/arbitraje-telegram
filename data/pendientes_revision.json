@@ -569,16 +569,6 @@
     "auto_bloqueada": true,
     "message_id": 33111
   },
-  "ElPromoHunter:92816": {
-    "texto": "📦 <b>Producto:</b> Lesure Falda de árbol de Navidad en forma de dona para gatos.\n\n⭐️ Calificación: 4.6 (1.293)\n💸 Precio: ~$72.100 COP\n🏷️ Cupón: <code>VJZVUF4R</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0CTH3Y4PX?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Juguetes #Niños",
-    "url_imagen": "https://m.media-amazon.com/images/I/51S68LwZSgL._SL500_.jpg",
-    "creado": 1796373363.386505,
-    "texto_original": "📦 Producto: Lesure Falda de árbol de Navidad en forma de dona para gatos.\n\n⭐️ Calificación: 4.6 (1.293)\n💸 Precio: $69.505 COP (original $139.045 COP)\n🏷️ Cupón: VJZVUF4R\n🔗 Ir a Amazon: https://link.amazon/B0iW9d2St\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #juguetes",
-    "asin": "B0CTH3Y4PX",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 33112
-  },
   "ElPromoHunter:92857": {
     "texto": "📦 <b>Producto:</b> Set de 4 recipientes de avena con tapas y cucharas Evjeal.\n\n⭐️ Calificación: 4.0 (196)\n💸 Precio: ~$36.100 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GTKX51CF?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
     "url_imagen": "https://m.media-amazon.com/images/I/51aXVWHyqPL._SL500_.jpg",
@@ -678,5 +668,15 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 33137
+  },
+  "ofertu:15556": {
+    "texto": "📦 <b>Producto:</b> Botas FILA militares y tacticas\n\n💸 Precio: ~$196.100 COP\n🅿️ ¡Envío Gratis Con PRIME!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B07S69ZT61?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+    "url_imagen": "https://m.media-amazon.com/images/I/41aju9ORkfL._SL500_.jpg",
+    "creado": 1796397258.9190497,
+    "texto_original": "Botas FILA militares y tacticas\n💲 $ 189.036💰\n🚚 ¡Envío Prime!🚀\n🔗 https://joylink.io/amazon/chastizer-shoes",
+    "asin": "B07S69ZT61",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33138
   }
 }
