@@ -9,14 +9,14 @@
     "fallo": 406,
     "navegador": 621,
     "html": 2697,
-    "captcha": 5874,
+    "captcha": 5875,
     "navegador_tras_captcha": 357,
     "asin": 872,
-    "api_creators": 9280
+    "api_creators": 9281
   },
   "tiempo_navegador": {
-    "segundos": 24332.1,
-    "intentos": 7167
+    "segundos": 24335.7,
+    "intentos": 7168
   },
   "auto_publicadas": {
     "ElPromoHunter": 942,
