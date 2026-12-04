@@ -380,16 +380,6 @@
     "auto_bloqueada": true,
     "message_id": 33076
   },
-  "ElPromoHunter:92712": {
-    "texto": "📦 <b>Producto:</b> Vnaaem Rollo de papel de regalo reversible de Navidad, diseño de hombre de pan de jengibre y golf.\n\n⭐️ Calificación: 4.2 (337)\n💸 Precio: ~$28.700 COP\n🅿️ ¡Envío Gratis Con PRIME!\n🏷️ Cupón: <code>MDHGWEEE</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H5JVQTDX?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #deportes",
-    "url_imagen": "https://m.media-amazon.com/images/I/51xNNeF77QL._SL500_.jpg",
-    "creado": 1796348305.2481008,
-    "texto_original": "🅿️¡Envío Gratis Con PRIME!🅿️\n\n📦 Producto: Vnaaem Rollo de papel de regalo reversible de Navidad, diseño de hombre de pan de jengibre y golf.\n\n⭐️ Calificación: 4.2 (337)\n💸 Precio: $27.604 COP (original $44.655 COP)\n🏷️ Cupón: MDHGWEEE\n🔗 Ir a Amazon: https://link.amazon/B0ei7xLea\n\n🅿️ Prueba gratis de Prime: https://amzn.to/3Hp47EB\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #deportes",
-    "asin": "B0H5JVQTDX",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 33077
-  },
   "Clubgratis:63670": {
     "texto": "📦 <b>Producto:</b> Apple MacBook Pro 2026 de 16,3 pulgadas con chip M5 Pro y memoria unificada de 24 GB - Plata\n\n💸 Precio: ~$1.111.900 COP\n📦 Requiere Casillero USA\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0HPM9B9Q4?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
     "url_imagen": "https://m.media-amazon.com/images/I/31cSPQ2GJIL._SL500_.jpg",
@@ -709,5 +699,25 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 33109
+  },
+  "ElPromoHunter:92804": {
+    "texto": "📦 <b>Producto:</b> GDLKPS Almohada de cuña multiposición con espuma viscoelástica para soporte de espalda.\n\n⭐️ Calificación: 4.1 (40)\n💸 Precio: ~$84.700 COP\n🏷️ Cupón: Seleccionable 15%\n⚡ Ver oferta: https://www.amazon.com/dp/B0FKH8XCSK?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/31Hz3RmCXsL._SL500_.jpg",
+    "creado": 1796371381.0323868,
+    "texto_original": "📦 Producto: GDLKPS Almohada de cuña multiposición con espuma viscoelástica para soporte de espalda.\n\n⭐️ Calificación: 4.1 (40)\n💸 Precio: $81.674 COP (original $163.384 COP)\n🏷️ Cupón: Seleccionable 15%\n🔗 Ir a Amazon: https://link.amazon/B0cz5tFym\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #hogar",
+    "asin": "B0FKH8XCSK",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33110
+  },
+  "ElPromoHunter:92805": {
+    "texto": "📦 <b>Producto:</b> Pijama de animal para adultos, disfraz de Halloween y cosplay.\n\n⭐️ Calificación: 4.4 (982)\n💸 Precio: ~$72.100 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0CFKFP9WC?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
+    "url_imagen": "https://m.media-amazon.com/images/I/41uPqLR2U8L._SL500_.jpg",
+    "creado": 1796371383.1016002,
+    "texto_original": "📦 Producto: Pijama de animal para adultos, disfraz de Halloween y cosplay.\n\n⭐️ Calificación: 4.4 (982)\n💸 Precio: $69.505 COP (original $90.367 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B0cUbxHfm\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
+    "asin": "B0CFKFP9WC",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33111
   }
 }
