@@ -2182,5 +2182,13 @@
     "precio": "~$72.100 COP",
     "categoria": "#Ofertas #Descuentos",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-04T17:39:04-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Samsung Galaxy Tab A11 128gb/8gb + Audífonos + Cargador 25w",
+    "precio": "$605.900 COP",
+    "categoria": "#Celulares #Tecnologia",
+    "con_imagen": true
   }
 ]
