@@ -2134,5 +2134,21 @@
     "precio": "$1.449.900 COP",
     "categoria": "#Ofertas #Descuentos",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-04T07:00:44-05:00",
+    "canal": "ElPromoHunter",
+    "titulo": "Set de cuchillos con bloque y afilador incorporado, apto para lavavajillas.",
+    "precio": "~$79.300 COP",
+    "categoria": "#Hogar #Cocina",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-04T07:01:54-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Tenis adidas Running Response Runner Unisex Blanco Jq2540",
+    "precio": "$133.965 COP",
+    "categoria": "#Zapatillas #Moda",
+    "con_imagen": true
   }
 ]
