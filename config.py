@@ -9,10 +9,10 @@ CANALES_ORIGEN = [
     "ReviuDescuentos",
     "ElPromoHunter",       # a prueba
     "Clubgratis",  # a prueba
-    # "ofertu" -- APAGADO el 2026-12-02 a pedido del dueño, hasta que lo
-    # vuelva a pedir. No se borra su cupo en CUOTA_POR_CANAL ni su avance en
-    # data/ultimo_id.json, para retomarlo donde quedó cuando se reactive.
-    # "ofertu",  # Amazon con links joylink.io; ~30 mensajes/hora (canal muy activo)
+    # "ofertu" -- reactivado el 2026-12-03 a pedido del dueño (estuvo
+    # apagado desde el 2026-12-02). Retoma su cupo y su avance en
+    # data/ultimo_id.json donde quedó.
+    "ofertu",  # Amazon con links joylink.io; ~30 mensajes/hora (canal muy activo)
     # DescuentosTech -- vuelve a entrar (antes usaba Facebook como
     # intermediario y no se resolvía; ahora publica con joylink.io igual que
     # Reviu/ofertU: ~15 mensajes/hora, ~2/3 son Amazon y el resto Éxito u
@@ -264,6 +264,11 @@ PALABRAS_NO_AUTO = [
     "sensual", "erotico",
     # "medias" (pantimedias/medias veladas) se mantiene desde 2026-11-09.
     "medias",
+    # --- Pedido del dueño (2026-12-03) ---
+    # Se escriben en singular para que atrapen también los plurales. "taza"
+    # se exceptúa cuando el título es de una cafetera ("12 tazas"), que sí
+    # se quiere seguir viendo (ver _titulo_en_lista_negra).
+    "parche", "taza", "cuenca", "rodillo",
 ]
 
 # Palabras de tecnología: no cambian si algo se publica, solo el ORDEN.

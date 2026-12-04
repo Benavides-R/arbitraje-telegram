@@ -813,6 +813,33 @@ def _precio_exacto(link):
     return "mercadolibre." in netloc or "exito.com" in netloc
 
 
+# Montos que NO son el precio del producto: descuento del cupón ("$30.000
+# OFF"), mínimo de compra ("mín. $150.000"), tope ("tope $30.000") o
+# "en compras desde $150.000". Antes se tomaba el primero que apareciera y
+# una oferta MELI salió publicada con "$30.000" (el descuento) en vez del
+# precio real (caso Republicadescuentos, 2026-12-02).
+_RE_PRECIO_NO_PRODUCTO_ANTES = re.compile(
+    r"(?:cup[oó]n|c[oó]digo|m[ií]n(?:imo)?\.?|tope|desde|ahorr[ao]s?|"
+    r"descuento|dcto)\s*:?\s*$",
+    re.IGNORECASE,
+)
+_RE_PRECIO_NO_PRODUCTO_DESPUES = re.compile(
+    r"^\s*(?:off\b|de\s+descuento|en\s+compras|de\s+compra|"
+    r"m[ií]n\b|tope\b|sobre\s+el\s+total)",
+    re.IGNORECASE,
+)
+
+# Republicadescuentos publica el precio por unidad sin "$":
+#   "81.918 X 1 UNIDAD" / "133.800 X 2 UNIDADES"
+# Es el precio real que se cobra en MercadoLibre, no un descuento.
+# Solo la línea de UNA unidad: "143.800 X 2 UNIDADES" es el total del combo,
+# no el precio que se muestra en la publicación.
+_RE_PRECIO_POR_UNIDAD = re.compile(
+    r"^\s*(\d{1,3}(?:[.,]\d{3})+)\s*(?:[xX]\s*)?(?:1|una?)\s*unidad(?:es)?\s*$",
+    re.MULTILINE | re.IGNORECASE,
+)
+
+
 def extraer_precio(texto_original, link, sin_colchon=False):
     """
     Busca el primer valor de precio ($XX.XX o similar) en el mensaje original.
@@ -843,7 +870,26 @@ def extraer_precio(texto_original, link, sin_colchon=False):
         r"([\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?)",
         texto_original, re.IGNORECASE,
     )
-    match = match_envio or re.search(r"[\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?", texto_original)
+    match = match_envio
+    if not match:
+        # Precio por unidad sin "$" (solo tiendas COP como MELI): se usa
+        # antes de buscar montos con símbolo, porque esos suelen ser el
+        # cupón o el mínimo de compra, no el precio del producto.
+        m_unidad = _RE_PRECIO_POR_UNIDAD.search(texto_original)
+        if m_unidad and _precio_exacto(link):
+            return _convertir_a_cop("$" + m_unidad.group(1), "COP", sin_colchon=True)
+        # Primer monto con símbolo que NO sea cupón/mínimo/tope/descuento.
+        for candidato in re.finditer(
+            r"[\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?", texto_original
+        ):
+            antes = texto_original[max(0, candidato.start() - 40):candidato.start()]
+            despues = texto_original[candidato.end():candidato.end() + 40]
+            if _RE_PRECIO_NO_PRODUCTO_ANTES.search(antes):
+                continue
+            if _RE_PRECIO_NO_PRODUCTO_DESPUES.match(despues):
+                continue
+            match = candidato
+            break
     if not match:
         return None
 
@@ -1202,7 +1248,17 @@ _RE_TITULO_BASURA = re.compile(
     r"env[ií]o\s+incluido|env[ií]o\s+de\s+\d|impuestos\s+incluidos|"
     r"requiere\s+prime|regalad|m[aá]s\s*vendido|oferta\s*flash|"
     r"precio\s*m[ií]nimo\s*hist[oó]rico|"
-    r"elegible\s*para|\d+\s*%\s*off|off\s*\d|^\s*\d+\s*%",
+    r"elegible\s*para|\d+\s*%\s*off|off\s*\d|^\s*\d+\s*%|"
+    # Anuncios de cupones (no son un producto): "HOLAVECI: $30.000 OFF en
+    # compras desde $150.000", "compra mínima", "exclusivo para cuentas
+    # nuevas/suscriptores". Caso real 2026-12-02: ese texto terminó como
+    # título de un cargador Xiaomi.
+    r"\b\d{1,3}(?:[.,]\d{3})*\s*(?:%|por\s*ciento)?\s*off\b|"
+    r"off\s+en\s+compras|en\s+compras\s+desde|compra\s+m[ií]nima|"
+    r"exclusivo\s+para\s+(?:cuentas|suscriptores)|"
+    r"nuevos\s+cupones|cupones?\s+(?:de\s+)?mercado\s*libre|"
+    r"llegaron\s+nuevos\s+descuentos|aprovecha\s+(?:antes|estos)|"
+    r"corre\s+a\s+probarlos|comparte\s+esta\s+publicaci[oó]n",
     re.IGNORECASE,
 )
 
@@ -2131,6 +2187,11 @@ def _titulo_en_lista_negra(titulo_normalizado):
         if mala in ("bikini", "monokini"):
             if _RE_BIKINI_APARATO.search(titulo_normalizado):
                 continue
+        # "Cafetera de goteo 12 tazas" es capacidad, no vajilla: "taza" no
+        # bloquea cuando el título es de una cafetera.
+        if mala == "taza":
+            if _RE_TAZA_CAFETERA.search(titulo_normalizado):
+                continue
         if mala in titulo_normalizado:
             return True
     return False
@@ -2142,6 +2203,10 @@ _RE_BIKINI_APARATO = re.compile(
     r"\b(?:recortadora|recortador|maquina|maquinilla|afeitadora|depiladora|"
     r"rasuradora|trimmer|groomer|depilacion)\b"
 )
+
+
+# "12 tazas" en una cafetera es capacidad, no un juego de tazas.
+_RE_TAZA_CAFETERA = re.compile(r"\bcafetera\b|\bcapacidad\b")
 
 
 _RE_BODY_LENCERIA = re.compile(
