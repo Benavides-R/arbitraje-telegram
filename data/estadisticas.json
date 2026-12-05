@@ -12,18 +12,18 @@
     "navegador": 623,
     "html": 2699,
     "captcha": 5876,
-    "navegador_tras_captcha": 358,
+    "navegador_tras_captcha": 359,
     "asin": 873,
-    "api_creators": 9962
+    "api_creators": 9977
   },
   "tiempo_navegador": {
-    "segundos": 24431.3,
-    "intentos": 7194
+    "segundos": 24436.9,
+    "intentos": 7195
   },
   "auto_publicadas": {
-    "ElPromoHunter": 1222,
-    "ReviuDescuentos": 848,
-    "Clubgratis": 236,
+    "ElPromoHunter": 1228,
+    "ReviuDescuentos": 852,
+    "Clubgratis": 238,
     "DescuentosTech": 206,
     "ofertu": 189,
     "Manual": 7,
