@@ -346,12 +346,32 @@ def _titulo_desde_slug(link):
     para cuando el mensaje del canal no trae un título usable. Éxito se lee a
     mano, así que esto es solo un respaldo; el dueño puede corregirlo con
     "titulo: ..." desde el interno."""
-    ruta = urlsplit(link).path.strip("/")
+    partes = urlsplit(link)
+    host = partes.netloc.lower()
+    es_meli = host.endswith("mercadolibre.com.co")
+    # Solo se saca título del link en tiendas donde el slug ES el nombre del
+    # producto. En un acortador (meli.la/2kbVbnb), en un perfil social o en una
+    # ruta de Amazon (/dp/B0...) no hay nombre usable: mejor sin título que con
+    # una palabra inventada.
+    if not (host.endswith("exito.com") or es_meli):
+        return None
+    ruta = partes.path.strip("/")
     if not ruta:
         return None
-    slug = re.sub(r"-\d{4,}$", "", ruta.split("/")[0])
+    primer = ruta.split("/")[0]
+    # MercadoLibre: el nombre va en el slug del link. Formatos:
+    #   .../cargador-portatil-1hora-.../p/MCO65038543
+    #   .../MCO-123456789-cargador-portatil-_JM
+    # Así que se quita el código del producto y el sufijo "_JM".
+    if es_meli:
+        primer = re.sub(r"^[A-Z]{3}-?\d{4,}-?", "", primer)
+        primer = re.sub(r"-_\w+$", "", primer)
+    slug = re.sub(r"-\d{4,}$", "", primer)
     palabras = [p for p in slug.split("-") if p and not p.isdigit()]
     if not palabras:
+        return None
+    # En MercadoLibre, menos de 3 palabras = no es un slug de producto.
+    if es_meli and len(palabras) < 3:
         return None
     titulo = " ".join(palabras)[:120]
     return titulo[:1].upper() + titulo[1:]
@@ -1256,6 +1276,10 @@ _RE_TITULO_BASURA = re.compile(
     r"\b\d{1,3}(?:[.,]\d{3})*\s*(?:%|por\s*ciento)?\s*off\b|"
     r"off\s+en\s+compras|en\s+compras\s+desde|compra\s+m[ií]nima|"
     r"exclusivo\s+para\s+(?:cuentas|suscriptores)|"
+    # Líneas de descuento/cupón del canal (NO son el producto). Caso real
+    # 2026-12-04: "📦 Producto: - Descuento máximo 20.000" (un cargador de
+    # MercadoLibre) se publicó con ese texto como nombre del producto.
+    r"\bdescuentos?\b|\bdcto\b|\bahorras?\b|\brebajas?\b|"
     r"nuevos\s+cupones|cupones?\s+(?:de\s+)?mercado\s*libre|"
     r"llegaron\s+nuevos\s+descuentos|aprovecha\s+(?:antes|estos)|"
     r"corre\s+a\s+probarlos|comparte\s+esta\s+publicaci[oó]n",
@@ -1299,6 +1323,10 @@ _RE_LINEA_ETIQUETA = re.compile(
     # dólares". No son el nombre del producto; el nombre viene en la línea
     # siguiente. Antes se publicaba "Producto: Agrega dos al carrito".
     r"agreg(?:a|as|ar)\b|pille\s+este\s+combo|"
+    # Línea de descuento/cupón del canal ("- Descuento máximo 20.000",
+    # "Dcto. 20%", "Ahorra hasta 30.000"): es texto promocional, nunca el
+    # nombre del producto (caso real 2026-12-04, cargador de MercadoLibre).
+    r"descuentos?\b|dcto\b|ahorras?\b|rebajas?\b|"
     # Precio con cupón pegado (Clubgratis: "40.27 con bancolblack"): es la
     # línea del precio, no el nombre del producto.
     r"\d+(?:[.,]\d+)?\s+(?:con|por)\s+\w+|"
@@ -2098,7 +2126,11 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     texto_nuevo, titulo, precio = reescribir_texto(
         texto_analisis,
         link_con_afiliado,
-        titulo_respaldo=_titulo_desde_slug(link_limpio) if dominio == "exito.com" else None,
+        titulo_respaldo=(
+            _titulo_desde_slug(link_limpio)
+            if dominio in ("exito.com", "mercadolibre.com")
+            else None
+        ),
         link_secundario=link_sec_afiliado,
     )
 

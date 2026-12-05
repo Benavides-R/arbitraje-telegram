@@ -667,3 +667,97 @@ Dos scripts fuera del repo, en `C:\Users\CUENTA\AppData\Local\Temp\opencode\`
 Ambos deben salir sin fallos. En Facebook el post con dos links muestra una
 sola vista previa (la del primer link): es comportamiento normal de
 Facebook, no un error.
+
+---
+
+## 13. Título basura "- Descuento máximo 20.000" (arreglado el 4-dic-2026)
+
+**Qué pasó.** Una oferta de MercadoLibre (un cargador portátil de 20.000 mAh)
+salió publicada así:
+
+```
+📦 Producto: - Descuento máximo 20.000
+💸 Precio: $80.000 COP
+🏷️ Cupón: ¡No necesita!
+⚡ Ver oferta: https://www.mercadolibre.com.co/cargador-portatil-1hora-bat201-de-20000mah-.../p/MCO65038543?...
+```
+
+El nombre del producto estaba en el link y se perdió.
+
+### 13.1 La causa
+
+El canal traía una línea promocional ("- Descuento máximo 20.000") y el
+sistema la tomó como nombre del producto, por dos huecos:
+
+1. **Las listas de "esto no es un título" no tenían las palabras de
+   descuento.** `_RE_TITULO_BASURA` y `_RE_LINEA_ETIQUETA` filtraban
+   "cupones", "off", "compra mínima", etc., pero no `descuento`, `dcto`,
+   `ahorra` ni `rebaja`. Como además `_limpiar_candidata` acepta guiones
+   (`-` está permitido), el `- Descuento máximo 20.000` pasaba completito.
+2. **En MercadoLibre no existía título de respaldo desde el link.** El
+   respaldo por link (`_titulo_desde_slug`) solo se usaba para Éxito, así
+   que al quedar el título del canal inservible no había de dónde sacar el
+   nombre real.
+
+### 13.2 Los tres cambios (`revisar_canales.py`)
+
+- **`_RE_TITULO_BASURA`**: se le sumó `descuentos? | dcto | ahorras? |
+  rebajas?`. Cualquier línea con esas palabras ya no puede ser el nombre.
+- **`_RE_LINEA_ETIQUETA`**: las mismas cuatro palabras. Esta lista es la
+  que marca "esta línea es una etiqueta, el nombre viene después", así que
+  ahora el sistema busca la línea siguiente en vez de quedarse con el
+  descuento.
+- **`_titulo_desde_slug(link)`** ahora también sirve para MercadoLibre, y
+  se le pusieron **guardas**:
+  - Solo funciona en `exito.com` y `mercadolibre.com.co`. En un acortador
+    (`meli.la/2kbVbnb`), en un perfil social o en una ruta de Amazon
+    (`/dp/B0...`) devuelve `None`: **mejor sin título que con una palabra
+    inventada**.
+  - En MercadoLibre quita el código del producto adelante
+    (`MCO-123456789-`) y el sufijo `_JM`.
+  - En MercadoLibre exige **3 palabras o más**. Un slug de dos palabras no
+    es un producto.
+- El llamado en `preparar_oferta` pasó de `dominio == "exito.com"` a
+  `dominio in ("exito.com", "mercadolibre.com")`, así que el respaldo
+  ahora también entra para MercadoLibre.
+
+Con eso, el caso real queda: el título del canal se rechaza, el respaldo
+lee `cargador-portatil-1hora-bat201-de-20000mah-...` y el post sale con el
+nombre del producto.
+
+### 13.3 Lo que NO se tocó
+
+- La línea `➕ Suma este para llegar al mínimo:` y el segundo producto.
+- El formato del post, los badges, los cupones, los precios, las imágenes.
+- La detección de duplicados por ASIN, los tags de afiliado y el flujo de
+  publicación (VIP / Facebook / canal gratis).
+- Amazon: no se saca título de un link de Amazon (no hay nombre ahí).
+  Sigue igual que antes.
+
+### 13.4 Cómo comprobarlo
+
+`prueba_titulo_cupon.py`, fuera del repo en
+`C:\Users\CUENTA\AppData\Local\Temp\opencode\` (necesita el stub de
+`requests`, igual que las otras). **28 comprobaciones**:
+
+- La línea de cupón/descuento nunca es título (6 variantes).
+- El texto real del caso reportado ya no produce título basura.
+- Respaldo desde el slug de MercadoLibre: `/p/MCO65038543`, `MCO-...-_JM`,
+  `meli.la/2kbVbnb` y `amazon.com/dp/ASIN` (estos dos últimos deben
+  devolver `None`).
+- Éxito sigue sacando el nombre del link, sin cambios.
+- El post final queda con el nombre real y la línea `⚡ Ver oferta:`
+  intacta.
+- Títulos legítimos (que sí contienen la palabra "descuento" en otro
+  contexto, o nombres normales) no se tumban.
+- La línea `➕` no se toca.
+
+Debe imprimir `28/28 pruebas OK`. Además `pruebas_seco.py` (30/30) y
+`prueba_producto2.py` (19/19) siguen en verde: el cambio no afectó el
+flujo normal ni el segundo producto.
+
+**Nota honesta**: el caso real (`MCO65038543`) no quedó guardado en
+`data/` (las publicadas no guardan el texto del canal), así que la prueba
+se hizo con las reglas y con casos armados a mano a partir del texto
+reportado. Si vuelve a salir un título raro, guardar el texto original del
+mensaje para poder reproducirlo tal cual.
