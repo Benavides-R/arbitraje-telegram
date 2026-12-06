@@ -761,3 +761,21 @@ flujo normal ni el segundo producto.
 se hizo con las reglas y con casos armados a mano a partir del texto
 reportado. Si vuelve a salir un título raro, guardar el texto original del
 mensaje para poder reproducirlo tal cual.
+
+### 13.5 Comprobado con un mensaje real del canal (5-dic-2026)
+
+Cristian mandó el único mensaje que encontró (link corto `meli.la/1xU9MUX`,
+cargador 1Hora BAT201). Corrido con el código ya arreglado, **sale bien**:
+
+- `_titulo_desde_slug("https://meli.la/1xU9MUX")` → `None` (el acortador no
+  lleva el nombre en la ruta; se mantiene a propósito).
+- `_titulo_del_canal` → `None` (el mensaje no tiene campo "Producto:").
+- `_titulo_de_respaldo` / `_extraer_titulo` → el nombre real:
+  `Cargador Portátil 1Hora BAT201 de 20000mAh para Carga Rápida PD de 22.5W
+  en Color Negro`.
+
+O sea: **ese mensaje no era el culpable** (no contiene ninguna línea de
+descuento), pero sirve de control: un mensaje con acortador `meli.la` hoy
+sale con el nombre real sacado de una línea del texto, no con una etiqueta.
+El título `- Descuento máximo 20.000` salía de un mensaje que sí traía esa
+línea, y ese camino ya queda cerrado por §13.2.
