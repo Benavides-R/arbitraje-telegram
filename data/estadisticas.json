@@ -2,19 +2,19 @@
   "conteo_por_canal": {},
   "ultimo_reporte": "2026-12-06",
   "imagenes_origen": {
-    "fallo": 454,
+    "fallo": 456,
     "navegador": 626,
     "html": 2700,
     "captcha": 5877,
     "navegador_tras_captcha": 370,
     "asin": 873,
-    "api_creators": 10371
+    "api_creators": 10373
   },
   "tiempo_navegador": {
-    "segundos": 24623.6,
-    "intentos": 7237
+    "segundos": 24630.8,
+    "intentos": 7239
   },
   "auto_publicadas": {
-    "DescuentosTech": 2
+    "DescuentosTech": 4
   }
 }
