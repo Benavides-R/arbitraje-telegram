@@ -4,20 +4,20 @@
   "imagenes_origen": {
     "fallo": 456,
     "navegador": 627,
-    "html": 2700,
+    "html": 2701,
     "captcha": 5877,
     "navegador_tras_captcha": 370,
     "asin": 873,
-    "api_creators": 10511
+    "api_creators": 10532
   },
   "tiempo_navegador": {
     "segundos": 24636.9,
     "intentos": 7240
   },
   "auto_publicadas": {
-    "DescuentosTech": 14,
-    "ofertu": 38,
-    "ElPromoHunter": 54,
-    "ReviuDescuentos": 8
+    "DescuentosTech": 16,
+    "ofertu": 45,
+    "ElPromoHunter": 62,
+    "ReviuDescuentos": 9
   }
 }
