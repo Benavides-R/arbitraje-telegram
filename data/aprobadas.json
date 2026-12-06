@@ -2190,5 +2190,13 @@
     "precio": "$605.900 COP",
     "categoria": "#Celulares #Tecnologia",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-05T19:30:40-05:00",
+    "canal": "ElPromoHunter",
+    "titulo": "Juego de pistas de tren de Navidad para niños, 233 piezas, incluye mini tren y auto de Papá Noel.",
+    "precio": "~$54.100 COP",
+    "categoria": "#automotriz",
+    "con_imagen": true
   }
 ]
