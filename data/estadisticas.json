@@ -1,12 +1,6 @@
 {
-  "conteo_por_canal": {
-    "Manual": 6,
-    "DescuentosTech": 16,
-    "ReviuDescuentos": 1,
-    "ElPromoHunter": 3,
-    "Clubgratis": 1
-  },
-  "ultimo_reporte": "2026-11-29",
+  "conteo_por_canal": {},
+  "ultimo_reporte": "2026-12-06",
   "imagenes_origen": {
     "fallo": 454,
     "navegador": 626,
@@ -20,13 +14,5 @@
     "segundos": 24623.6,
     "intentos": 7237
   },
-  "auto_publicadas": {
-    "ElPromoHunter": 1372,
-    "ReviuDescuentos": 920,
-    "Clubgratis": 267,
-    "DescuentosTech": 222,
-    "ofertu": 269,
-    "Manual": 7,
-    "Republicadescuentos": 5
-  }
+  "auto_publicadas": {}
 }
