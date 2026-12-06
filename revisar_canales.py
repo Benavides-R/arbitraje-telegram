@@ -1282,8 +1282,22 @@ _RE_TITULO_BASURA = re.compile(
     r"\bdescuentos?\b|\bdcto\b|\bahorras?\b|\brebajas?\b|"
     r"nuevos\s+cupones|cupones?\s+(?:de\s+)?mercado\s*libre|"
     r"llegaron\s+nuevos\s+descuentos|aprovecha\s+(?:antes|estos)|"
-    r"corre\s+a\s+probarlos|comparte\s+esta\s+publicaci[oó]n",
+    r"corre\s+a\s+probarlos|comparte\s+esta\s+publicaci[oó]n|"
+    # Plantilla del precio ("✳Por solo✳ USD$28.80"): si la línea NO empieza
+    # con '#' (el guard de abajo solo cubre ese caso), el texto de ANTES del
+    # precio se colaba como nombre del producto. Caso real 2026-12-05:
+    # "📦 Producto: Figuras Por solo USD" y "📦 Producto: Juguete Por solo
+    # USD" -- el nombre real venía en la línea de abajo.
+    r"por\s+s[oó]lo\b",
     re.IGNORECASE,
+)
+
+
+# Resto de plantilla de precio con la moneda suelta al final ("Figuras
+# USD", "Calzado COP"): nunca es el nombre de un producto, siempre es lo
+# que quedó de la línea de "Por solo USD$28.80" al cortar en el precio.
+_RE_TITULO_MONEDA_FINAL = re.compile(
+    r"\b(?:USD|EUR|COP|MXN|GBP|CAD|BRL|PEN)\s*$", re.IGNORECASE
 )
 
 
@@ -1307,7 +1321,11 @@ _RE_SALUDO = re.compile(
 
 def _es_titulo_basura(texto):
     limpio = texto.strip()
-    return bool(_RE_TITULO_BASURA.search(limpio)) or bool(_RE_SALUDO.match(limpio))
+    return (
+        bool(_RE_TITULO_BASURA.search(limpio))
+        or bool(_RE_SALUDO.match(limpio))
+        or bool(_RE_TITULO_MONEDA_FINAL.search(limpio))
+    )
 
 
 # Líneas que son campos o llamados del canal (cupón, precio, "ir a", link

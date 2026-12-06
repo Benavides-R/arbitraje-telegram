@@ -779,3 +779,62 @@ descuento), pero sirve de control: un mensaje con acortador `meli.la` hoy
 sale con el nombre real sacado de una línea del texto, no con una etiqueta.
 El título `- Descuento máximo 20.000` salía de un mensaje que sí traía esa
 línea, y ese camino ya queda cerrado por §13.2.
+
+### 13.6 Título basura "Figuras Por solo USD" / "Juguete Por solo USD" (arreglado el 5-dic-2026)
+
+**Qué pasó.** Dos ofertas de Amazon salieron así:
+
+```
+📦 Producto: Figuras Por solo USD
+💸 Precio: ~$28.800 COP
+🅿️ ¡Envío Gratis Con PRIME!
+🏷️ Cupón: ¡No necesita!
+⚡ Ver oferta: https://www.amazon.com/dp/B0FDH2CB79?...
+```
+
+y otra con `📦 Producto: Juguete Por solo USD`. El nombre real del producto
+estaba en una línea del mensaje, pero no se usó.
+
+**La causa.** Muchos canales escriben el precio en una plantilla de una sola
+línea, por ejemplo `#Calzado ✨Por solo✨ USD$20✅`. El código ya tenía un
+guard para ese caso: si la línea **empieza con `#`**, no se toma como título.
+Pero cuando la misma plantilla llega **sin el `#` al inicio**
+(`Figuras Por solo USD$28.80✅`), el guard no aplicaba, se cortaba el texto
+antes del precio y quedaba `Figuras Por solo USD` — 20 caracteres, con
+palabras normales, así que pasaba todos los filtros y se publicaba tal cual.
+
+**El arreglo (2 puntos, en `revisar_canales.py`).**
+
+1. `_RE_TITULO_BASURA` ahora incluye `por\s+s[oó]lo`. Cualquier candidata que
+   traiga esa frase (con o sin tilde) se descarta y el sistema sigue bajando
+   a las líneas siguientes hasta encontrar el nombre real.
+2. Nuevo `_RE_TITULO_MONEDA_FINAL`: si la candidata **termina** en una moneda
+   suelta (`USD`, `COP`, `EUR`, `MXN`, `GBP`, `CAD`, `BRL`, `PEN`), también se
+   descarta. Esto atrapa los restos de la plantilla aunque cambie de forma
+   (`Figuras USD`, `Calzado COP`) y se aplica dentro de `_es_titulo_basura`,
+   o sea en el mismo punto donde ya se filtraba lo demás.
+
+Nada más se tocó: los canales que sí ponen `#` al inicio siguen exactamente
+igual (ese camino nunca falló), el respaldo por link, el cupón, el segundo
+producto (`➕`) y la Oferta Radar quedan intactos.
+
+**Resultado.** Los dos casos reportados ahora salen con el nombre de la línea
+del producto (`Set de 4 figuras decorativas...`, `Camión de bomberos a control
+remoto...`). Si el mensaje **solo** trae la plantilla y ningún nombre real, el
+sistema no inventa nada: cae al respaldo de siempre.
+
+**Nota honesta.** Los textos originales de esas dos ofertas no quedaron
+guardados (`data/` no guarda el texto del canal en las aprobadas), así que la
+prueba se hizo con las 4 muestras reales de plantilla `Por solo` que sí
+están en `data/pendientes_revision.json` (canal DescuentosTech) más un caso
+armado a mano con el texto reportado.
+
+**Cómo comprobarlo.** `prueba_porsolo.py`, fuera del repo en
+`C:\Users\CUENTA\AppData\Local\Temp\opencode\` — **13 comprobaciones**:
+los dos casos reportados toman la línea del producto, no arrastran `USD`
+suelto, la variante con tilde (`Por sólo`) también se filtra, `#` al inicio
+sigue funcionando, `_limpiar_candidata` rechaza `Figuras USD` y
+`Figuras Por solo USD` pero acepta un título real, y un mensaje normal sin
+plantilla sigue sacando su título. Debe imprimir `13/13 pruebas pasaron`.
+Las otras tres siguen en verde: `prueba_titulo_cupon.py` 28/28,
+`pruebas_seco.py` 30/30 y `prueba_producto2.py` 19/19.
