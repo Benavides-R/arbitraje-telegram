@@ -8,11 +8,13 @@
     "captcha": 5877,
     "navegador_tras_captcha": 370,
     "asin": 873,
-    "api_creators": 10369
+    "api_creators": 10371
   },
   "tiempo_navegador": {
     "segundos": 24623.6,
     "intentos": 7237
   },
-  "auto_publicadas": {}
+  "auto_publicadas": {
+    "DescuentosTech": 2
+  }
 }
