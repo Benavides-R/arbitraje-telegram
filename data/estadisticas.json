@@ -8,16 +8,16 @@
     "captcha": 5877,
     "navegador_tras_captcha": 370,
     "asin": 873,
-    "api_creators": 10489
+    "api_creators": 10511
   },
   "tiempo_navegador": {
     "segundos": 24636.9,
     "intentos": 7240
   },
   "auto_publicadas": {
-    "DescuentosTech": 10,
-    "ofertu": 31,
-    "ElPromoHunter": 48,
-    "ReviuDescuentos": 7
+    "DescuentosTech": 14,
+    "ofertu": 38,
+    "ElPromoHunter": 54,
+    "ReviuDescuentos": 8
   }
 }
