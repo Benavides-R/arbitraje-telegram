@@ -447,5 +447,25 @@
     "exito_manual": true,
     "auto_bloqueada": false,
     "message_id": 33500
+  },
+  "ofertu:16113": {
+    "texto": "📦 <b>Producto:</b> DANLI Luces de Cadena de Estrellas Navideñas para Exteriores\n\n💸 Precio: ~$41.900 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B08NJQWGTW?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/51pITO1T1+L._SL500_.jpg",
+    "creado": 1796660209.6231353,
+    "texto_original": "DANLI Luces de Cadena de Estrellas Navideñas para Exteriores\n💲 $ 40.318💰\n🚚 ¡Elegible para envío gratis!🚀\n🔗 https://joylink.io/amazon/immaculate-star-lights",
+    "asin": "B08NJQWGTW",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33501
+  },
+  "ofertu:16114": {
+    "texto": "📦 <b>Producto:</b> YOIPNEF Bata ligera para mujer, bata de baño absorbente con cuello kimono\n\n💸 Precio: ~$36.400 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GVNFJ53K?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/31Y9C0nNLHL._SL500_.jpg",
+    "creado": 1796660211.1768155,
+    "texto_original": "YOIPNEF Bata ligera para mujer, bata de baño absorbente con cuello kimono\n💲 $ 35.054💰\n🚚 ¡Elegible para envío gratis!🚀\n🔗 https://joylink.io/amazon/supreme-kimono-collar-bathrobe",
+    "asin": "B0GVNFJ53K",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33502
   }
 }
