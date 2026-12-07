@@ -269,6 +269,9 @@ PALABRAS_NO_AUTO = [
     # se exceptúa cuando el título es de una cafetera ("12 tazas"), que sí
     # se quiere seguir viendo (ver _titulo_en_lista_negra).
     "parche", "taza", "cuenca", "rodillo",
+    # --- Pedido del dueño (2026-12-07) ---
+    # Manta y almohada (incluye "almohadón", que se normaliza sin tilde).
+    "manta", "almohada", "almohadon",
 ]
 
 # Palabras de tecnología: no cambian si algo se publica, solo el ORDEN.
