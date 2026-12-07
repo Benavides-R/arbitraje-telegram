@@ -10,20 +10,20 @@
     "navegador": 630,
     "html": 2702,
     "captcha": 5877,
-    "navegador_tras_captcha": 372,
+    "navegador_tras_captcha": 373,
     "asin": 873,
-    "api_creators": 11110
+    "api_creators": 11127
   },
   "tiempo_navegador": {
-    "segundos": 24696.8,
-    "intentos": 7254
+    "segundos": 24702.3,
+    "intentos": 7255
   },
   "auto_publicadas": {
-    "DescuentosTech": 41,
+    "DescuentosTech": 42,
     "ofertu": 114,
-    "ElPromoHunter": 260,
-    "ReviuDescuentos": 172,
-    "Clubgratis": 26,
+    "ElPromoHunter": 268,
+    "ReviuDescuentos": 174,
+    "Clubgratis": 30,
     "Manual": 8
   }
 }
