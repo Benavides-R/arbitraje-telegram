@@ -2206,5 +2206,29 @@
     "precio": "$1.659.910 COP",
     "categoria": "#Televisor #Mercadolibre",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-07T12:30:39-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Barra De Sonido Tcl S55h 220 W 2.1 Canales Bluetooth Subwoofer Negro",
+    "precio": "$434.900 COP",
+    "categoria": "#Audio #Tecnologia",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-07T12:31:48-05:00",
+    "canal": "ofertu",
+    "titulo": "TOY Life Kit explorador de insectos para niños con disfraz de safari",
+    "precio": "~$54.600 COP",
+    "categoria": "#Ofertas #Descuentos",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-07T12:33:04-05:00",
+    "canal": "Clubgratis",
+    "titulo": "Desodorante NIVEA black white men spray (150 ml)",
+    "precio": "$12.450 COP",
+    "categoria": "#Ofertas #Descuentos",
+    "con_imagen": true
   }
 ]
