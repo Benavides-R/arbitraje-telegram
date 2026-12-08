@@ -2262,5 +2262,13 @@
     "precio": "$86.600 COP",
     "categoria": "#Suplementos #Mercadolibre",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-08T18:30:34-05:00",
+    "canal": "ofertu",
+    "titulo": "Licuadora Personal de 20.000 RPM con 2 Vasos Portátiles",
+    "precio": "~$98.000 COP",
+    "categoria": "#Hogar #Cocina",
+    "con_imagen": true
   }
 ]
