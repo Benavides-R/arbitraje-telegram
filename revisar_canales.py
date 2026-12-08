@@ -1280,6 +1280,10 @@ _RE_TITULO_BASURA = re.compile(
     # 2026-12-04: "📦 Producto: - Descuento máximo 20.000" (un cargador de
     # MercadoLibre) se publicó con ese texto como nombre del producto.
     r"\bdescuentos?\b|\bdcto\b|\bahorras?\b|\brebajas?\b|"
+    # Instrucción de cupón con monto en dólares ("aplicar cupón 70 dólares"):
+    # no es un producto. Caso real 2026-12-08 (B0H1DQ3QH5): ese texto salió
+    # publicado como "📦 Producto: aplicar cupón 70 dólares".
+    r"aplic(?:a|ar|as|ando)\s+(?:el\s+|la\s+|tu\s+|este\s+|esta\s+)?cup[oó]n|"
     r"nuevos\s+cupones|cupones?\s+(?:de\s+)?mercado\s*libre|"
     r"llegaron\s+nuevos\s+descuentos|aprovecha\s+(?:antes|estos)|"
     r"corre\s+a\s+probarlos|comparte\s+esta\s+publicaci[oó]n|"
@@ -1288,7 +1292,12 @@ _RE_TITULO_BASURA = re.compile(
     # precio se colaba como nombre del producto. Caso real 2026-12-05:
     # "📦 Producto: Figuras Por solo USD" y "📦 Producto: Juguete Por solo
     # USD" -- el nombre real venía en la línea de abajo.
-    r"por\s+s[oó]lo\b",
+    r"por\s+s[oó]lo\b|"
+    # Un monto suelto en dólares tampoco es un producto ("70 dólares",
+    # "$70 dólares"): suele ser el resto de la instrucción de cupón. Se exige
+    # que TODA la cadena sea el monto, para no tumbar títulos como
+    # "Billete de 2 dólares".
+    r"^\W*(?:US\$|\$|USD)?\s*\d[\d.,]*\s*(?:USD|d[oó]lares?)\W*$",
     re.IGNORECASE,
 )
 
@@ -1340,7 +1349,10 @@ _RE_LINEA_ETIQUETA = re.compile(
     # "Agregas 2 unidades", "Agregar algún Producto para completar los 60
     # dólares". No son el nombre del producto; el nombre viene en la línea
     # siguiente. Antes se publicaba "Producto: Agrega dos al carrito".
-    r"agreg(?:a|as|ar)\b|pille\s+este\s+combo|"
+    r"agreg(?:a|as|ar)\b|"
+    # Misma familia, con el verbo "aplicar": "aplicar cupón 70 dólares" /
+    # "Aplicar el cupón antes de pagar". Caso real 2026-12-08 (B0H1DQ3QH5).
+    r"aplic(?:a|as|ar|ando)\b|pille\s+este\s+combo|"
     # Línea de descuento/cupón del canal ("- Descuento máximo 20.000",
     # "Dcto. 20%", "Ahorra hasta 30.000"): es texto promocional, nunca el
     # nombre del producto (caso real 2026-12-04, cargador de MercadoLibre).

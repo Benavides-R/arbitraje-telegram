@@ -838,3 +838,81 @@ sigue funcionando, `_limpiar_candidata` rechaza `Figuras USD` y
 plantilla sigue sacando su título. Debe imprimir `13/13 pruebas pasaron`.
 Las otras tres siguen en verde: `prueba_titulo_cupon.py` 28/28,
 `pruebas_seco.py` 30/30 y `prueba_producto2.py` 19/19.
+
+### 13.7 Título basura "aplicar cupón 70 dólares" (arreglado el 8-dic-2026)
+
+**Qué pasó.** Salió una oferta así:
+
+```
+📦 Producto: aplicar cupón 70 dólares
+
+💸 Precio: ~$219.700 COP
+🏷️ Cupón: ¡No necesita!
+⚡ Ver oferta: https://www.amazon.com/dp/B0H1DQ3QH5?tag=benatechs00-20
+```
+
+El título no es un producto: es una **instrucción de cupón** del canal (tipo
+Clubgratis: "aplicar cupón de 70 dólares" para completar el mínimo de compra).
+Venía en minúscula y con la palabra "dólares", así que pasaba los filtros que
+había.
+
+**La causa (reproducida, no supuesta).** Se armó el mensaje a mano y se
+corrieron las tres vías que deciden el título. El texto entraba por dos lados
+distintos:
+
+1. Si el canal trae la línea `📦 Producto: aplicar cupón 70 dólares`, entra
+   directo por `_titulo_del_canal` y `_limpiar_candidata` no la rechazaba
+   (ningún patrón cubría "aplicar cupón").
+2. Si el canal **no** trae campo "Producto:", la instrucción quedaba como
+   candidata y el respaldo de "la línea más larga" (`_titulo_de_respaldo`) la
+   volvía a levantar.
+
+En los dos casos `_RE_LINEA_ETIQUETA` tampoco la frenaba: ya cubría
+`agreg(?:a|as|ar)` ("Agrega 3 al carrito"), pero no el verbo **aplicar**.
+
+**El arreglo (3 puntos, todos en `revisar_canales.py`).**
+
+1. `_RE_TITULO_BASURA` suma
+   `aplic(?:a|ar|as|ando)\s+(?:el|la|tu|este|esta)?\s*cup[oó]n` — la
+   instrucción de cupón nunca es el nombre de un producto, venga en la forma
+   que venga.
+2. `_RE_LINEA_ETIQUETA` suma `aplic(?:a|as|ar|ando)\b` junto a
+   `agreg(?:a|as|ar)\b`, para que esa línea se trate como campo del canal (y
+   el título se busque en las líneas de abajo).
+3. `_RE_TITULO_BASURA` suma también un **monto suelto en dólares**
+   (`^\W*(?:US\$|\$|USD)?\s*\d[\d.,]*\s*(?:USD|d[oó]lares?)\W*$`): por si el
+   canal parte la instrucción en dos líneas y queda solo "70 dólares". Se exige
+   que **toda** la cadena sea el monto, así que un nombre real como "Billete de
+   2 dólares coleccionable" no se tumba.
+
+Nada más se tocó: el cupón real (`extraer_cupon`) sigue igual, y palabras como
+"Aplicador de crema", "Aplicaciones Android" u "Organizador de cupones de
+supermercado" no matchean (el `\b` después de `aplic` evita cortar esas
+palabras).
+
+**Cuidado con el nombre del producto.** Si el mensaje no trae ningún nombre
+real (solo la instrucción y el precio), el sistema **no inventa**: se queda sin
+título de canal y usa el respaldo de siempre. Por eso un post como el del caso
+puede salir sin nombre propio del producto, en vez de con texto basura.
+
+**Cómo comprobarlo.** `prueba_aplicar_cupon.py`, fuera del repo en
+`C:\Users\CUENTA\AppData\Local\Temp\opencode\`, imprime `TODO OK` (44
+comprobaciones): 6 variantes de la instrucción (con tilde, sin tilde, "de 70",
+"Aplicar el cupón antes de pagar", "aplicando"), 4 montos sueltos, el mensaje
+completo del caso real (ni `_titulo_del_canal` ni `_titulo_de_respaldo` ni
+`_extraer_titulo` lo toman, y el post no lo publica), el mismo mensaje con un
+producto real (sale el producto y la instrucción no aparece), 9 nombres
+legítimos que no se tumban y 5 comprobaciones del cupón.
+Las otras cuatro siguen en verde: `prueba_titulo_cupon.py` 28/28,
+`pruebas_seco.py` 30/30, `prueba_producto2.py` 19/19 y `prueba_porsolo.py`
+13/13. `python -m py_compile revisar_canales.py` también pasa.
+
+**Nota honesta.** El texto original de esa oferta no quedó guardado (en `data/`
+no se guarda el texto del canal de las ofertas ya publicadas; `B0H1DQ3QH5`
+solo aparece en `data/ultimo_id.json`). La reproducción se hizo con un mensaje
+armado a partir del post reportado, que es el mismo tipo de texto que ya traen
+las muestras reales de Clubgratis en `data/pendientes_revision.json`. Si vuelve
+a salir un título raro y lo quieres reproducir tal cual, guarda el mensaje
+original del canal.
+
+**Estado.** Listo, validado y subido a `main`.
