@@ -2246,5 +2246,21 @@
     "precio": "$76.513 COP",
     "categoria": "#Ofertas #Descuentos",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-08T15:00:40-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Escritorio De Oficina 120cm, Ajuste Eléctrico De Altura",
+    "precio": "$348.119 COP",
+    "categoria": "#Oficina #Productividad",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-08T15:01:50-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Combo X3 Creatinas Monohidratadas 300g 180 Servicios Sin Sabor",
+    "precio": "$86.600 COP",
+    "categoria": "#Suplementos #Mercadolibre",
+    "con_imagen": true
   }
 ]
