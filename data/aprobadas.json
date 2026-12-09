@@ -2278,5 +2278,21 @@
     "precio": "$959.900 COP",
     "categoria": "#Exito",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-09T17:30:39-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Audífonos Turtle Beach Recon 70p",
+    "precio": "$50.000 COP",
+    "categoria": "#Audio #Tecnologia",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-09T17:31:47-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Auriculares Xiaomi Redmi Buds 8 Active Bluetooth Blanco",
+    "precio": "$66.900 COP",
+    "categoria": "#Audio #Tecnologia",
+    "con_imagen": true
   }
 ]
