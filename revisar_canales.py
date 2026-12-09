@@ -859,6 +859,22 @@ _RE_PRECIO_POR_UNIDAD = re.compile(
     re.MULTILINE | re.IGNORECASE,
 )
 
+# La línea COMPLETA es una condición de la promo, no un precio: "Reciba un
+# descuento de ... (COP $30.000) sobre una compra mínima...". Sin esto, el
+# monto del descuento se publica como precio (caso Davivienda, 2026-12-09).
+_RE_PRECIO_NO_PRODUCTO_LINEA = re.compile(
+    r"^\W*(?:reciba|descuento|dcto|ahorra|compra\s+m[ií]nima|"
+    r"monto\s+m[ií]nimo|valor\s+m[ií]nimo|tope|cup[oó]n|c[oó]digo|"
+    r"la\s+oferta\s+ser[aá]\s+v[aá]lida|el\s+pago\s+deber[aá])",
+    re.IGNORECASE,
+)
+
+# Precio suelto sin "$" en su propia línea ("120.800"), formato de
+# Republicadescuentos. Es el último recurso y solo en tiendas COP.
+_RE_PRECIO_SUELTO = re.compile(
+    r"^\s*(\d{1,3}(?:[.,]\d{3})+)\s*$", re.MULTILINE
+)
+
 
 def extraer_precio(texto_original, link, sin_colchon=False):
     """
@@ -902,6 +918,14 @@ def extraer_precio(texto_original, link, sin_colchon=False):
         for candidato in re.finditer(
             r"[\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?", texto_original
         ):
+            # Si la línea entera es una condición de la promo ("Reciba un
+            # descuento ... (COP $30.000) sobre una compra mínima..."), el
+            # monto no es el precio del producto.
+            ini = texto_original.rfind("\n", 0, candidato.start()) + 1
+            fin = texto_original.find("\n", candidato.end())
+            linea = texto_original[ini:fin if fin != -1 else len(texto_original)]
+            if _RE_PRECIO_NO_PRODUCTO_LINEA.search(linea):
+                continue
             antes = texto_original[max(0, candidato.start() - 40):candidato.start()]
             despues = texto_original[candidato.end():candidato.end() + 40]
             if _RE_PRECIO_NO_PRODUCTO_ANTES.search(antes):
@@ -910,6 +934,12 @@ def extraer_precio(texto_original, link, sin_colchon=False):
                 continue
             match = candidato
             break
+        # Último recurso: precio suelto sin "$" en su propia línea
+        # ("120.800"). Solo tiendas COP.
+        if not match:
+            m_suelto = _RE_PRECIO_SUELTO.search(texto_original)
+            if m_suelto and _precio_exacto(link):
+                return _convertir_a_cop("$" + m_suelto.group(1), "COP", sin_colchon=True)
     if not match:
         return None
 
@@ -1284,6 +1314,14 @@ _RE_TITULO_BASURA = re.compile(
     # no es un producto. Caso real 2026-12-08 (B0H1DQ3QH5): ese texto salió
     # publicado como "📦 Producto: aplicar cupón 70 dólares".
     r"aplic(?:a|ar|as|ando)\s+(?:el\s+|la\s+|tu\s+|este\s+|esta\s+)?cup[oó]n|"
+    # Condiciones legales de la promoción (no son el producto). Caso real
+    # 2026-12-09: "La oferta será válida desde las 00:00 horas del trece (13)
+    # de octubre... hasta el 31 de diciembre..." salió como título de un
+    # estante de MercadoLibre.
+    r"la\s+oferta\s+ser[aá]\s+v[aá]lida|v[aá]lid[ao]\s+(?:desde|hasta)\b|"
+    r"horas\s+del\b|el\s+pago\s+deber[aá]|reciba\s+un\s+descuento|"
+    r"t[eé]rminos\s+y\s+condiciones|promoci[oó]n\s+v[aá]lida|"
+    r"aplica\s+(?:desde|hasta)\b|vigencia\s+de\s+la\s+oferta|"
     r"nuevos\s+cupones|cupones?\s+(?:de\s+)?mercado\s*libre|"
     r"llegaron\s+nuevos\s+descuentos|aprovecha\s+(?:antes|estos)|"
     r"corre\s+a\s+probarlos|comparte\s+esta\s+publicaci[oó]n|"
@@ -1361,6 +1399,11 @@ _RE_LINEA_ETIQUETA = re.compile(
     # línea del precio, no el nombre del producto.
     r"\d+(?:[.,]\d+)?\s+(?:con|por)\s+\w+|"
     r"la\s+oferta\s+puede|oferta\s+puede\s+expirar|unete|únete|"
+    # Condiciones legales (vigencia, medio de pago, descuento): no son el
+    # producto. Caso real 2026-12-09 (estante MCO26446015).
+    r"la\s+oferta\s+ser[aá]\s+v[aá]lida|v[aá]lid[ao]\s+(?:desde|hasta)\b|"
+    r"el\s+pago\s+deber[aá]|reciba\s+un\s+descuento|"
+    r"t[eé]rminos\s+y\s+condiciones|"
     # Líneas de envío (ofertU: "🚚 ¡Envío Prime!", "🚚 ¡Elegible para envío
     # gratis!") -- son estado del envío, nunca el nombre del producto.
     r"env[ií]o\s+(?:prime|gratis|gratuito|incluido)|elegible\s+para|"
