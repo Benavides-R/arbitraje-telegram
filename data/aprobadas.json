@@ -2270,5 +2270,13 @@
     "precio": "~$98.000 COP",
     "categoria": "#Hogar #Cocina",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-09T13:30:37-05:00",
+    "canal": "DescuentosTech",
+    "titulo": "Televisor CAIXUN 50 pulgadas LED Uhd4K Smart TV C50KAUZ",
+    "precio": "$959.900 COP",
+    "categoria": "#Exito",
+    "con_imagen": true
   }
 ]
