@@ -1,14 +1,4 @@
 {
-  "ElPromoHunter:94172": {
-    "texto": "📦 <b>Producto:</b> Stanley Quencher H2.0, vaso de acero inoxidable con asa, pajilla y tapa.\n\n⭐️ Calificación: 4.7 (209.086)\n💸 Precio: ~$108.800 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0CP9YDB43?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://m.media-amazon.com/images/I/31P4Ey-+DmL._SL500_.jpg",
-    "creado": 1796769403.4039645,
-    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Stanley Quencher H2.0, vaso de acero inoxidable con asa, pajilla y tapa.\n\n⭐️ Calificación: 4.7 (209.086)\n💸 Precio: $104.836 COP (original $209.883 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B0dtINC4N\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
-    "asin": "B0CP9YDB43",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 33690
-  },
   "ElPromoHunter:94175": {
     "texto": "📦 <b>Producto:</b> Amazon Renewed ST6000NM0115 Disco duro interno de 3.5 con capacidad de 6TB, 7200 RPM y conexión SATA 6Gb/s.\n\n⭐️ Calificación: 5.0 (13)\n💸 Precio: ~$725.900 COP\n🚚 ¡Envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0H5NLYVNC?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
     "url_imagen": "https://m.media-amazon.com/images/I/4142pkstBFL._SL500_.jpg",
@@ -727,5 +717,25 @@
     "exito_manual": false,
     "auto_bloqueada": false,
     "message_id": 33794
+  },
+  "Clubgratis:64073": {
+    "texto": "📦 <b>Producto:</b> Stanley Quencher H2.0 Vaso de acero inoxidable con asa, pajilla y tapa FlowState 30 oz gris ceniza\n\n💸 Precio: ~$72.800 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0CJZF9XZZ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #VasoTermico #AceroInoxidable",
+    "url_imagen": "https://m.media-amazon.com/images/I/31p44EordzL._SL500_.jpg",
+    "creado": 1796857905.7734063,
+    "texto_original": "➡️  💰20.00\n\nStanley Quencher H2.0 Vaso de acero inoxidable con asa, pajilla y tapa FlowState 30 oz gris ceniza\n#VasoTermico #AceroInoxidable #Camping\n#ad\n\n\n\n Comprar en Amazon https://joylink.io/clubgratis/uplifting-ash-tumbler\n\nAportes con @Aclubgrabot",
+    "asin": "B0CJZF9XZZ",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33795
+  },
+  "DescuentosTech:55761": {
+    "texto": "📦 <b>Producto:</b> Tenis adidas Running Response Runner Unisex Azul Ih6103\n\n💸 Precio: $111.970 COP\n🏷️ Cupón: <code>NATILLA</code>\n⚡ Ver oferta: https://articulo.mercadolibre.com.co/MCO-2912263332-tenis-adidas-running-response-runner-unisex-azul-ih6103-_JM?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+    "url_imagen": null,
+    "creado": 1796857966.8616598,
+    "texto_original": "#Calzado #Mercadolibre ✨Por solo✨ COP$111.970✅\nCódigo: NATILLA\n\nTenis adidas Running Response Runner Unisex Azul Ih6103\n\nVer oferta: https://joylink.io/daymibR\n\n¿Viste una promo? 👉 ¡Compártela aquí! 📩",
+    "asin": "MELI:MCO2912263332",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "message_id": 33796
   }
 }
