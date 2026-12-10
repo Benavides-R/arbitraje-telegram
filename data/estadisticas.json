@@ -8,11 +8,11 @@
   "imagenes_origen": {
     "fallo": 522,
     "navegador": 635,
-    "html": 2704,
+    "html": 2705,
     "captcha": 5877,
     "navegador_tras_captcha": 375,
     "asin": 875,
-    "api_creators": 12071
+    "api_creators": 12088
   },
   "tiempo_navegador": {
     "segundos": 24951.7,
@@ -21,8 +21,8 @@
   "auto_publicadas": {
     "DescuentosTech": 86,
     "ofertu": 226,
-    "ElPromoHunter": 591,
-    "ReviuDescuentos": 396,
+    "ElPromoHunter": 598,
+    "ReviuDescuentos": 404,
     "Clubgratis": 115,
     "Manual": 18,
     "Republicadescuentos": 22
