@@ -378,16 +378,6 @@
     "auto_bloqueada": true,
     "message_id": 33795
   },
-  "DescuentosTech:55761": {
-    "texto": "📦 <b>Producto:</b> Tenis adidas Running Response Runner Unisex Azul Ih6103\n\n💸 Precio: $111.970 COP\n🏷️ Cupón: <code>NATILLA</code>\n⚡ Ver oferta: https://articulo.mercadolibre.com.co/MCO-2912263332-tenis-adidas-running-response-runner-unisex-azul-ih6103-_JM?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
-    "url_imagen": null,
-    "creado": 1796857966.8616598,
-    "texto_original": "#Calzado #Mercadolibre ✨Por solo✨ COP$111.970✅\nCódigo: NATILLA\n\nTenis adidas Running Response Runner Unisex Azul Ih6103\n\nVer oferta: https://joylink.io/daymibR\n\n¿Viste una promo? 👉 ¡Compártela aquí! 📩",
-    "asin": "MELI:MCO2912263332",
-    "exito_manual": false,
-    "auto_bloqueada": false,
-    "message_id": 33796
-  },
   "ElPromoHunter:94436": {
     "texto": "📦 <b>Producto:</b> Bedsure GentleSoft - Manta de forro polar Sherpa tamaño individual, color negro.\n\n⭐️ Calificación: 4.7 (99.042)\n💸 Precio: ~$98.000 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B07X8RY2Z2?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
     "url_imagen": "https://m.media-amazon.com/images/I/41h-L+UDSML._SL500_.jpg",
@@ -827,5 +817,35 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 33841
+  },
+  "ofertu:16431": {
+    "texto": "📦 <b>Producto:</b> Luces navideñas LED C9 de 26,2 m, paquete de 2 - CUPÓN\n\n💸 Precio: ~$54.400 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>BYE79MI3</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H698WSYX?smid=A3DDQPNX6VNWK4&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/613dgGZC+OL._SL500_.jpg",
+    "creado": 1796880774.8552575,
+    "texto_original": "Luces navideñas LED C9 de 26,2 m, paquete de 2 - ¡CUPÓN!\n💲 $ 52.435💰\n🔻 Código: BYE79MI3🏷️\n🚚 ¡Elegible para envío gratis!🚀\n🔗 https://joylink.io/amazon/beatific-c9-christmas-lights",
+    "asin": "B0H698WSYX",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33842
+  },
+  "ofertu:16436": {
+    "texto": "📦 <b>Producto:</b> MAYBELLINE Lash Sensational Máscara de Pestañas Negro Intenso\n\n💸 Precio: ~$36.300 COP\n🅿️ ¡Envío Gratis Con PRIME!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B00PFCT2R0?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/31e707dWl2L._SL500_.jpg",
+    "creado": 1796880901.2421594,
+    "texto_original": "MAYBELLINE Lash Sensational Máscara de Pestañas Negro Intenso\n💲 $ 34.945💰\n🚚 ¡Envío Prime!🚀\n🔗 https://joylink.io/amazon/LQhpM2D",
+    "asin": "B00PFCT2R0",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33843
+  },
+  "DescuentosTech:55795": {
+    "texto": "📦 <b>Producto:</b> Aguardiente ANTIOQUENO amarillo (750 ml)\n\n💸 Precio: $26.670 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.exito.com/aguardiente-antioqueno-24-grados-amarillo-750-ml-3196550/p\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Bebidas #Exito",
+    "url_imagen": null,
+    "creado": 1796881217.1337247,
+    "texto_original": "#Bebidas  #Exito ✨Por solo✨ COP$$ 26.670✅ Pagando con tarjeta Exito\n\nAguardiente ANTIOQUENO amarillo (750 ml)\n\nVer oferta: https://joylink.io/Q7n773t\n\n¿Viste una promo? 👉 ¡Compártela aquí! 📩",
+    "asin": "EXITO:3196550",
+    "exito_manual": true,
+    "auto_bloqueada": false,
+    "message_id": 33844
   }
 }
