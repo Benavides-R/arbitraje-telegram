@@ -29,6 +29,7 @@ máquina o con otra IA. Lo demás del documento sigue vigente.
 | `a2409372`+ | **Éxito pasa a flujo manual** (ver 0.2). Logo de Éxito en la pastilla de la foto. Precio de Éxito exacto, sin colchón del 3.7 %. |
 | (2-dic-2026) | **Éxito ya se importa a Oferta Radar**: `tienda: exito`, `EXITO:<id>`, sin `amazonUrl` y sin Prime. Ver 0.5. |
 | (10-dic-2026) | **Foto y nombre de Éxito automáticos** desde el catálogo VTEX (la ficha sigue con 403). El dueño ya solo manda el link de Clickam. Ver 0.2. |
+| (10-dic-2026) | **Foto de MELI automática** pidiendo la ficha con UA de bot de vista previa; se acaban los "Sin imagen" en ofertas de MercadoLibre. Ver 8.3. |
 
 ### 0.2 Cómo funciona ahora Éxito (foto y nombre automáticos; link de Clickam a mano)
 
@@ -450,6 +451,24 @@ También se ajustó `_RE_MCO_QUERY` en `oferta_radar.py` para reconocer
 `pdp_filters=item_id%3AMCO...`, y `extraer_precio_original()` para que el
 precio tachado de MercadoLibre salga exacto (sin el colchón del 3.7% de
 Amazon).
+
+### 8.3 MercadoLibre: foto automática con UA de bot de vista previa (10-dic-2026)
+
+La ficha de MELI redirige a `/gz/account-verification` cuando la piden
+navegadores que vienen de servidores, así que varias ofertas llegaban al
+interno con "📸 Sin imagen". Pero MELI sí entrega su página pública (con el
+`og:image` del producto) cuando la petición llega con el UA de un bot de
+vista previa: el mismo que usan Telegram/Twitter para armar las tarjetas de
+link. El `og:image` es la foto oficial del producto, la misma de la ficha.
+
+`_imagen_og_meli()` en `procesar_oferta.py` pide la ficha con
+`User-Agent: TelegramBot (like TwitterBot)` y acepta solo fotos del CDN de
+productos (contiene `mlstatic.com` y `/D_...`), para no publicar logos ni
+banners del frontend de MELI. `extraer_imagen_producto()` lo intenta antes
+del HTML normal en cualquier link de MELI (`mercadolibre.*`, `meli.la`,
+`mercadol.ink`). Si MELI responde el muro de verificación o una página sin
+foto real (p. ej. `/up/MCOU...` con logo), se descarta y sigue el camino
+anterior: HTML con navegador y respaldo `_IMAGEN_SOCIAL_MELI`.
 
 ### Envíos manuales del admin
 

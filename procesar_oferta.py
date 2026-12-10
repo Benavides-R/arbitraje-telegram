@@ -12,6 +12,7 @@ import html
 import time
 import requests
 from pathlib import Path
+from urllib.parse import urlsplit
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from config import DOMINIOS_TIENDA_FINAL, LOGO_PATH, REDES_SOCIALES_LINEAS
@@ -343,6 +344,50 @@ def _extraer_por_navegador(url_tienda):
         registrar_tiempo_navegador(time.time() - inicio)
 
 
+# MercadoLibre bloquea la ficha de producto a los navegadores que vienen de
+# servidores (redirige a /gz/account-verification). Pero MELI SÍ entrega la
+# página pública con su og:image cuando la petición viene de un bot de vista
+# previa (el que usan Telegram/Twitter para armar las tarjetas de link): esa
+# es exactamente la foto oficial del producto, la misma que muestra la ficha.
+_UA_VISTA_PREVIA = "TelegramBot (like TwitterBot)"
+
+
+def _es_link_meli(url):
+    host = urlsplit(url or "").netloc.lower()
+    return (
+        "mercadolibre." in host
+        or host == "meli.la" or host.endswith(".meli.la")
+        or host == "mercadol.ink" or host.endswith(".mercadol.ink")
+    )
+
+
+def _imagen_og_meli(url_tienda):
+    """Foto oficial de una ficha de MELI leída de su og:image, pidiendo la
+    página como bot de vista previa. Devuelve None si MELI responde el muro
+    de verificación o si lo que viene no es una foto de producto."""
+    try:
+        resp = requests.get(
+            url_tienda,
+            headers={**HEADERS, "User-Agent": _UA_VISTA_PREVIA},
+            timeout=15,
+        )
+        if resp.status_code != 200 or "/gz/account-verification" in resp.url:
+            return None
+        m = re.search(
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+            resp.text,
+        )
+        candidata = m.group(1) if m else None
+        # Solo fotos del CDN de productos (D_NQ_NP...). Fuera de eso MELI
+        # devuelve logos/banners de su frontend para páginas sin foto.
+        if (candidata and _es_imagen_valida(candidata)
+                and "mlstatic.com" in candidata and "/D_" in candidata):
+            return candidata
+    except Exception as e:
+        print(f"[WARN] Foto de MELI con UA de vista previa falló ({url_tienda}): {e}")
+    return None
+
+
 def extraer_imagen_producto(url_tienda):
     """
     Extrae la URL de la foto oficial del producto, probando varias fuentes
@@ -355,6 +400,11 @@ def extraer_imagen_producto(url_tienda):
       B) JSON-LD (schema.org/Product)
       C) galería embebida de Amazon (data-a-dynamic-image), la de mayor resolución
       D) selectores HTML de la imagen principal (con navegador, último recurso)
+
+    En MELI se prueba primero su og:image con el UA de un bot de vista previa
+    (ver `_imagen_og_meli`): su ficha redirige a /gz/account-verification a
+    los navegadores que llegan desde servidores, pero al bot de vista previa
+    le entrega la página pública con la foto oficial.
 
     Si el primer par (HTML simple → navegador) falla SIN captcha en el
     HTML, espera 5s y repite -- hay días donde el primer intento se
@@ -375,6 +425,15 @@ def extraer_imagen_producto(url_tienda):
     """
     vio_captcha = False        # cualquier intento (bucket final)
     captcha_en_html = False    # solo el HTML ligero (costo de la opción "A")
+
+    # MercadoLibre: su og:image pedido como bot de vista previa (ver
+    # `_imagen_og_meli`). Se intenta antes del HTML normal porque ese camino
+    # casi siempre cae en el muro de verificación desde servidores.
+    if _es_link_meli(url_tienda):
+        imagen = _imagen_og_meli(url_tienda)
+        if imagen:
+            _registrar_origen_seguro("meli_vista_previa")
+            return imagen
 
     # Fuente oficial: Amazon Creators API (credenciales v3.1). Si no hay
     # credenciales, el ASIN no existe o la API falla, devuelve None y todo
