@@ -408,16 +408,6 @@
     "auto_bloqueada": true,
     "message_id": 33799
   },
-  "DescuentosTech:55769": {
-    "texto": "📦 <b>Producto:</b> Apple AirPods Pro 3 Color Blanco Con Cancelación De Ruido\n\n💸 Precio: $658.309 COP\n🏷️ Cupón: <code>AMARILLA</code>\n⚡ Ver oferta: https://www.mercadolibre.com.co/apple-airpods-pro-3-color-blanco-con-cancelacion-de-ruido/p/MCO54106888?pdp_filters=item_id%3AMCO3374834556&matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Audio #Tecnologia",
-    "url_imagen": null,
-    "creado": 1796861605.6490376,
-    "texto_original": "#Audifonos #Mercadolibre ✨Por solo✨ COP$658.309✅\nCódigo: AMARILLA\n\nApple AirPods Pro 3 Color Blanco Con Cancelación De Ruido\n\n👉 Ver oferta: https://joylink.io/BjKaUF5\n\n¿Viste una promo? ¡Compártela aquí! 📩",
-    "asin": "MELI:MCO54106888",
-    "exito_manual": false,
-    "auto_bloqueada": false,
-    "message_id": 33800
-  },
   "ElPromoHunter:94453": {
     "texto": "📦 <b>Producto:</b> Alfombra de sala de estar lavable a cuadros navideños de 5 x 7 pies (152 x 213 cm).\n\n⭐️ Calificación: 4.5 (60)\n💸 Precio: ~$65.300 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>9R7TKZGS</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H97S1FFQ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
     "url_imagen": "https://m.media-amazon.com/images/I/511B2LwOyPL._SL500_.jpg",
@@ -897,5 +887,35 @@
     "exito_manual": false,
     "auto_bloqueada": false,
     "message_id": 33849
+  },
+  "ofertu:16479": {
+    "texto": "📦 <b>Producto:</b> EXQ Home Manta de vellón de jacquard, tamaño queen, decorativa\n\n💸 Precio: ~$72.500 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0BWH7HCHD?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/51-0YvDJtzL._SL500_.jpg",
+    "creado": 1796884534.2241545,
+    "texto_original": "EXQ Home Manta de vellón de jacquard, tamaño queen, decorativa\n💲 $ 69.891💰\n🚚 ¡Elegible para envío gratis!🚀\n🔗 https://joylink.io/amazon/exq-home-soft-fleece-blanket",
+    "asin": "B0BWH7HCHD",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33850
+  },
+  "ofertu:16480": {
+    "texto": "📦 <b>Producto:</b> Alfombra de sala de estar lavable a cuadros navideños de 5 x 7\n\n💸 Precio: ~$61.900 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>9R7TKZGS</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H97S1FFQ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/511B2LwOyPL._SL500_.jpg",
+    "creado": 1796884536.3570614,
+    "texto_original": "Alfombra de sala de estar lavable a cuadros navideños de 5 x 7\n💲 $ 59.658💰\n🔻 Código: 9R7TKZGS🏷️\n🚚 ¡Elegible para envío gratis!🚀\n🔗 https://joylink.io/amazon/immaculate-red-green-area-rug",
+    "asin": "B0H97S1FFQ",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33851
+  },
+  "DescuentosTech:55803": {
+    "texto": "📦 <b>Producto:</b> Silla Gamer Yekson Negro Y Azul Cómodo Espaldar Y Rodachines Material Del Tapizado Cuero/pvc\n\n💸 Precio: $269.990 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.mercadolibre.com.co/silla-gamer-yekson-negro-y-azul-comodo-espaldar-y-rodachines-material-del-tapizado-cueropvc/p/MCO47291882?pdp_filters=item_id%3AMCO1834761023&matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
+    "url_imagen": null,
+    "creado": 1796884538.3024678,
+    "texto_original": "#Silla #Mercadolibre ✨Por solo✨ COP$269.990✅ Pagando con Bancolmobia\n\nSilla Gamer Yekson Negro Y Azul Cómodo Espaldar Y Rodachines Material Del Tapizado Cuero/pvc\n\nVer oferta: https://joylink.io/yy9lw3R\n\n¿Viste una promo? 👉 ¡Compártela aquí! 📩",
+    "asin": "MELI:MCO47291882",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "message_id": 33852
   }
 }
