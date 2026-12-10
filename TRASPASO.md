@@ -28,8 +28,9 @@ máquina o con otra IA. Lo demás del documento sigue vigente.
 | `9dd31654` (previo) | Links `meli.la` de ElPromoHunter que caen en `/social/`: se saca el producto real del primer polycard, se usa su `og:image` como respaldo y se conserva el `MCO` exacto de `pdp_filters`. Precio tachado de MELI sin colchón. |
 | `a2409372`+ | **Éxito pasa a flujo manual** (ver 0.2). Logo de Éxito en la pastilla de la foto. Precio de Éxito exacto, sin colchón del 3.7 %. |
 | (2-dic-2026) | **Éxito ya se importa a Oferta Radar**: `tienda: exito`, `EXITO:<id>`, sin `amazonUrl` y sin Prime. Ver 0.5. |
+| (10-dic-2026) | **Foto y nombre de Éxito automáticos** desde el catálogo VTEX (la ficha sigue con 403). El dueño ya solo manda el link de Clickam. Ver 0.2. |
 
-### 0.2 Cómo funciona ahora Éxito (flujo manual)
+### 0.2 Cómo funciona ahora Éxito (foto y nombre automáticos; link de Clickam a mano)
 
 Clickam **no se puede automatizar**: su API y el panel están detrás de
 Cloudflare y bloquean a los servidores de GitHub Actions (403 "Un momento…",
@@ -39,34 +40,46 @@ que se borró el código de Clickam (`clickam.py`, `probar_clickam.py` y su
 workflow, commit `2c4b4d1c`). Los secrets `CLICKAM_USER` / `CLICKAM_PASS`
 quedaron creados pero **sin uso**.
 
-Además la ficha de Éxito responde 403 al bot, así que tampoco se puede sacar
-la foto del producto sola. Por eso:
+La ficha `www.exito.com` sigue dando 403 al bot (Cloudflare), pero **la foto
+y el nombre ya no dependen de ella**: el catálogo público que alimenta esa
+misma ficha vive en el dominio de VTEX
+(`exitocol.vtexcommercestable.com.br/api/catalog_system/pub/products/search`),
+no está detrás del WAF y sí responde desde el servidor. Se consulta por el ID
+del producto que ya viene en el link (`-<id>/p`) y devuelve el nombre oficial
+y la foto del CDN `vteximg.com.br`. Ver `datos_producto_exito()` en
+`procesar_oferta.py`.
+
+Flujo actual:
 
 1. La oferta de Éxito que llega por un canal (hoy solo Clubgratis, vía
    `btz.es`, que sí resuelve a `exito.com` desde el servidor) **no se
    descarta**: `limpiar_link_tienda` deja
-   `https://www.exito.com/<slug>-<id>/p`, se toma el título del mensaje (o
-   del slug como respaldo) y el precio del texto.
-2. Va al chat interno con un encabezado especial: **"responde con la foto y
-   luego con tu link de afiliado"**. No se auto-publica aunque tenga todo.
-3. El dueño responde al mensaje con la **foto** (o pega el link de la
-   imagen) y luego con su **link de Clickam** (`exito.com/...utm_campaign=…`).
-   El bot guarda la foto, reemplaza el link del producto por el suyo y
-   **publica sola en esa misma corrida** cuando ya tiene las dos cosas (no
-   hace falta tocar Publicar). Si manda el link en el pie de la foto, también
-   sirve. Excepción: si el título está en la **lista negra** (ropa
-   interior/lencería), no se publica sola ni aunque esté completa; hay que
-   tocar Publicar a propósito.
-4. Si toca "Publicar" antes de tener foto + link, el bot avisa qué falta y
+   `https://www.exito.com/<slug>-<id>/p`, se toma el título del mensaje (o el
+   nombre oficial del catálogo como respaldo) y el precio del texto.
+2. El bot saca **solo** la foto oficial del catálogo y arma la imagen con el
+   logo de Éxito. Va al chat interno con un encabezado especial: **"ya tengo
+   la foto oficial; solo responde con tu link de afiliado"**.
+3. El dueño responde al mensaje con su **link de Clickam**
+   (`exito.com/...utm_campaign=…`). El bot reemplaza el link del producto por
+   el suyo y **publica sola en esa misma corrida** (no hace falta tocar
+   Publicar). Si manda el link en el pie de una foto, también sirve (y esa
+   foto reemplaza a la del catálogo). Excepción: si el título está en la
+   **lista negra** (ropa interior/lencería), no se publica sola ni aunque esté
+   completa; hay que tocar Publicar a propósito.
+4. Si el catálogo no responde o el producto no aparece, la oferta **igual va
+   al interno** y el dueño puede mandar la foto a mano, como antes. Ese es el
+   respaldo: la automatización nunca deja la oferta botada.
+5. Si toca "Publicar" antes de tener foto + link, el bot avisa qué falta y
    la deja en la cola. Si manda un link que no es de Éxito, avisa y no lo
    guarda.
 
 Puntos del código: `config.py` (`TIENDAS["exito.com"]`,
-`TIENDAS_SIEMPRE_MANUAL`), `revisar_canales.py` (`_limpiar_link_exito`,
-`_id_producto_exito` clave `EXITO:<id>`, `_titulo_desde_slug`,
-`exito_manual` en el prep) y `aprobaciones.py` (`enviar_para_revision(...,
-exito_manual=True)`, `_exito_falta`, `_exito_publicar`, ramas de foto y de
-link en `revisar_actividad_admin`).
+`TIENDAS_SIEMPRE_MANUAL`), `procesar_oferta.py` (`datos_producto_exito`),
+`revisar_canales.py` (`_limpiar_link_exito`, `_id_producto_exito` clave
+`EXITO:<id>`, `_titulo_desde_slug`, `exito_manual` en el prep) y
+`aprobaciones.py` (`enviar_para_revision(..., exito_manual=True)`,
+`_exito_falta`, `_exito_publicar`, ramas de foto y de link en
+`revisar_actividad_admin`).
 
 ### 0.3 Reglas del link de Clickam (para el dueño)
 
@@ -104,9 +117,10 @@ link en `revisar_actividad_admin`).
 - **Oferta Radar**: desde el 2-dic-2026 Éxito **sí se envía** al sitio. El
   import ya acepta `tienda: "exito"`, guarda el link de afiliado intacto y
   deduplica con `EXITO:<id>`. `oferta_radar.py` detecta el host, deja
-  `amazonUrl` vacío y fuerza `isPrime: false`. Limitación: si la oferta se
-  aprueba con una foto subida a mano (sin `url_imagen`), no se puede importar
-  porque el sitio exige una URL de imagen pública.
+  `amazonUrl` vacío y fuerza `isPrime: false`. Con la foto automática del
+  catálogo la oferta ya lleva `url_imagen`, así que también se puede importar
+  al sitio; solo si el catálogo falla y el dueño sube la foto a mano quedaría
+  sin URL pública para Radar.
 
 ### 0.7 Pendientes de la auditoría de 20 corridas (sin implementar)
 

@@ -107,6 +107,75 @@ def _es_imagen_valida(url):
     return not _PATRONES_IMAGEN_INVALIDA.search(url)
 
 
+# Catálogo público de Éxito. La ficha www.exito.com está detrás de
+# Cloudflare y devuelve 403 a los servidores, pero el catálogo que alimenta
+# esa MISMA ficha vive en el dominio de VTEX y sí responde: entrega el
+# nombre, el precio de lista y la foto oficial (servida por su CDN
+# vteximg.com.br). Se consulta por el ID del producto, que ya viene en el
+# link (-<id>/p), así que no hay que buscar ni adivinar nada.
+_EXITO_CATALOGOS = (
+    "https://exitocol.vtexcommercestable.com.br"
+    "/api/catalog_system/pub/products/search",
+    "https://exitocol.myvtex.com"
+    "/api/catalog_system/pub/products/search",
+)
+
+
+def datos_producto_exito(url_tienda):
+    """Nombre y foto oficiales de un producto de Éxito, sacados de su
+    catálogo VTEX (la misma data que muestra exito.com).
+
+    Devuelve {"titulo": str|None, "imagen": str|None}, o None si el link no
+    trae ID de producto o el catálogo no responde. Se pide con el link
+    LIMPIO, sin tag de afiliado, igual que las fotos de Amazon/MercadoLibre:
+    la petición automática no debe contar como un clic.
+    """
+    m = re.search(r"-(\d{4,})/p(?:$|[/?#])", url_tienda or "")
+    if not m:
+        return None
+    id_producto = m.group(1)
+
+    productos = None
+    error = None
+    for catalogo in _EXITO_CATALOGOS:
+        try:
+            resp = requests.get(
+                catalogo,
+                params={"fq": f"productId:{id_producto}"},
+                headers=HEADERS,
+                timeout=10,
+            )
+            if resp.status_code == 200:
+                productos = resp.json()
+                break
+            error = f"HTTP {resp.status_code}"
+        except Exception as e:
+            error = str(e)
+    if productos is None:
+        print(f"[WARN] Catálogo de Éxito no respondió para el producto "
+              f"{id_producto}: {error}")
+        return None
+
+    if not isinstance(productos, list) or not productos:
+        return None
+    producto = productos[0]
+    titulo = re.sub(r"\s+", " ", str(producto.get("productName") or "")).strip() or None
+
+    imagen = None
+    for item in producto.get("items") or []:
+        for img in item.get("images") or []:
+            candidata = img.get("imageUrl")
+            if _es_imagen_valida(candidata):
+                imagen = candidata
+                break
+        if imagen:
+            break
+
+    if imagen:
+        _registrar_origen_seguro("catalogo_exito")
+    return {"titulo": titulo, "imagen": imagen}
+
+
 def _imagen_desde_json_ld(html_texto):
     """Busca bloques <script type="application/ld+json"> con un campo
     "image" -- lo usan las páginas de producto que siguen el estándar

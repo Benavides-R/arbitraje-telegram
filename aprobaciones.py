@@ -165,9 +165,10 @@ def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin
     como "usado" (bloqueo 12h) si la oferta termina PUBLICADA (✅), no al
     mandarla a revisión.
 
-    exito_manual: oferta de Éxito, que no se puede completar sola (link de
-    afiliado por producto y ficha bloqueada por Cloudflare). Se publica sola
-    en cuanto el admin responde con la foto y con su link.
+    exito_manual: oferta de Éxito. La foto y el nombre ya salen del catálogo
+    VTEX, pero el link de afiliado es por producto (panel de Clickam) y no se
+    puede generar solo. Se publica sola en cuanto el admin responde con su
+    link.
 
     auto_bloqueada: el título está en la lista negra (ropa interior/lencería).
     Esas nunca se publican solas: aunque el admin complete foto y link, hay
@@ -193,12 +194,21 @@ def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin
     }
 
     if exito_manual:
-        encabezado = (
-            "🛒 <b>Oferta de Éxito</b>\n\n"
-            "Responde a este mensaje con la <b>foto</b> del producto y luego "
-            "con tu <b>link de afiliado</b> (el que genera Clickam).\n"
-            "En cuanto tenga las dos cosas se publica sola, sin tocar Publicar.\n\n"
-        )
+        if url_imagen:
+            encabezado = (
+                "🛒 <b>Oferta de Éxito</b>\n\n"
+                "Ya tengo la <b>foto oficial</b> y el nombre del producto "
+                "(los saqué del catálogo de Éxito). Solo responde a este "
+                "mensaje con tu <b>link de afiliado</b> (el que genera "
+                "Clickam) y se publica sola, sin tocar Publicar.\n\n"
+            )
+        else:
+            encabezado = (
+                "🛒 <b>Oferta de Éxito</b>\n\n"
+                "Responde a este mensaje con la <b>foto</b> del producto y luego "
+                "con tu <b>link de afiliado</b> (el que genera Clickam).\n"
+                "En cuanto tenga las dos cosas se publica sola, sin tocar Publicar.\n\n"
+            )
         pie = ("\n\n💬 <i>Si falta el precio: responde \"precio: $X\". "
                "Si el título salió mal: \"titulo: ...\".</i>")
         if auto_bloqueada:

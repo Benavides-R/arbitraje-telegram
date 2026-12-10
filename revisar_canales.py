@@ -45,7 +45,7 @@ from config import (
 )
 from procesar_oferta import (
     resolver_link_final, extraer_imagen_producto, preparar_imagen_con_logo,
-    HEADERS, _es_imagen_valida, tienda_de_url,
+    datos_producto_exito, HEADERS, _es_imagen_valida, tienda_de_url,
 )
 from publicar_facebook import publicar_facebook
 from oferta_radar import enviar_a_oferta_radar, reintentar_pendientes
@@ -2196,13 +2196,24 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     if not link_con_afiliado:
         print(f"[SKIP] {oferta_id}: no se pudo generar link de afiliado propio, se descarta")
         return
+    # Éxito: el nombre y la foto oficiales salen del catálogo VTEX, que sí
+    # responde desde servidor (la ficha www.exito.com da 403 por Cloudflare).
+    # Se pide UNA vez aquí y se reutiliza para el título de respaldo y para
+    # la foto, así el dueño solo tiene que aportar su link de Clickam.
+    datos_exito = (
+        datos_producto_exito(link_limpio) if dominio == "exito.com" else None
+    )
+
     texto_nuevo, titulo, precio = reescribir_texto(
         texto_analisis,
         link_con_afiliado,
         titulo_respaldo=(
-            _titulo_desde_slug(link_limpio)
-            if dominio in ("exito.com", "mercadolibre.com")
-            else None
+            (datos_exito or {}).get("titulo")
+            or (
+                _titulo_desde_slug(link_limpio)
+                if dominio in ("exito.com", "mercadolibre.com")
+                else None
+            )
         ),
         link_secundario=link_sec_afiliado,
     )
@@ -2225,13 +2236,15 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     # La imagen se pide con el link LIMPIO (sin tag de afiliado): ninguna
     # petición automática del script debe contar como clic nuestro.
     if dominio == "exito.com":
-        # La ficha de Éxito da 403 a los servidores (Cloudflare) y abrirla
-        # solo gasta ~1 min. La foto la manda el dueño desde el interno;
-        # solo se usa si él la puso explícitamente en una oferta manual.
+        # Primero la foto que el dueño puso a mano (si la hay); si no, la
+        # oficial del catálogo VTEX. Solo si ninguna de las dos existe, la
+        # oferta va al interno pidiendo la foto.
         url_imagen = None
         if url_imagen_manual and _es_imagen_valida(url_imagen_manual) \
                 and _imagen_descargable(url_imagen_manual):
             url_imagen = url_imagen_manual
+        elif datos_exito and datos_exito.get("imagen"):
+            url_imagen = datos_exito["imagen"]
     elif url_imagen_manual and _es_imagen_valida(url_imagen_manual) and _imagen_descargable(url_imagen_manual):
         url_imagen = url_imagen_manual
     else:
@@ -2259,9 +2272,10 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
         # así que la oferta nunca se auto-publica: va al interno para que el
         # dueño la revise a mano.
         "revision_manual": dominio == "amazon." and _es_amazon_jp(urlsplit(link_limpio).netloc),
-        # Éxito: el link de afiliado es por producto (panel de Clickam) y la
-        # ficha da 403 al bot. Va al interno; se publica sola cuando el dueño
-        # responde con la foto y con su link (ver aprobaciones.py).
+        # Éxito: el link de afiliado es por producto (panel de Clickam). La
+        # foto y el nombre ya salen solos del catálogo VTEX; va al interno y
+        # se publica sola cuando el dueño responde con su link (ver
+        # aprobaciones.py).
         "exito_manual": dominio == "exito.com",
         "fecha_mensaje": fecha_mensaje,
     }
