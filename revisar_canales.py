@@ -56,7 +56,7 @@ from badges import (
 from supabase_storage import subir_a_supabase
 from aprobaciones import enviar_para_revision, revisar_actividad_admin, limpiar_pendientes_viejos
 from alertas import registrar_fallo, avisar_si_hubo_fallos, avisar_corrida_caida, enviar_alerta
-from estadisticas import verificar_y_enviar_reporte, registrar_auto_publicacion
+from estadisticas import verificar_y_enviar_reporte, registrar_auto_publicacion, registrar_descarte
 from aliexpress_afiliado import generar_link_afiliado_aliexpress
 from aliexpress_ofertas import obtener_ofertas_calientes, construir_texto
 
@@ -838,13 +838,18 @@ def _precio_exacto(link):
 # "en compras desde $150.000". Antes se tomaba el primero que apareciera y
 # una oferta MELI salió publicada con "$30.000" (el descuento) en vez del
 # precio real (caso Republicadescuentos, 2026-12-02).
+# El "de" opcional cubre "DESCUENTO DE $10.000" (aviso CASITA, 2026-12-10).
 _RE_PRECIO_NO_PRODUCTO_ANTES = re.compile(
     r"(?:cup[oó]n|c[oó]digo|m[ií]n(?:imo)?\.?|tope|desde|ahorr[ao]s?|"
-    r"descuento|dcto)\s*:?\s*$",
+    r"descuento|dcto)\s*(?:de\s+)?:?\s*$",
     re.IGNORECASE,
 )
+# La moneda puede ir entre el monto y la condición: "Obtén $10 USD de
+# descuento" (aviso CASITA, 2026-12-10). Sin esto, el monto del cupón se
+# tomaba como precio del producto.
 _RE_PRECIO_NO_PRODUCTO_DESPUES = re.compile(
-    r"^\s*(?:off\b|de\s+descuento|en\s+compras|de\s+compra|"
+    r"^\s*(?:(?:USD|COP|EUR|MXN|GBP|CAD|BRL|PEN)\s*)?"
+    r"(?:off\b|de\s+descuento|en\s+compras|de\s+compra|"
     r"m[ií]n\b|tope\b|sobre\s+el\s+total)",
     re.IGNORECASE,
 )
@@ -863,7 +868,7 @@ _RE_PRECIO_POR_UNIDAD = re.compile(
 # descuento de ... (COP $30.000) sobre una compra mínima...". Sin esto, el
 # monto del descuento se publica como precio (caso Davivienda, 2026-12-09).
 _RE_PRECIO_NO_PRODUCTO_LINEA = re.compile(
-    r"^\W*(?:reciba|descuento|dcto|ahorra|compra\s+m[ií]nima|"
+    r"^\W*(?:reciba|obt[eé]n(?:ga)?|descuento|dcto|ahorra|compra\s+m[ií]nima|"
     r"monto\s+m[ií]nimo|valor\s+m[ií]nimo|tope|cup[oó]n|c[oó]digo|"
     r"la\s+oferta\s+ser[aá]\s+v[aá]lida|el\s+pago\s+deber[aá])",
     re.IGNORECASE,
@@ -1366,13 +1371,50 @@ _RE_SALUDO = re.compile(
 )
 
 
+# Titulares de aviso/cupón que NO son el nombre de un producto. Caso real
+# 2026-12-10 (B0GWHMLV1W): "Mañana 10 de Diciembre vuelve CASITA" se publicó
+# como producto y con el precio del cupón. La fecha al principio es a
+# propósito: así no tumba títulos como "Vuelve a casa" ni "Regresa el set
+# de sábanas", que sí podrían ser el nombre de un producto.
+_RE_TITULO_ANUNCIO = re.compile(
+    r"^\W*(?:hoy|mañana)\b[^\n]{0,50}\b(?:vuelve|regresa|se\s+viene)\b"
+    r"|^\W*(?:este|esta|el|la)\s+(?:pr[oó]ximo\s+)?\d{1,2}\s+de\s+\w+"
+    r"[^\n]{0,40}\b(?:vuelve|regresa|se\s+viene)\b"
+    r"|\b(?:muy\s+pronto|pr[oó]ximamente|no\s+te\s+lo\s+pierdas|"
+    r"[uú]ltimas\s+horas)\b",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
 def _es_titulo_basura(texto):
     limpio = texto.strip()
     return (
         bool(_RE_TITULO_BASURA.search(limpio))
         or bool(_RE_SALUDO.match(limpio))
         or bool(_RE_TITULO_MONEDA_FINAL.search(limpio))
+        or bool(_RE_TITULO_ANUNCIO.search(limpio))
     )
+
+
+# Señales de un aviso de cupón/promo (no de un producto). Se usa para
+# descartarlo y contarlo; no bloquea productos que traen su propio cupón
+# ("Cupón: NATILLA").
+_RE_AVISO_CUPON = re.compile(
+    r"c[oó]digo\s+promocional|"
+    r"descuento\s+de\s+\$?\s*\d+(?:[.,]\d+)?\s*(?:USD|d[oó]lares)|"
+    r"\$\s*\d+(?:[.,]\d+)?\s*(?:USD|d[oó]lares)\s+de\s+descuento|"
+    r"rediman\s+su\s+cup[oó]n|"
+    r"cupones?\s+(?:de\s+)?mercado\s*libre|"
+    r"en\s+compras\s+desde\s+\$?\s*\d+\s*(?:USD|d[oó]lares)",
+    re.IGNORECASE,
+)
+
+
+def _es_aviso(texto):
+    """True si el mensaje es un aviso de cupón/promo, no una oferta de
+    producto. En `preparar_oferta` se usa para descartarlo y contarlo; no
+    bloquea productos que traen su propio cupón ("Cupón: NATILLA")."""
+    return bool(_RE_AVISO_CUPON.search(texto) or _RE_TITULO_ANUNCIO.search(texto))
 
 
 # Líneas que son campos o llamados del canal (cupón, precio, "ir a", link
@@ -1383,6 +1425,10 @@ _RE_LINEA_ETIQUETA = re.compile(
     r"^(?:\W)*"
     r"(?:cup[oó]n|c[oó]digo|code|calificaci[oó]n|precio|aportes|ir\s+a|"
     r"compra(?:r)?(?:\s+aqu[ií])?|ver\s+oferta|enlace|"
+    # Instrucción de pago del aviso ("💳 Paga con tus tarjetas de crédito:"):
+    # es un campo del anuncio, nunca el nombre de un producto. Caso real
+    # 2026-12-10 (aviso CASITA).
+    r"paga(?:r)?\s+con\b|"
     # Instrucciones de cupón de Clubgratis: "Agrega 3 al carrito",
     # "Agregas 2 unidades", "Agregar algún Producto para completar los 60
     # dólares". No son el nombre del producto; el nombre viene en la línea
@@ -2163,6 +2209,15 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     # a veces el cupón cambia o se agota y vuelve a subir el mismo producto
     # con otro cupón. El bloqueo de 24h es solo para el escaneo automático.
     es_manual = str(oferta_id).startswith("Manual:")
+
+    # Aviso de cupón/promo (no es un producto): se descarta y se cuenta.
+    # Se revisa antes de pedir link de afiliado, título o foto para no gastar
+    # tiempo/IA en algo que no se va a publicar. Las ofertas manuales del
+    # admin se respetan: si él las manda, es porque quiere publicarlas.
+    if not es_manual and _es_aviso(texto_analisis):
+        registrar_descarte("aviso")
+        print(f"[SKIP] {oferta_id}: aviso/cupón (no es producto), se descarta")
+        return
 
     asin = clave_dup
     if clave_dup and not es_manual:

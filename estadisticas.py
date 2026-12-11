@@ -102,6 +102,21 @@ def registrar_auto_publicacion(canal):
         print(f"[WARN] No se registró la publicación automática: {e}")
 
 
+def registrar_descarte(motivo):
+    """Cuenta ofertas descartadas por un motivo concreto (hoy: "aviso" =
+    aviso de cupón/promo que no es producto). Sirve para medir si esos
+    avisos crecen y si algún día vale la pena armarles un formato propio.
+    Nunca lanza error: no debe tumbar la corrida."""
+    try:
+        datos = _cargar()
+        descartes = datos.get("descartes", {})
+        descartes[motivo] = descartes.get(motivo, 0) + 1
+        datos["descartes"] = descartes
+        _guardar(datos)
+    except Exception as e:
+        print(f"[WARN] No se registró el descarte: {e}")
+
+
 def registrar_tiempo_navegador(segundos):
     """Acumula cuántos segundos de corrida se van en intentos de navegador
     (Playwright) y cuántos intentos hubo -- para decidir con números si

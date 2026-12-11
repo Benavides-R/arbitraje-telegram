@@ -949,3 +949,69 @@ a salir un título raro y lo quieres reproducir tal cual, guarda el mensaje
 original del canal.
 
 **Estado.** Listo, validado y subido a `main`.
+
+### 13.8 Avisos de cupón publicados como producto ("vuelve CASITA", 10-dic-2026)
+
+**Qué pasó.** Salió al canal un aviso de cupón como si fuera una oferta:
+
+```
+📦 Producto: Mañana 10 de Diciembre vuelve CASITA
+💸 Precio: ~$36.300 COP
+```
+
+No era un producto: era el aviso del cupón **CASITA** ($10 USD de descuento
+en Amazon desde $80 USD). El bot tomó el link corto de Amazon que traía el
+aviso (`link.amazon/B04aimEZP` → `B0GWHMLV1W`) y lo publicó como producto. Los
+`~$36.300` salieron de convertir los **$10 USD del descuento** (10 × tasa ×
+3,7 %), no de un precio de producto.
+
+**Las dos causas (reproducidas con el texto real).**
+
+1. **Precio.** La línea era `💰 Obtén $10 USD de descuento en compras desde
+   $80 USD`. El filtro de montos de cupón miraba lo que venía después del
+   monto, pero exigía que `de descuento` fuera inmediatamente después: la
+   moneda (`USD`) en medio lo dejaba pasar. Resultado: `$10` se tomaba como
+   precio del producto.
+2. **Título.** `Mañana 10 de Diciembre vuelve CASITA` no coincidía con ningún
+   filtro (no era "Producto:", no era etiqueta, no era basura), así que se usó
+   como nombre del producto.
+
+**Los cambios (todos en `revisar_canales.py` y `estadisticas.py`).**
+
+1. `_RE_PRECIO_NO_PRODUCTO_DESPUES` acepta la moneda entre el monto y la
+   condición (`$10 USD de descuento`). `_RE_PRECIO_NO_PRODUCTO_ANTES` acepta
+   `DESCUENTO DE $10` y `_RE_PRECIO_NO_PRODUCTO_LINEA` suma `Obtén`/`Obtenga`.
+   Con esto, el aviso CASITA se queda **sin precio**.
+2. `_RE_TITULO_ANUNCIO`: rechaza titulares con fecha + `vuelve/regresa/se
+   viene` (`Mañana 10 de diciembre vuelve...`, `El 10 de diciembre vuelve...`)
+   y frases como `muy pronto`, `próximamente`, `no te lo pierdas` o `últimas
+   horas`. Es a propósito estrecho: `Vuelve a casa`, `Regresa el set de
+   sábanas` o `Este producto regresa a su precio normal` **no** se tumban.
+3. `_RE_LINEA_ETIQUETA` suma `paga con` (`💳 Paga con tus tarjetas...`) y
+   `_es_aviso()` detecta el aviso completo (código promocional, `$X USD de
+   descuento`, `rediman su cupón`, cupones de MELI, compras desde US$).
+   En `preparar_oferta` se descarta **antes** de pedir link de afiliado,
+   título o foto, y se cuenta con `registrar_descarte("aviso")` →
+   `data/estadisticas.json` → `descartes.aviso`. Las ofertas `Manual:` no se
+   tocan: si el dueño las manda, se publican.
+4. No se manda al interno: el aviso no es un producto y la cola es para
+   ofertas que necesitan foto/precio. Se decidió con datos: en las últimas
+   ~120 publicaciones de los 6 canales solo 1 aviso traía link de producto
+   (CASITA), y en 5.634 ofertas públicas de Oferta Radar solo 1 tenía título
+   de aviso. Es ~1 de cada varios miles; no vale un flujo aparte.
+
+**Cómo comprobarlo.** Con el texto exacto del aviso: `_titulo_del_canal`
+devuelve `None`, `extraer_precio` devuelve `None` y `_es_aviso` devuelve
+`True`, así que `preparar_oferta` lo descarta. Pruebas en seco: 287 títulos ya
+aprobados → 0 falsos positivos; 12 títulos legítimos/avisos de muestra → solo
+los avisos dan `True`; `registrar_descarte` escribe
+`{"descartes": {"aviso": 2}}`; `python -m py_compile` pasa. En la corrida real
+debe aparecer `[SKIP] ...: aviso/cupón (no es producto), se descarta` y subir
+`descartes.aviso`.
+
+**Nota honesta.** El post de CASITA del 10-dic ya salió al canal; esto aplica
+de la próxima corrida en adelante. Los avisos que no traen link de producto ya
+se caían solos antes de este cambio; el hueco era el aviso que sí traía un
+link de producto escondido.
+
+**Estado.** Listo, validado y subido a `main`.
