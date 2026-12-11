@@ -110,9 +110,12 @@ Puntos del código: `config.py` (`TIENDAS["exito.com"]`,
 - Precio **exacto** en COP, sin el colchón del 3.7 % ni redondeo (igual que
   MercadoLibre: es una tienda colombiana, no hay conversión de moneda). Ver
   `_precio_exacto()` en `revisar_canales.py`.
-- Logo de Éxito (`assets/tiendas/exito.png`, círculo amarillo) en la pastilla
-  blanca de arriba a la derecha, como Amazon y MercadoLibre. El texto de la
-  pastilla va en minúscula ("éxito") porque así es el logo oficial.
+- Logo de Éxito (`assets/tiendas/exito.png`) en la pastilla blanca de arriba a
+  la derecha, como Amazon y MercadoLibre. Desde el 11-dic-2026 el asset es el
+  wordmark horizontal "éxito" con el punto rojo sobre fondo transparente (el
+  mismo criterio de `amazon.png` y `mercadolibre.png`), no el círculo
+  amarillo: así la pastilla sale alargada y del tamaño de las otras dos. El
+  texto va en minúscula porque así es el logo oficial.
 - Si el mensaje del canal no trae precio, la oferta **igual va al interno**
   para completarlo (`precio: $X`) antes de responder con el link.
 - **Oferta Radar**: desde el 2-dic-2026 Éxito **sí se envía** al sitio. El
@@ -1013,5 +1016,33 @@ debe aparecer `[SKIP] ...: aviso/cupón (no es producto), se descarta` y subir
 de la próxima corrida en adelante. Los avisos que no traen link de producto ya
 se caían solos antes de este cambio; el hueco era el aviso que sí traía un
 link de producto escondido.
+
+**Estado.** Listo, validado y subido a `main`.
+
+### 13.9 Logo de Éxito chiquito en la pastilla (arreglado el 11-dic-2026)
+
+**Qué pasó.** Al lado de Amazon y MercadoLibre, la pastilla de Éxito salía
+redonda y pequeña. El asset era el logo oficial en **círculo** (276 × 276) y
+la pastilla se dimensiona por el **alto** del logo: un cuadrado daba 114 × 102
+(relación 1,1) contra 271 × 102 de Amazon (2,7) y 142 × 102 de MELI. Peor: la
+palabra solo ocupa ~35 % del alto del círculo, así que en la foto el wordmark
+quedaba a ~24 px de alto.
+
+**El cambio.** `assets/tiendas/exito.png` pasó de círculo a **wordmark
+horizontal** ("éxito" + punto rojo) sobre fondo transparente, con el mismo
+criterio de `amazon.png` y `mercadolibre.png` y el ancho relativo de Amazon
+(332 × 100). El aro amarillo de la pastilla (`_COLORES_TIENDA`) mantiene el
+color de la marca. No se tocó código: `_dibujar_marca_tienda` ya escala por el
+alto del asset y calcula el ancho solo.
+
+**Resultado.** Pastilla de 272 × 102, igual que Amazon (271 × 102), y el
+wordmark pasa de ~24 px a ~50 px de alto. Igual en fotos de cualquier tamaño
+(el alto del logo es `producto.width * 0,062`).
+
+**Cómo comprobarlo.** Dibujar la marca sobre una foto de 1100 px
+(`_dibujar_marca_tienda(img, "exito.com")`) y medir: debe salir ~272 × 102 y
+el texto debe quedar centrado, sin recortes. Si el asset falta, la oferta sale
+igual (el `try` de siempre). El logo viejo (círculo) queda en el historial de
+git si algún día se quiere volver.
 
 **Estado.** Listo, validado y subido a `main`.
