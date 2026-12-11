@@ -499,16 +499,6 @@
     "auto_bloqueada": false,
     "message_id": 33866
   },
-  "DescuentosTech:55819": {
-    "texto": "📦 <b>Producto:</b> Silla Gamer Yekson Negro Y Azul Cómodo Espaldar Y Rodachines Material Del Tapizado Cuero/pvc\n\n💸 Precio: $229.900 COP\n🏷️ Cupón: <code>NATILLA</code>\n⚡ Ver oferta: https://www.mercadolibre.com.co/silla-gamer-yekson-negro-y-azul-comodo-espaldar-y-rodachines-material-del-tapizado-cueropvc/p/MCO47291882?pdp_filters=item_id%3AMCO1834761023&matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
-    "url_imagen": null,
-    "creado": 1796926216.726756,
-    "texto_original": "#Silla #Mercadolibre ✨Por solo✨ COP$229.900✅\nCódigo: NATILLA + Pagando con Bancolmobia\n\nSilla Gamer Yekson Negro Y Azul Cómodo Espaldar Y Rodachines Material Del Tapizado Cuero/pvc\n\nVer oferta: https://joylink.io/yy9lw3R\n\n¿Viste una promo? 👉 ¡Compártela aquí! 📩",
-    "asin": "MELI:MCO47291882",
-    "exito_manual": false,
-    "auto_bloqueada": false,
-    "message_id": 33867
-  },
   "ReviuDescuentos:116044": {
     "texto": "📦 <b>Producto:</b> Yamaziot Alfombra navideña lavable de pelo bajo\n\n💸 Precio: ~$65.300 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>9R7TKZGS</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H97S1FFQ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
     "url_imagen": "https://m.media-amazon.com/images/I/511B2LwOyPL._SL500_.jpg",
@@ -848,5 +838,25 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 33910
+  },
+  "Clubgratis:64167": {
+    "texto": "📦 <b>Producto:</b> Nintendo Switch Joy-Con azul y rojo\n\n💸 Precio: ~$574.600 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.co.jp/dp/B0BM46DFH1?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
+    "url_imagen": "https://m.media-amazon.com/images/P/B0BM46DFH1.01._SCLZZZZZZZ_.jpg",
+    "creado": 1796949121.715868,
+    "texto_original": "➡️  💰554.023 usada muy buena \n\nPrecio incluye envio\n\nNintendo Switch Joy-Con azul y rojo\n#Consola #Videojuegos #Entretenimiento #ad\n\n\n Comprar en Amazon  Japón https://link.amazon/B08JtiDqN\n\nAportes con @Aclubgrabot",
+    "asin": "B0BM46DFH1",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "message_id": 33911
+  },
+  "DescuentosTech:55852": {
+    "texto": "📦 <b>Producto:</b> Vaso térmico Stanley Quencher H2.0 40 oz, tapa de tres posiciones, asa ergonómica, acero inoxidable reciclado, twilight\n\n💸 Precio: ~$80.200 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DQY7G73F?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Termo",
+    "url_imagen": "https://m.media-amazon.com/images/I/31asVt34uPL._SL500_.jpg",
+    "creado": 1796950201.833842,
+    "texto_original": "#Termo ✨Por solo✨ USD$22✅\n\nVaso térmico Stanley Quencher H2.0 40 oz, tapa de tres posiciones, asa ergonómica, acero inoxidable reciclado, twilight\n\n👉 Ver oferta: https://joylink.io/mU2fDZR\n\n¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "B0DQY7G73F",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33912
   }
 }
