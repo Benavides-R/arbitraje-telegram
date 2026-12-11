@@ -1,6 +1,6 @@
 {
   "conteo_por_canal": {
-    "DescuentosTech": 10,
+    "DescuentosTech": 12,
     "ofertu": 2,
     "Clubgratis": 2
   },
@@ -12,7 +12,7 @@
     "captcha": 5878,
     "navegador_tras_captcha": 376,
     "asin": 877,
-    "api_creators": 12749,
+    "api_creators": 12770,
     "catalogo_exito": 2
   },
   "tiempo_navegador": {
@@ -20,10 +20,10 @@
     "intentos": 7488
   },
   "auto_publicadas": {
-    "DescuentosTech": 146,
-    "ofertu": 340,
-    "ElPromoHunter": 820,
-    "ReviuDescuentos": 576,
+    "DescuentosTech": 147,
+    "ofertu": 345,
+    "ElPromoHunter": 826,
+    "ReviuDescuentos": 578,
     "Clubgratis": 179,
     "Manual": 22,
     "Republicadescuentos": 58
