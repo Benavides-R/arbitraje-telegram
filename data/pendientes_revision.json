@@ -916,5 +916,35 @@
     "exito_manual": false,
     "auto_bloqueada": false,
     "message_id": 33981
+  },
+  "ElPromoHunter:94996": {
+    "texto": "📦 <b>Producto:</b> Paquete de 2 moldes de silicona para magdalenas de 12 tazas, aptos para hornear y sin BPA.\n\n⭐️ Calificación: 4.4 (3.004)\n💸 Precio: ~$21.800 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>GHNBBW04</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0DB5Q92JB?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/41eYt+Xtn0L._SL500_.jpg",
+    "creado": 1797009903.0113602,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Paquete de 2 moldes de silicona para magdalenas de 12 tazas, aptos para hornear y sin BPA.\n\n⭐️ Calificación: 4.4 (3.004)\n💸 Precio: $20.928 COP (original $34.903 COP)\n🏷️ Cupón: GHNBBW04\n🔗 Ir a Amazon: https://link.amazon/B06KmhYWe\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
+    "asin": "B0DB5Q92JB",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 33982
+  },
+  "DescuentosTech:55921": {
+    "texto": "📦 <b>Producto:</b> Audífonos Sony Inalámbricos In-ear Wi-c100 Color Gris\n\n💸 Precio: $76.415 COP\n🏷️ Cupón: <code>HORALOCA</code>\n⚡ Ver oferta: https://www.mercadolibre.com.co/audifonos-sony-inalambricos-in-ear-wi-c100-color-gris/p/MCO24529451?pdp_filters=item_id%3AMCO1386662109&matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Audio #Tecnologia",
+    "url_imagen": null,
+    "creado": 1797010032.084556,
+    "texto_original": "#Audifonos #Mercadolibre ✨Por solo✨ COP$76.415✅\nCódigo: HORALOCA\n\nAudífonos Sony Inalámbricos In-ear Wi-c100 Color Gris\n\n👉 Ver oferta: https://joylink.io/J1zsgLJ\n\n¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "MELI:MCO24529451",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "message_id": 33983
+  },
+  "DescuentosTech:55922": {
+    "texto": "📦 <b>Producto:</b> Minecraft Standard Edition Mojang Nintendo Switch Físico\n\n💸 Precio: $49.900 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.mercadolibre.com.co/minecraft-standard-edition-mojang-nintendo-switch-fisico/p/MCO15256378?pdp_filters=item_id%3AMCO2512440706&matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
+    "url_imagen": null,
+    "creado": 1797010032.6279745,
+    "texto_original": "#Videojuego #Mercadolibre ✨Por solo✨ COP$49.900✅\n\nMinecraft Standard Edition Mojang Nintendo Switch Físico\n\n👉 Ver oferta: https://joylink.io/fJgY6L5\n\n¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "MELI:MCO15256378",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "message_id": 33984
   }
 }
