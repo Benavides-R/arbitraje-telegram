@@ -11,19 +11,19 @@
     "html": 2712,
     "captcha": 5880,
     "navegador_tras_captcha": 376,
-    "asin": 879,
-    "api_creators": 13187,
+    "asin": 880,
+    "api_creators": 13211,
     "catalogo_exito": 2
   },
   "tiempo_navegador": {
-    "segundos": 25774.6,
-    "intentos": 7549
+    "segundos": 25777.7,
+    "intentos": 7550
   },
   "auto_publicadas": {
-    "DescuentosTech": 177,
-    "ofertu": 430,
-    "ElPromoHunter": 980,
-    "ReviuDescuentos": 666,
+    "DescuentosTech": 179,
+    "ofertu": 438,
+    "ElPromoHunter": 983,
+    "ReviuDescuentos": 675,
     "Clubgratis": 189,
     "Manual": 22,
     "Republicadescuentos": 83
