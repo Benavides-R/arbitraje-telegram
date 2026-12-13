@@ -1,14 +1,4 @@
 {
-  "DescuentosTech:55987": {
-    "texto": "📦 <b>Producto:</b> Licuadora Ninja Nutri Power Blender 1100W motor, 2 vasos 24oz, programas Auto-iQ gris\n\n💸 Precio: ~$269.100 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0HFTGNJCR?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://m.media-amazon.com/images/I/31gDl43CaJL._SL500_.jpg",
-    "creado": 1797093131.9950576,
-    "texto_original": "#Licuadora ✨Por solo✨ USD$74✅\n\nLicuadora Ninja Nutri Power Blender 1100W motor, 2 vasos 24oz, programas Auto-iQ gris\n\n👉 Ver oferta: https://joylink.io/heroic-auto-iq-blender\n\nGracias Valentina ¿Viste una promo? ¡Compártela aquí! 📩",
-    "asin": "B0HFTGNJCR",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 34081
-  },
   "ElPromoHunter:95452": {
     "texto": "📦 <b>Producto:</b> Controlador inalámbrico Xbox Elite Series 2 Core Edition (Blanco).\n\n⭐️ Calificación: 4.0 (2.882)\n💸 Precio: ~$362.500 COP\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.co.jp/dp/B0BCVRV6CW?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
     "url_imagen": "https://m.media-amazon.com/images/P/B0BCVRV6CW.01._SCLZZZZZZZ_.jpg",
@@ -798,5 +788,35 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 34202
+  },
+  "ElPromoHunter:95700": {
+    "texto": "📦 <b>Producto:</b> Stanley Quencher H2.0, vaso de acero inoxidable con asa, pajilla y tapa.\n\n⭐️ Calificación: 4.7 (209.440)\n💸 Precio: ~$109.000 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0CP9Z667B?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/319AKTBOmhL._SL500_.jpg",
+    "creado": 1797181671.2392933,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Stanley Quencher H2.0, vaso de acero inoxidable con asa, pajilla y tapa.\n\n⭐️ Calificación: 4.7 (209.440)\n💸 Precio: $105.105 COP (original $210.210 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B0ehDwRIj\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
+    "asin": "B0CP9Z667B",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34203
+  },
+  "ofertu:16986": {
+    "texto": "📦 <b>Producto:</b> Abrigos largos de invierno para mujer, chaqueta acolchada cálida\n\n💸 Precio: ~$116.300 COP\n🚚 ¡Envío GRATIS!\n🏷️ Cupón: <code>08BPCOAT</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H7T1N8K4?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+    "url_imagen": "https://m.media-amazon.com/images/I/31s5ZYWOT+L._SL500_.jpg",
+    "creado": 1797182119.6666906,
+    "texto_original": "Abrigos largos de invierno para mujer, chaqueta acolchada cálida\n💲 $ 112.076💰\n🔻 Código: 08BPCOAT🏷️\n🚚 ¡Envío gratis!🚀\n🔗 https://joylink.io/amazon/breezypeak-long-trendy-jacket",
+    "asin": "B0H7T1N8K4",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34204
+  },
+  "ofertu:16987": {
+    "texto": "📦 <b>Producto:</b> Almohada de embarazo para dormir, almohada de maternidad de cuerpo\n\n💸 Precio: ~$130.800 COP\n🚚 ¡Envío GRATIS!\n🏷️ Cupón: <code>NILSA2PW</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B08YYVRXLM?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/41YFD7craWL._SL500_.jpg",
+    "creado": 1797182121.349741,
+    "texto_original": "Almohada de embarazo para dormir, almohada de maternidad de cuerpo\n💲 $ 126.090💰\n🔻 Código: NILSA2PW🏷️\n🚚 ¡Envío gratis!🚀\n🔗 https://joylink.io/amazon/wonderful-removable-pregnancy-pillow",
+    "asin": "B08YYVRXLM",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34205
   }
 }
