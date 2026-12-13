@@ -8,7 +8,7 @@
     "captcha": 5880,
     "navegador_tras_captcha": 376,
     "asin": 883,
-    "api_creators": 13678,
+    "api_creators": 13710,
     "catalogo_exito": 2
   },
   "tiempo_navegador": {
@@ -16,11 +16,11 @@
     "intentos": 7578
   },
   "auto_publicadas": {
-    "DescuentosTech": 6,
-    "ofertu": 61,
+    "DescuentosTech": 10,
+    "ofertu": 67,
     "Republicadescuentos": 11,
-    "ElPromoHunter": 57,
-    "ReviuDescuentos": 30,
+    "ElPromoHunter": 65,
+    "ReviuDescuentos": 38,
     "Clubgratis": 1
   }
 }
