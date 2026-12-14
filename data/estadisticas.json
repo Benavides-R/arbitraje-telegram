@@ -4,11 +4,11 @@
   "imagenes_origen": {
     "fallo": 754,
     "navegador": 652,
-    "html": 2716,
+    "html": 2717,
     "captcha": 5880,
     "navegador_tras_captcha": 376,
     "asin": 883,
-    "api_creators": 13821,
+    "api_creators": 13831,
     "catalogo_exito": 2
   },
   "tiempo_navegador": {
@@ -19,8 +19,8 @@
     "DescuentosTech": 11,
     "ofertu": 67,
     "Republicadescuentos": 15,
-    "ElPromoHunter": 137,
+    "ElPromoHunter": 143,
     "ReviuDescuentos": 52,
-    "Clubgratis": 2
+    "Clubgratis": 3
   }
 }
