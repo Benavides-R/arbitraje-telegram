@@ -308,16 +308,6 @@
     "auto_bloqueada": true,
     "message_id": 34253
   },
-  "ElPromoHunter:95850": {
-    "texto": "📦 <b>Producto:</b> Abrigo largo con capucha para mujer, diseñado con múltiples bolsillos.\n\n💸 Precio: ~$121.000 COP\n🚚 ¡Envío GRATIS!\n🏷️ Cupón: <code>UNMWUKT2</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0HSCSMG5F?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
-    "url_imagen": "https://m.media-amazon.com/images/I/31fo+kT37TL._SL500_.jpg",
-    "creado": 1797204777.862876,
-    "texto_original": "🚚¡Envío GRATIS!🚚\n\n📦 Producto: Abrigo largo con capucha para mujer, diseñado con múltiples bolsillos.\n\n⭐️ Calificación: ¡Producto nuevo!\n💸 Precio: $116.648 COP (original $245.209 COP)\n🏷️ Cupón: UNMWUKT2\n🔗 Ir a Amazon: https://link.amazon/B086kVRMc\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
-    "asin": "B0HSCSMG5F",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 34254
-  },
   "ElPromoHunter:95854": {
     "texto": "📦 <b>Producto:</b> DANISH ENDURANCE Calzoncillos tipo bóxer deportivos, transpirables.\n\n⭐️ Calificación: 4.3 (9.413)\n💸 Precio: ~$75.500 COP\n🅿️ Solo con Prime\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B09HTTYYRF?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
     "url_imagen": "https://m.media-amazon.com/images/I/31r2B2p8K6L._SL500_.jpg",
@@ -567,5 +557,25 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 34279
+  },
+  "ElPromoHunter:96063": {
+    "texto": "📦 <b>Producto:</b> Chanclas triangulares Getaway Crocs para mujer.\n\n⭐️ Calificación: 4.1 (1.110)\n💸 Precio: ~$90.700 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FFC7T26C?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
+    "url_imagen": "https://m.media-amazon.com/images/I/31Cb1DVzlGL._SL500_.jpg",
+    "creado": 1797228148.5033429,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Chanclas triangulares Getaway Crocs para mujer.\n\n⭐️ Calificación: 4.1 (1.110)\n💸 Precio: $87.412 COP (original $140.104 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B00TNgQ10\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
+    "asin": "B0FFC7T26C",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34280
+  },
+  "ElPromoHunter:96070": {
+    "texto": "📦 <b>Producto:</b> PRETTYGARDEN Blusa de Manga Larga para Mujer, ajuste slim, cuello redondo, texturizada, básica, estilo Y2k.\n\n⭐️ Calificación: 4.2 (1.504)\n💸 Precio: ~$45.400 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>HFL6V6ED</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0DYNYXJPB?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
+    "url_imagen": "https://m.media-amazon.com/images/I/419TNritXPL._SL500_.jpg",
+    "creado": 1797228230.3261216,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: PRETTYGARDEN Blusa de Manga Larga para Mujer, ajuste slim, cuello redondo, texturizada, básica, estilo Y2k.\n\n⭐️ Calificación: 4.2 (1.504)\n💸 Precio: $43.758 COP (original $87.552 COP)\n🏷️ Cupón: HFL6V6ED\n🔗 Ir a Amazon: https://link.amazon/B0etnocEE\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
+    "asin": "B0DYNYXJPB",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34281
   }
 }
