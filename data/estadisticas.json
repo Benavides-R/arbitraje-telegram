@@ -8,8 +8,8 @@
     "captcha": 5880,
     "navegador_tras_captcha": 437,
     "asin": 883,
-    "api_creators": 14404,
-    "catalogo_exito": 2,
+    "api_creators": 14432,
+    "catalogo_exito": 3,
     "meli_vista_previa": 1
   },
   "tiempo_navegador": {
@@ -17,11 +17,11 @@
     "intentos": 7697
   },
   "auto_publicadas": {
-    "DescuentosTech": 60,
-    "ofertu": 107,
+    "DescuentosTech": 64,
+    "ofertu": 113,
     "Republicadescuentos": 40,
-    "ElPromoHunter": 409,
-    "ReviuDescuentos": 170,
+    "ElPromoHunter": 413,
+    "ReviuDescuentos": 178,
     "Clubgratis": 52
   },
   "descartes": {
