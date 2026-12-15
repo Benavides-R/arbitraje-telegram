@@ -1,24 +1,4 @@
 {
-  "ElPromoHunter:96000": {
-    "texto": "📦 <b>Producto:</b> Apple Magic Mouse - Superficie multitáctil blanca.\n\n⭐️ Calificación: 4.5 (4.158)\n💸 Precio: ~$183.400 COP\n📦 Requiere Casillero USA\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DL72PK1P?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
-    "url_imagen": "https://m.media-amazon.com/images/I/21Zoh9aD-jL._SL500_.jpg",
-    "creado": 1797220937.5463336,
-    "texto_original": "🇺🇸🇨🇴  Requiere Casillero USA\n\n📦 Producto: Apple Magic Mouse - Superficie multitáctil blanca.\n\n⭐️ Calificación: 4.5 (4.158)\n💸 Precio: $176.812 COP (original $279.419 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B08bMkLrI\n\n⚠️ La oferta puede expirar en cualquier momento.\n\n#ad #tecnologia",
-    "asin": "B0DL72PK1P",
-    "exito_manual": false,
-    "auto_bloqueada": false,
-    "message_id": 34272
-  },
-  "ElPromoHunter:96002": {
-    "texto": "📦 <b>Producto:</b> Apple 2026 Mac mini computadora de escritorio con chip M6.\n\n⭐️ Calificación: 4.7 (197)\n💸 Precio: ~$2.857.300 COP\n📦 Requiere Casillero USA\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0HGGJZ92H?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
-    "url_imagen": "https://m.media-amazon.com/images/I/11dTI-4+epL._SL500_.jpg",
-    "creado": 1797220939.3472695,
-    "texto_original": "🇺🇸🇨🇴  Requiere Casillero USA\n\n📦 Producto: Apple 2026 Mac mini computadora de escritorio con chip M6.\n\n⭐️ Calificación: 4.7 (197)\n💸 Precio: $2.755.292 COP (original $3.179.727 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B0bwaXGaw\n\n⚠️ La oferta puede expirar en cualquier momento.\n\n#ad #pc",
-    "asin": "B0HGGJZ92H",
-    "exito_manual": false,
-    "auto_bloqueada": false,
-    "message_id": 34273
-  },
   "ElPromoHunter:96030": {
     "texto": "📦 <b>Producto:</b> Baleaf Leggings gruesos con forro polar para mujer, térmicos y de cintura alta.\n\n⭐️ Calificación: 4.1 (67)\n💸 Precio: ~$43.600 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FKMK7KP4?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #deportes",
     "url_imagen": "https://m.media-amazon.com/images/I/31zHqRmYk-L._SL500_.jpg",
@@ -856,5 +836,15 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 34389
+  },
+  "ElPromoHunter:96398": {
+    "texto": "📦 <b>Producto:</b> QUTOOL Juego de 1 almohada refrescante de espuma viscoelástica CertiPUR-US.\n\n⭐️ Calificación: 4.4 (23.796)\n💸 Precio: ~$86.800 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: ¡No necesita!\n⚡ Ver oferta: https://www.amazon.com/dp/B0BFRH42QJ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/41NWofJaQBL._SL500_.jpg",
+    "creado": 1797309471.5675435,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: QUTOOL Juego de 1 almohada refrescante de espuma viscoelástica CertiPUR-US.\n\n⭐️ Calificación: 4.4 (23.796)\n💸 Precio: $83.683 COP (original $104.656 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B0cGGdAmn\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #hogar",
+    "asin": "B0BFRH42QJ",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34390
   }
 }
