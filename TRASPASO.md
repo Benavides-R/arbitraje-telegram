@@ -1046,3 +1046,48 @@ igual (el `try` de siempre). El logo viejo (círculo) queda en el historial de
 git si algún día se quiere volver.
 
 **Estado.** Listo, validado y subido a `main`.
+
+### 13.10 Cupón basura "wwwmercadolibrecomco + ofertas" (arreglado el 15-dic-2026)
+
+**Qué pasó.** Salió al canal una oferta de MercadoLibre (Proteína Whey Pure)
+con esta línea:
+
+```
+🏷️ Cupón: wwwmercadolibrecomco + ofertas
+```
+
+El mensaje de origen decía `Cupón 20%` y, en la misma línea, traía la URL
+`https://www.mercadolibre.com.co/ofertas`.
+
+**La causa.** `extraer_cupon()` parte el valor de la etiqueta por `+`, `,`,
+`/` y `y`, y después limpia la puntuación de cada pedazo. La URL quedaba
+partida en `www.mercadolibre.com.co` y `ofertas`; al quitar los puntos, el
+primer pedazo (`wwwmercadolibrecomco`, 20 caracteres) y el segundo
+(`ofertas`) pasaban `_RE_CODIGO_VALIDO` como si fueran códigos.
+
+**El cambio (en `revisar_canales.py` y `aprobaciones.py`).**
+
+1. Antes de partir el valor se quitan las URLs (`https://…`, `www.…`) y los
+   dominios sueltos (`mercadolibre.com.co/ruta`), así sus pedazos ya no
+   llegan a la validación.
+2. Se acepta el porcentaje suelto: `Cupón 20%` ahora publica
+   `🏷️ Cupón: 20%` en vez de `¡No necesita!` (el descuento existe aunque no
+   haya código que copiar).
+3. `_pendiente_tenia_cupon()` de `aprobaciones.py` (copia del mismo criterio)
+   también reconoce el porcentaje suelto, para que la oferta use la ventana
+   de 6 h con cupón y no la de 24 h.
+4. Nada más se tocó: los códigos con URL en la misma línea
+   (`Cupón: ABC123 https://…`) siguen saliendo bien, y los códigos de banco,
+   "Seleccionable 29%" y los cupones múltiples siguen igual.
+
+**Cómo comprobarlo.** Con el mensaje real (con y sin la URL en la línea del
+cupón), `extraer_cupon()` devuelve `['20%']` y el post queda con
+`🏷️ Cupón: 20%`. Pruebas en seco: los ocho casos de cupón (código + URL,
+dominio sin esquema, porcentaje + código, seleccionable, banco en hashtag)
+dan lo esperado; `python -m unittest test_oferta_radar.py` sigue 10/10 y
+`python -m py_compile revisar_canales.py` pasa.
+
+**Nota honesta.** El post del 15-dic ya salió al canal con el cupón basura;
+esto aplica de la próxima corrida en adelante.
+
+**Estado.** Listo y validado en local; pendiente de subir a `main`.

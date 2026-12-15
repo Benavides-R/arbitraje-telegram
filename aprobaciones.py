@@ -84,6 +84,10 @@ def _pendiente_tenia_cupon(datos):
                 return True
             if re.match(r"^seleccionable\s+\d{1,2}\s*%$", candidato, re.IGNORECASE):
                 return True
+            # "Cupón 20%" sin código: extraer_cupon() lo publica como "20%",
+            # así que aquí también cuenta como cupón (ventana de 6 h).
+            if re.match(r"^\d{1,2}\s*%$", candidato):
+                return True
     return False
 
 

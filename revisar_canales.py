@@ -731,6 +731,18 @@ _RE_ETIQUETA_CUPON = re.compile(
 )
 _RE_CODIGO_VALIDO = re.compile(r"^[A-Za-z0-9-]{3,20}$")
 _RE_CUPON_SELECCIONABLE = re.compile(r"^seleccionable\s+\d{1,2}\s*%$", re.IGNORECASE)
+# Un porcentaje suelto ("Cupón 20%") es información útil aunque no sea un
+# código que se copie: se publica tal cual ("20%"). Antes se descartaba y la
+# línea quedaba como "¡No necesita!", que no era cierto.
+_RE_PORCENTAJE = re.compile(r"^(\d{1,2})\s*%$")
+# URLs y dominios que vienen en la MISMA línea de la etiqueta (caso real,
+# 2026-12-15: "Cupón 20% https://www.mercadolibre.com.co/ofertas"). Sin
+# quitarlos, al partir el valor por "/" quedaban "wwwmercadolibrecomco" y
+# "ofertas", y los dos pasaban la validación como códigos de cupón.
+_RE_URL_EN_VALOR = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
+_RE_DOMINIO_EN_VALOR = re.compile(
+    r"(?<![\w@.-])(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}(?:/[^\s]*)?"
+)
 # "BANCOLBLACK $20 Descuento", "PWWZ7UC4 67%", "ABC123 dcto 10%"
 _RE_CODIGO_CON_DESCRIPCION = re.compile(
     r"^([A-Z0-9][A-Z0-9-]{2,19})\s+(?:\$?\d|descuento\b|dcto\b|off\b|%|descuentos?\b)",
@@ -754,11 +766,15 @@ def extraer_cupon(texto_original):
         "Clip cupón ➕ CODE: EPB2TXWK" -> EPB2TXWK (no se come la una a la otra)
       - El código de banco suelto o en un hashtag, sin etiqueta:
         "#bancolblack" -> BANCOLBLACK
+      - Un porcentaje sin código: "Cupón 20%" -> "20%"
     Cada parte se valida: un código real es un token sin espacios
-    (letras/números/guiones) y también se acepta el cupón seleccionable con
-    porcentaje ("Seleccionable 29%"). Frases descriptivas sin porcentaje
-    (ej. "cupón seleccionable en la página") y los "no necesita" se descartan.
-    Si no hay ninguno válido, devuelve una lista vacía.
+    (letras/números/guiones) y también se aceptan el cupón seleccionable con
+    porcentaje ("Seleccionable 29%") y un porcentaje suelto ("20%").
+    Las URLs/dominios que vengan en la misma línea se quitan ANTES de partir
+    el valor, para que sus pedazos no se confundan con códigos. Frases
+    descriptivas sin porcentaje (ej. "cupón seleccionable en la página") y los
+    "no necesita" se descartan. Si no hay ninguno válido, devuelve una lista
+    vacía.
     """
     negativos = {"no necesita", "ninguno", "no aplica", "sin cupon", "no requiere", "no aplica ninguno"}
     codigos = []
@@ -787,6 +803,10 @@ def extraer_cupon(texto_original):
         if i + 1 < len(etiquetas):
             fin = min(fin, etiquetas[i + 1].start())
         valor = texto_original[etiqueta.end():fin]
+        # Quita URLs/dominios antes de partir por separadores: sus pedazos
+        # ("wwwmercadolibrecomco", "ofertas") no son códigos de cupón.
+        valor = _RE_URL_EN_VALOR.sub(" ", valor)
+        valor = _RE_DOMINIO_EN_VALOR.sub(" ", valor)
 
         for parte in re.split(r"\s*(?:\+|,|/|\by\b)\s*", valor):
             candidato = re.sub(r"[^\w\s%-]", "", parte).strip()  # quita emojis/puntuación
@@ -802,6 +822,13 @@ def extraer_cupon(texto_original):
             if _RE_CUPON_SELECCIONABLE.match(candidato):
                 candidato = "Seleccionable " + re.sub(r"\D", "", candidato) + "%"
                 if agregar(candidato):
+                    return codigos
+                continue
+
+            # "Cupón 20%" (sin código): el porcentaje sí se publica.
+            m_porcentaje = _RE_PORCENTAJE.match(candidato)
+            if m_porcentaje:
+                if agregar(m_porcentaje.group(1) + "%"):
                     return codigos
                 continue
 
