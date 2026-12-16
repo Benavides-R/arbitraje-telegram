@@ -2334,5 +2334,37 @@
     "precio": "$523.100 COP",
     "categoria": "#Ofertas #Descuentos",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-15T21:30:34-05:00",
+    "canal": "Manual",
+    "titulo": "Juguete HOT WHEELS",
+    "precio": "$124.900 COP",
+    "categoria": "#Juguetes #Niños",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-15T21:31:42-05:00",
+    "canal": "Manual",
+    "titulo": "Peluche Perrito Aprende Conmigo FISHER PRICE",
+    "precio": "$124.950 COP",
+    "categoria": "#Juguetes #Niños",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-15T21:32:50-05:00",
+    "canal": "Manual",
+    "titulo": "HOT WHEELS Mattel Brick Shop Elite Acura NSX Juguete de Construcción",
+    "precio": "$174.950 COP",
+    "categoria": "#Juguetes #Niños",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-15T21:33:58-05:00",
+    "canal": "Manual",
+    "titulo": "Carro HOT WHEELS Paquete de 20",
+    "precio": "$109.950 COP",
+    "categoria": "#Automotriz #Carros",
+    "con_imagen": true
   }
 ]
