@@ -5,26 +5,26 @@
   },
   "ultimo_reporte": "2026-12-13",
   "imagenes_origen": {
-    "fallo": 890,
-    "navegador": 666,
+    "fallo": 905,
+    "navegador": 667,
     "html": 2742,
     "captcha": 5880,
     "navegador_tras_captcha": 437,
     "asin": 885,
-    "api_creators": 14871,
+    "api_creators": 14877,
     "catalogo_exito": 9,
     "meli_vista_previa": 1
   },
   "tiempo_navegador": {
-    "segundos": 26891.7,
-    "intentos": 7798
+    "segundos": 26952.8,
+    "intentos": 7814
   },
   "auto_publicadas": {
     "DescuentosTech": 91,
     "ofertu": 187,
-    "Republicadescuentos": 50,
-    "ElPromoHunter": 528,
-    "ReviuDescuentos": 299,
+    "Republicadescuentos": 52,
+    "ElPromoHunter": 534,
+    "ReviuDescuentos": 309,
     "Clubgratis": 118
   },
   "descartes": {
