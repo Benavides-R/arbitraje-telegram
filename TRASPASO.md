@@ -1091,3 +1091,92 @@ dan lo esperado; `python -m unittest test_oferta_radar.py` sigue 10/10 y
 esto aplica de la próxima corrida en adelante.
 
 **Estado.** Listo y validado en local; pendiente de subir a `main`.
+
+### 13.11 Cupón falso "¡No necesita!" y link de activación (15-dic-2026)
+
+**Qué pasó (lo reportó el dueño).** En MercadoLibre salieron ofertas con
+`🏷️ Cupón: ¡No necesita!` cuando el cupón **sí existía**: no venía como código
+sino como un link aparte que hay que abrir para activarlo. El caso más claro es
+el canal `ReviuDescuentos`, que en **todos** sus posts de MELI escribe
+`Activar cupón: https://www.mercadolibre.com.co/ofertas/cupones-relampago?...`.
+Al dueño le molestó por dos motivos: (a) el `¡No necesita!` afirma algo que
+nadie verificó y se lee como si el canal lo hubiera dicho; (b) el cupón real se
+perdía y la oferta salía sin la línea.
+
+**La causa (tres cosas, todas en el armado del mensaje).**
+
+1. `reescribir_texto()` terminaba siempre con
+   `lineas.append(f"🏷️ Cupón: ... if cupon else '¡No necesita!'")`: la línea se
+   escribía aunque no hubiera cupón, y el "no necesita" era una invención del bot.
+2. `extraer_cupon()` quita las URLs del valor de la etiqueta (arreglo del
+   §13.10), así que el link de "Activar cupón:" se tiraba a la basura: el cupón
+   quedaba como "no hay" y la oferta salía sin nada.
+3. `aprobaciones.py` repetía el mismo texto: al responder `cupon: no` por
+   Telegram volvía a escribir `🏷️ Cupón: ¡No necesita!`.
+
+**El cambio.**
+
+*En `revisar_canales.py`:*
+
+1. **Sin cupón no se escribe nada.** `if cupon:` antes de agregar la línea.
+   Aplica a **todas** las tiendas, no solo Amazon.
+2. **`extraer_link_cupon(texto_original, link_principal=None)`** (nueva, junto a
+   `extraer_cupon`): recorre las líneas que hablan de cupón
+   (`_RE_LINEA_HABLA_CUPON`, nueva: `código|cupón|code`, sin exigir espacio
+   detrás para que `Cupón:https://…` también cuente) y saca los links de
+   `_RE_URL_EN_VALOR`, **excluyendo el link del producto** y los repetidos.
+   Devuelve máximo 2.
+3. **`_link_cupon_con_tag(enlace)`** (nueva): le pone el tag del dueño con
+   `detectar_dominio_tienda` + `generar_link_afiliado`. Si la tienda no está en
+   `TIENDAS`, está en `TIENDAS_IGNORADAS` o es `aliexpress.com`, devuelve el link
+   tal cual (sirve igual aunque no dé comisión). Cualquier error → link original
+   con un `[WARN]`, nunca se cae la oferta.
+4. El link de activación va en **línea propia** con prefijo
+   `🎟️ Activa tu cupón aquí:`, **nunca** con `⚡ Ver oferta:`. Motivo: Oferta
+   Radar lee el post con `_RE_CUPON_LINEA` / `_RE_LINK` / `_RE_CODIGOS_EN_LINEA`
+   (`oferta_radar.py:38-40`); meter un segundo link en la línea de "Ver oferta"
+   le movería el link que usa hoy.
+5. **Amazon, precio anterior:** `_precio_anterior_para_mostrar()` +
+   `_precio_mostrado_a_entero()` (nuevas) agregan `(antes $199.000 COP)` al lado
+   del precio **solo en Amazon** y **solo si el "antes" viene escrito** en el
+   texto del canal. `extraer_precio_original()` ganó el parámetro
+   `solo_escrito=False`, que conserva el comportamiento anterior para Oferta
+   Radar (reconstruir desde el "% Off") y con `True` no inventa nada.
+
+*En `aprobaciones.py`:*
+
+6. Al responder `cupon: no` / `no necesita` / `ninguno`, el patrón pasa a
+   `🏷️ Cupón: [^\n]*\n?` y el reemplazo a `""`: **borra la línea**. Si el
+   mensaje sí trae un código, se reescribe como siempre.
+7. El respaldo que reinserta la línea cuando no existía ahora es
+   `if n == 0 and reemplazo:`; con reemplazo vacío no hay nada que agregar.
+
+**Los tres casos, tal como los pidió el dueño.**
+
+| El canal trae… | Qué sale en el post |
+|---|---|
+| `Cupón: aguinaldo` (código) | `🏷️ Cupón: <code>aguinaldo</code>` y sigue normal |
+| `Activar cupón: <link aparte>` | `🎟️ Activa tu cupón aquí: <link con el tag>` y la oferta pasa normal |
+| Nada de cupón | **sin línea de cupón** (antes: `¡No necesita!`) |
+
+**Cómo comprobarlo.** Siete pruebas en seco con el texto **real** de
+`ReviuDescuentos` (guardado en `data/pendientes_revision.json`, título
+`Llantas En Promocion Rin 14 X2 185/60r14 82h Blazer Hp`, precio `$215.200 COP`):
+código + link, link de cupón igual al del producto (no se repite), Amazon sin
+cupón (no aparece la línea), Amazon con código, dominio desconocido (link
+intacto), link repetido (solo uno) y el caso base. Todas dan lo esperado;
+`test_oferta_radar.py` sigue 10/10 y `py_compile` de los dos archivos pasa.
+
+**Lo que NO se tocó.** Tags, duplicados por ASIN, imágenes/logo, ritmo de
+Facebook (1/min, 20-40/h), `FACEBOOK_SEGUNDOS_ENTRE_POSTS`, Oferta Radar,
+`MAX_OFERTAS_POR_CORRIDA`, `CUOTA_POR_CANAL`, Supabase, `concurrency`, el cron
+de 30 min, `CREATORS_CREDENTIAL_ID/SECRET` ni los cupos por canal.
+
+**Ojo con lo que sigue abierto.** `aliexpress_ofertas.py:64` tiene el mismo
+literal `🏷️ Cupón: ¡No necesita!` en `construir_texto`; no se tocó porque el
+buscador de AliExpress está apagado (`ACTIVAR_BUSCADOR_ALIEXPRESS = False`). Si
+se vuelve a encender, aplicarle el mismo criterio. Tampoco hay forma de saber si
+un producto de Amazon tiene "clip coupon" sin abrir la página (descartado por
+riesgo de bloqueo): para Amazon solo se usa lo que venga escrito en el texto.
+
+**Estado.** Listo, validado y subido a `main`.

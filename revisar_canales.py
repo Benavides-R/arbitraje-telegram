@@ -668,6 +668,29 @@ def generar_link_afiliado(link, dominio):
     return link
 
 
+def _link_cupon_con_tag(enlace):
+    """Pone el tag de afiliado del dueño a un link de ACTIVACIÓN de cupón.
+
+    Es un link distinto al del producto (el que hay que abrir para que el
+    cupón aplique), así que se le pone el mismo tag para que la compra siga
+    quedando a nombre del dueño. Si la tienda no está en TIENDAS, se publica
+    tal cual: el link del cupón sirve igual aunque no dé comisión.
+    """
+    dominio = detectar_dominio_tienda(enlace)
+    if not dominio or dominio in TIENDAS_IGNORADAS:
+        return enlace
+    # AliExpress se salta a propósito: su link de afiliado se genera con su
+    # API (no con un parámetro) y aquí no vale la pena una llamada extra por
+    # un link de cupón; se publica tal cual.
+    if dominio == "aliexpress.com":
+        return enlace
+    try:
+        return generar_link_afiliado(enlace, dominio) or enlace
+    except Exception as e:
+        print(f"[WARN] cupón: no se pudo poner el tag a {enlace}: {e}")
+        return enlace
+
+
 # Si Groq responde 429 (rate limit) se apaga POR EL RESTO de la corrida:
 # esperar y reintentar solo enfría la cola sin cambiar el resultado, porque
 # el límite casi siempre es diario/minuto y nos deja igual de bloqueados.
@@ -751,6 +774,12 @@ _RE_CODIGO_CON_DESCRIPCION = re.compile(
 # Códigos de banco que el dueño usa seguido con tarjetas Bancolombia
 # (martes y Black Friday). Se reconocen aunque vengan sin la etiqueta.
 _CODIGOS_BANCO = ("BANCOLBLACK", "BANCOLMARTES")
+# Para saber si una LÍNEA habla de cupón (sirve para rescatar el link de
+# activación). Más flojo que _RE_ETIQUETA_CUPON: no exige espacio detrás,
+# porque "Cupón:https://..." también cuenta.
+_RE_LINEA_HABLA_CUPON = re.compile(
+    r"(?:c[oó]digo|cup[oó]n|\bcode\b)", re.IGNORECASE
+)
 
 
 def extraer_cupon(texto_original):
@@ -850,6 +879,46 @@ def extraer_cupon(texto_original):
                 break
 
     return codigos
+
+
+def extraer_link_cupon(texto_original, link_principal=None):
+    """Links que el canal trae APARTE del producto para conseguir el cupón.
+
+    Caso real (2026-12-15, canales de MercadoLibre): el mensaje no trae un
+    código sino "Activar cupón: https://www.mercadolibre.com.co/ofertas?...".
+    Ahí el cupón no se copia: se activa entrando a ese link. Antes ese link
+    se tiraba a la basura (extraer_cupon quita las URLs del valor) y la
+    oferta salía SIN línea de cupón, como si no hubiera ninguno.
+
+    Devuelve una lista (máx. 2) con los links que aparecen en una línea que
+    habla de cupón/código, SIN el link del producto (ese va en su propia
+    línea "⚡ Ver oferta:" y no es un cupón). Si no hay ninguno, lista vacía.
+    """
+    enlaces = []
+    vistos = set()
+    principal = (link_principal or "").strip().rstrip("/").lower()
+
+    for linea in texto_original.splitlines():
+        # Solo líneas que realmente hablan de cupón/código: un link suelto en
+        # otra parte del mensaje no es un cupón.
+        if not _RE_LINEA_HABLA_CUPON.search(linea):
+            continue
+        for bruto in _RE_URL_EN_VALOR.findall(linea):
+            enlace = bruto.strip().strip(".,;:)]}\"'")
+            if enlace.lower().startswith("www."):
+                enlace = "https://" + enlace
+            if not enlace.lower().startswith(("http://", "https://")):
+                continue
+            clave = enlace.rstrip("/").lower()
+            # El link del producto no es un cupón, y no se repite.
+            if clave == principal or clave in vistos:
+                continue
+            vistos.add(clave)
+            enlaces.append(enlace)
+            if len(enlaces) >= 2:
+                return enlaces
+
+    return enlaces
 
 
 def _precio_exacto(link):
@@ -1062,11 +1131,15 @@ def _precio_original_desde_porcentaje(texto_original, link):
     return int(original) if original > precio_cop else None
 
 
-def extraer_precio_original(texto_original, link):
+def extraer_precio_original(texto_original, link, solo_escrito=False):
     """Precio de lista ("tachado") de la oferta, convertido a COP.
     Primero busca el valor escrito por el canal; si no está, lo reconstruye
     desde el "% Off" (solo 20% o más). Devuelve un entero o None -- nunca
-    inventa un tachado que no se pueda sustentar."""
+    inventa un tachado que no se pueda sustentar.
+
+    solo_escrito=True: no reconstruye nada desde el "% Off". Se usa para
+    MOSTRAR el "antes" en el mensaje (pedido del dueño): ahí solo va el
+    precio anterior que la fuente trae escrito de verdad."""
     if not texto_original:
         return None
     # El segundo argumento puede venir como link suelto o como el mensaje
@@ -1078,6 +1151,8 @@ def extraer_precio_original(texto_original, link):
     texto = texto_original.replace("✅", "$")
     m = _RE_PRECIO_ORIGINAL.search(texto)
     if not m:
+        if solo_escrito:
+            return None
         return _precio_original_desde_porcentaje(texto, link)
 
     valor = "$" + re.sub(r"^[\$💰]\s?", "", m.group(1)).strip()
@@ -1103,6 +1178,40 @@ def extraer_precio_original(texto_original, link):
         return int(re.sub(r"[^\d]", "", texto_cop.split(" COP")[0]))
     except ValueError:
         return None
+
+
+def _precio_mostrado_a_entero(precio_texto):
+    """'~$79.100 COP' -> 79100. None si no hay cifras."""
+    if not precio_texto:
+        return None
+    base = precio_texto.split(" COP")[0]
+    digitos = re.sub(r"[^\d]", "", base)
+    if not digitos:
+        return None
+    try:
+        return int(digitos)
+    except ValueError:
+        return None
+
+
+def _precio_anterior_para_mostrar(texto_original, link, precio_mostrado):
+    """Texto del precio "antes" para pegar en la línea de precio:
+    "$79.100 COP (antes $198.999 COP)".
+
+    Reglas (pedido del dueño):
+      - Solo Amazon: es el único caso donde el dato viene escrito y el motor
+        de cupones no puede saber nada mejor.
+      - SOLO si el "antes" viene ESCRITO en el texto del canal (nada de
+        reconstruirlo desde el "% Off": ese número es aproximado).
+      - Solo si es más caro que el precio mostrado (si no, no es descuento).
+    Devuelve None cuando no hay nada confiable que mostrar."""
+    anterior = extraer_precio_original(texto_original or "", link, solo_escrito=True)
+    if not anterior:
+        return None
+    actual = _precio_mostrado_a_entero(precio_mostrado)
+    if not actual or anterior <= actual:
+        return None
+    return f"(antes ${anterior:,} COP)".replace(",", ".")
 
 
 _TASA_CACHE = {}  # {"USD": (valor, timestamp), "MXN": (...), ...}
@@ -1776,17 +1885,32 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     # 3.7% ni redondeo (el cliente paga justo eso, no hay conversión de
     # moneda -- las dos son tiendas colombianas con precio en pesos).
     es_cop_exacto = _precio_exacto(link)
+    # Amazon (incluye link.amazon/amzn.to y amazon.co.jp): solo ahí se muestra
+    # el precio anterior escrito, porque solo ahí el canal lo trae en el texto.
+    es_amazon = detectar_dominio_tienda(link) == "amazon."
     precio = extraer_precio(texto_original, link, sin_colchon=es_cop_exacto)
     badges = extraer_badges(texto_original)
     calificacion = extraer_calificacion(texto_original)
     cupon = extraer_cupon(texto_original)
+    # Link de activación del cupón (cuando el canal no da un código sino un
+    # link aparte del producto). Nunca es el link del producto.
+    links_cupon = extraer_link_cupon(texto_original, link)
     hashtags = generar_hashtags(titulo, texto_original)
 
     lineas = [f"📦 <b>Producto:</b> {html.escape(titulo) if titulo else 'Oferta encontrada'}", ""]
     if calificacion:
         lineas.append(f"⭐️ Calificación: {html.escape(calificacion)}")
     if precio:
-        lineas.append(f"💸 Precio: {html.escape(precio)}")
+        # Amazon: si el canal escribió el precio anterior ("$76.215 COP
+        # (original $191.898 COP)"), se muestra al lado para que se vea el
+        # descuento real. En las demás tiendas la línea queda igual que antes.
+        anterior = (
+            _precio_anterior_para_mostrar(texto_original, link, precio)
+            if es_amazon
+            else None
+        )
+        sufijo = f" {html.escape(anterior)}" if anterior else ""
+        lineas.append(f"💸 Precio: {html.escape(precio)}{sufijo}")
     if badges:
         lineas.append(" | ".join(badges))
     # Uno o varios cupones: cada código va en su propio <code> (se copia por
@@ -1797,7 +1921,17 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
         ("<code>" + html.escape(c) + "</code>") if re.match(r"^[A-Za-z0-9-]{3,20}$", c) else html.escape(c)
         for c in cupon
     ]
-    lineas.append(f"🏷️ Cupón: {' + '.join(_partes_cupon) if cupon else '¡No necesita!'}")
+    if cupon:
+        lineas.append(f"🏷️ Cupón: {' + '.join(_partes_cupon)}")
+    # Sin cupón Y sin link de cupón: no se escribe ninguna línea. Antes salía
+    # "🏷️ Cupón: ¡No necesita!", que se leía como si el canal hubiera
+    # confirmado algo que en realidad nadie verificó.
+    # Link de activación (el cupón no se copia, se abre): va en su PROPIA
+    # línea, con su propio prefijo (nunca "⚡ Ver oferta:"), pasado por el tag
+    # de afiliado del dueño. Así la oferta se publica igual y el cupón queda
+    # usable.
+    for enlace_cupon in links_cupon:
+        lineas.append(f"🎟️ Activa tu cupón aquí: {_link_cupon_con_tag(enlace_cupon)}")
     lineas.append(f"⚡ Ver oferta: {link}")
 
     # Segundo producto: los cupones con mínimo de compra a veces necesitan

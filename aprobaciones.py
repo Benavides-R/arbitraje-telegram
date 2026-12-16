@@ -852,10 +852,17 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 patron, reemplazo, etiqueta = r"📦 <b>Producto:</b> .*", f"📦 <b>Producto:</b> {nuevo_valor}", "Título"
             elif texto_lower.startswith(("cupon:", "cupón:", "codigo:", "código:")):
                 nuevo_valor = texto_respuesta.split(":", 1)[-1].strip()
-                patron = r"🏷️ Cupón: .*"
                 # Acepta uno o varios cupones separados por "+" o ",".
                 _codigos = [c.strip() for c in re.split(r"[+,]", nuevo_valor) if c.strip()]
-                reemplazo = ("🏷️ Cupón: " + " + ".join(f"<code>{c}</code>" for c in _codigos)) if _codigos and nuevo_valor.lower() not in {"no", "ninguno", "no necesita"} else "🏷️ Cupón: ¡No necesita!"
+                if _codigos and nuevo_valor.lower() not in {"no", "ninguno", "no necesita"}:
+                    patron = r"🏷️ Cupón: .*"
+                    reemplazo = "🏷️ Cupón: " + " + ".join(f"<code>{c}</code>" for c in _codigos)
+                else:
+                    # Cuando el admin dice que no hay cupón, se QUITA la línea
+                    # (igual que en el mensaje original): no se escribe
+                    # "¡No necesita!", que afirmaba algo que nadie verificó.
+                    patron = r"🏷️ Cupón: [^\n]*\n?"
+                    reemplazo = ""
                 etiqueta = "Cupón"
             elif texto_lower.startswith(("link:", "url:", "enlace:")):
                 nuevo_valor = texto_respuesta.split(":", 1)[-1].strip()
@@ -865,9 +872,11 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 patron, reemplazo, etiqueta = r"📦 <b>Producto:</b> .*", f"📦 <b>Producto:</b> {nuevo_valor}", "Título"
 
             texto_actualizado, n = re.subn(patron, reemplazo, pendientes[oferta_id_encontrada]["texto"], count=1)
-            if n == 0:
+            if n == 0 and reemplazo:
                 # No había esa línea (ej. oferta sin precio detectado) -- se
                 # agrega después de la línea del producto en vez de perderla.
+                # Si el reemplazo es vacío (quitar el cupón) no hay nada que
+                # agregar: se deja el texto tal cual.
                 texto_actualizado = re.sub(
                     r"(📦 <b>Producto:</b> .*)",
                     r"\1\n" + reemplazo,
