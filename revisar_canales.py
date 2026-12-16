@@ -774,6 +774,16 @@ _RE_CODIGO_CON_DESCRIPCION = re.compile(
 # Códigos de banco que el dueño usa seguido con tarjetas Bancolombia
 # (martes y Black Friday). Se reconocen aunque vengan sin la etiqueta.
 _CODIGOS_BANCO = ("BANCOLBLACK", "BANCOLMARTES")
+# "mínimo $150.000", "minimo de compra: 150.000", "mín. $80.000". Solo se
+# muestra cuando el canal lo ESCRIBE: aquí no se calcula ni se supone nada.
+# El monto exige separadores de miles o 4+ dígitos, para no confundir
+# "mínimo 2 unidades" con un monto.
+_RE_MINIMO_CUPON = re.compile(
+    r"\bm[ií]n(?:imo)?\.?\s*(?:de\s+(?:compra|consumo)\s*)?[:=]?\s*"
+    r"(?:(?P<moneda>\$|cop)\s*)?"
+    r"(?P<monto>\d{1,3}(?:[.,]\d{3})+|\d{4,})",
+    re.IGNORECASE,
+)
 # Para saber si una LÍNEA habla de cupón (sirve para rescatar el link de
 # activación). Más flojo que _RE_ETIQUETA_CUPON: no exige espacio detrás,
 # porque "Cupón:https://..." también cuenta.
@@ -836,8 +846,15 @@ def extraer_cupon(texto_original):
         # ("wwwmercadolibrecomco", "ofertas") no son códigos de cupón.
         valor = _RE_URL_EN_VALOR.sub(" ", valor)
         valor = _RE_DOMINIO_EN_VALOR.sub(" ", valor)
+        # "Cupón: JBL10 · mínimo $150.000": el mínimo de compra NO es el
+        # código. Sin quitarlo, el valor entero dejaba de parecer un código
+        # y el cupón se perdía (el mínimo ya se muestra aparte).
+        valor = _RE_MINIMO_CUPON.sub(" ", valor)
 
-        for parte in re.split(r"\s*(?:\+|,|/|\by\b)\s*", valor):
+        # El "·" también separa: "Cupón: VASOS · mínimo 2 unidades" (el
+        # mínimo en unidades no es un monto y no lo cubre _RE_MINIMO_CUPON,
+        # pero tampoco es el código).
+        for parte in re.split(r"\s*(?:\+|,|/|\u00b7|\by\b)\s*", valor):
             candidato = re.sub(r"[^\w\s%-]", "", parte).strip()  # quita emojis/puntuación
 
             if not candidato or candidato.lower() in negativos:
@@ -881,8 +898,113 @@ def extraer_cupon(texto_original):
     return codigos
 
 
+# Un mensaje puede traer 2 o 3 productos, cada uno con su cupón. El link del
+# cupón solo sirve si es el de ESTA oferta: uno que esté lejos del link
+# publicado es casi seguro de otro producto (y activarlo no descuenta nada).
+_CERCA_CUPON_LINEAS = 6
+
+
+def _clave_producto_link(link):
+    """Identifica el PRODUCTO de un link: ASIN de Amazon, ID de MercadoLibre o
+    de Éxito. Devuelve None cuando el link no apunta a un producto concreto
+    (una página de cupones, un acortador sin resolver, etc.)."""
+    if not link:
+        return None
+    dominio = detectar_dominio_tienda(link)
+    if dominio == "amazon.":
+        m = re.search(r"/dp/([A-Z0-9]{10})", link, re.IGNORECASE)
+        return f"ASIN:{m.group(1).upper()}" if m else None
+    if dominio == "mercadolibre.com":
+        return _id_producto_meli(link)
+    if dominio == "exito.com":
+        return _id_producto_exito(link)
+    return None
+
+
+def _clave_link(link):
+    """Host + ruta, sin query ni barra final: distingue dos páginas distintas
+    del mismo dominio aunque una traiga parámetros de tracking."""
+    partes = urlsplit((link or "").strip())
+    return (partes.netloc + partes.path.rstrip("/")).lower()
+
+
+def _normalizar_url_candidata(bruto):
+    """Limpia la puntuación que suele quedar pegada al link en el texto."""
+    enlace = bruto.strip().strip(".,;:)]}\"'")
+    if enlace.lower().startswith("www."):
+        enlace = "https://" + enlace
+    if not enlace.lower().startswith(("http://", "https://")):
+        return None
+    return enlace
+
+
+def _linea_del_producto(lineas, link_principal):
+    """En qué línea del mensaje está el link de la oferta publicada.
+
+    Se busca primero el mismo PRODUCTO (mismo ASIN/ID), que es lo confiable.
+    Si el canal usó un acortador (meli.la/xxxx, amzn.to/xxxx) el id no
+    aparece en el texto, así que se toma como respaldo la primera línea con
+    un link que NO hable de cupón: ahí es donde los canales ponen
+    "Compra aquí" / "Ver oferta".
+    """
+    clave_producto = _clave_producto_link(link_principal)
+    clave_link = _clave_link(link_principal) if link_principal else None
+    primera_tienda = None
+
+    for idx, linea in enumerate(lineas):
+        if _RE_LINEA_HABLA_CUPON.search(linea):
+            continue  # una línea de cupón nunca es la del producto
+        for bruto in _RE_URL_EN_VALOR.findall(linea):
+            enlace = _normalizar_url_candidata(bruto)
+            if not enlace:
+                continue
+            if clave_producto and _clave_producto_link(enlace) == clave_producto:
+                return idx
+            if clave_link and _clave_link(enlace) == clave_link:
+                return idx
+            if primera_tienda is None:
+                primera_tienda = idx
+
+    return primera_tienda
+
+
+def _formatear_monto(monto):
+    """Deja el monto como se escribe en Colombia: 150.000.
+
+    Es solo formato, no cambia la cifra: "150000" y "150.000" terminan
+    iguales, para no publicar un número que se lea raro.
+    """
+    digitos = re.sub(r"\D", "", monto or "")
+    if not digitos:
+        return (monto or "").strip()
+    return f"{int(digitos):,}".replace(",", ".")
+
+
+def extraer_minimo_cupon(texto_original):
+    """El mínimo de compra del cupón, SOLO si el canal lo escribe.
+
+    Muchos cupones de MercadoLibre exigen un monto mínimo ("mínimo
+    $150.000"). Ese dato lo dice el propio canal en la línea del cupón; si
+    no está escrito, se devuelve None y no se muestra nada -- nunca se
+    deduce del porcentaje ni se inventa un monto.
+    """
+    for linea in (texto_original or "").splitlines():
+        if not _RE_LINEA_HABLA_CUPON.search(linea):
+            continue
+        m = _RE_MINIMO_CUPON.search(linea)
+        if not m:
+            continue
+        monto = _formatear_monto(m.group("monto"))
+        moneda = (m.group("moneda") or "").strip().lower()
+        if moneda == "cop":
+            return f"mínimo COP {monto}"
+        # Con "$" o sin símbolo, es un monto en pesos: se muestra igual.
+        return f"mínimo ${monto}"
+    return None
+
+
 def extraer_link_cupon(texto_original, link_principal=None):
-    """Links que el canal trae APARTE del producto para conseguir el cupón.
+    """El link que el canal trae APARTE del producto para conseguir el cupón.
 
     Caso real (2026-12-15, canales de MercadoLibre): el mensaje no trae un
     código sino "Activar cupón: https://www.mercadolibre.com.co/ofertas?...".
@@ -890,35 +1012,56 @@ def extraer_link_cupon(texto_original, link_principal=None):
     se tiraba a la basura (extraer_cupon quita las URLs del valor) y la
     oferta salía SIN línea de cupón, como si no hubiera ninguno.
 
-    Devuelve una lista (máx. 2) con los links que aparecen en una línea que
-    habla de cupón/código, SIN el link del producto (ese va en su propia
-    línea "⚡ Ver oferta:" y no es un cupón). Si no hay ninguno, lista vacía.
+    Devuelve una lista con UN solo link (o vacía). Nunca devuelve el link del
+    producto (ese va en su propia línea "⚡ Ver oferta:"), nunca un link de
+    OTRO producto del mismo mensaje, y nunca uno que esté demasiado lejos de
+    la oferta publicada: el cupón tiene que ser el de esta oferta o no sirve.
     """
-    enlaces = []
-    vistos = set()
-    principal = (link_principal or "").strip().rstrip("/").lower()
+    lineas = texto_original.splitlines()
+    clave_producto = _clave_producto_link(link_principal)
+    clave_link = _clave_link(link_principal) if link_principal else None
+    linea_producto = _linea_del_producto(lineas, link_principal)
 
-    for linea in texto_original.splitlines():
+    candidatos = []  # (distancia en líneas, enlace)
+    vistos = set()
+
+    for idx, linea in enumerate(lineas):
         # Solo líneas que realmente hablan de cupón/código: un link suelto en
         # otra parte del mensaje no es un cupón.
         if not _RE_LINEA_HABLA_CUPON.search(linea):
             continue
         for bruto in _RE_URL_EN_VALOR.findall(linea):
-            enlace = bruto.strip().strip(".,;:)]}\"'")
-            if enlace.lower().startswith("www."):
-                enlace = "https://" + enlace
-            if not enlace.lower().startswith(("http://", "https://")):
+            enlace = _normalizar_url_candidata(bruto)
+            if not enlace:
                 continue
-            clave = enlace.rstrip("/").lower()
-            # El link del producto no es un cupón, y no se repite.
-            if clave == principal or clave in vistos:
+            clave = _clave_link(enlace)
+            if clave in vistos:
                 continue
             vistos.add(clave)
-            enlaces.append(enlace)
-            if len(enlaces) >= 2:
-                return enlaces
+            # El link del producto no es un cupón (se compara por producto,
+            # no por texto: al llegar aquí ya lleva el tag de afiliado).
+            if clave_link and clave == clave_link:
+                continue
+            if clave_producto and _clave_producto_link(enlace) == clave_producto:
+                continue
+            # Cupón de otro producto del mismo mensaje: se descarta.
+            enlace_producto = _clave_producto_link(enlace)
+            if enlace_producto and clave_producto and enlace_producto != clave_producto:
+                print(f"[INFO] cupón: se ignora un link de otro producto ({enlace})")
+                continue
+            distancia = abs(idx - linea_producto) if linea_producto is not None else 0
+            candidatos.append((distancia, enlace))
 
-    return enlaces
+    if not candidatos:
+        return []
+
+    candidatos.sort(key=lambda par: par[0])
+    distancia, elegido = candidatos[0]
+    if linea_producto is not None and distancia > _CERCA_CUPON_LINEAS:
+        print(f"[INFO] cupón: el link está a {distancia} líneas de la oferta, "
+              "se descarta (parece de otro producto)")
+        return []
+    return [elegido]
 
 
 def _precio_exacto(link):
@@ -1572,7 +1715,11 @@ _RE_LINEA_ETIQUETA = re.compile(
     r"agreg(?:a|as|ar)\b|"
     # Misma familia, con el verbo "aplicar": "aplicar cupón 70 dólares" /
     # "Aplicar el cupón antes de pagar". Caso real 2026-12-08 (B0H1DQ3QH5).
-    r"aplic(?:a|as|ar|ando)\b|pille\s+este\s+combo|"
+    # Y con "activar", que es como lo escribe ReviuDescuentos:
+    # "Activar cupón (mínimo de compra: 150000): <link>". Sin esto, esa línea
+    # (la más larga del mensaje) se publicaba como nombre del producto.
+    r"aplic(?:a|as|ar|ando)\b|activ(?:a|as|ar|ando)\b|"
+    r"m[ií]nim[oa]\b|pille\s+este\s+combo|"
     # Línea de descuento/cupón del canal ("- Descuento máximo 20.000",
     # "Dcto. 20%", "Ahorra hasta 30.000"): es texto promocional, nunca el
     # nombre del producto (caso real 2026-12-04, cargador de MercadoLibre).
@@ -1895,6 +2042,10 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     # Link de activación del cupón (cuando el canal no da un código sino un
     # link aparte del producto). Nunca es el link del producto.
     links_cupon = extraer_link_cupon(texto_original, link)
+    # Mínimo de compra del cupón, SOLO si el canal lo escribió (ver
+    # extraer_minimo_cupon). Si no viene, queda None y no se muestra.
+    minimo_cupon = extraer_minimo_cupon(texto_original)
+    texto_minimo = f" · {minimo_cupon}" if minimo_cupon else ""
     hashtags = generar_hashtags(titulo, texto_original)
 
     lineas = [f"📦 <b>Producto:</b> {html.escape(titulo) if titulo else 'Oferta encontrada'}", ""]
@@ -1922,7 +2073,7 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
         for c in cupon
     ]
     if cupon:
-        lineas.append(f"🏷️ Cupón: {' + '.join(_partes_cupon)}")
+        lineas.append(f"🏷️ Cupón: {' + '.join(_partes_cupon)}{texto_minimo}")
     # Sin cupón Y sin link de cupón: no se escribe ninguna línea. Antes salía
     # "🏷️ Cupón: ¡No necesita!", que se leía como si el canal hubiera
     # confirmado algo que en realidad nadie verificó.
@@ -1930,8 +2081,20 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     # línea, con su propio prefijo (nunca "⚡ Ver oferta:"), pasado por el tag
     # de afiliado del dueño. Así la oferta se publica igual y el cupón queda
     # usable.
+    # El texto visible es "Activa el cupón aquí" (clickeable en Telegram) en
+    # vez de la URL completa; en Facebook _html_a_texto_plano() la deja como
+    # "Activa el cupón aquí: URL".
     for enlace_cupon in links_cupon:
-        lineas.append(f"🎟️ Activa tu cupón aquí: {_link_cupon_con_tag(enlace_cupon)}")
+        url_cupon = html.escape(_link_cupon_con_tag(enlace_cupon), quote=True)
+        # El mínimo ya va en la línea del código; solo se repite aquí cuando
+        # el cupón no trae código (es solo link).
+        sufijo_minimo = "" if cupon else texto_minimo
+        # Todo el texto visible es el enlace: en Telegram se ve "Activa tu
+        # cupón aquí" (clickeable) y en Facebook queda "Activa tu cupón
+        # aquí: URL" sin repetir la misma frase dos veces.
+        lineas.append(
+            f'🎟️ <a href="{url_cupon}">Activa tu cupón aquí</a>{sufijo_minimo}'
+        )
     lineas.append(f"⚡ Ver oferta: {link}")
 
     # Segundo producto: los cupones con mínimo de compra a veces necesitan

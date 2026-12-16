@@ -1180,3 +1180,79 @@ un producto de Amazon tiene "clip coupon" sin abrir la página (descartado por
 riesgo de bloqueo): para Amazon solo se usa lo que venga escrito en el texto.
 
 **Estado.** Listo, validado y subido a `main`.
+
+
+### 13.12 Cupón amarrado a SU producto, link clickeable y mínimo escrito (15-dic-2026)
+
+**Qué pidió el dueño.** Tres cosas sobre el mismo tema: (a) que el link de
+activación del cupón se vea **clickeable** en el canal y no como una URL suelta;
+(b) que el cupón quede **amarrado al producto** de la oferta publicada — porque en
+MercadoLibre el `cupones-relampago` es genérico y si el producto cambió ya no es
+"su" cupón; (c) que si el canal escribe el **mínimo de compra** del cupón
+(«mínimo $150.000»), se muestre, sin inventar nada cuando no viene.
+
+**El cambio, en `revisar_canales.py`.**
+
+1. **`extraer_link_cupon()` ya no devuelve cualquier link.** Firma igual
+   (`texto_original, link_principal=None`) pero ahora:
+   - devuelve **máximo 1** link (antes 2);
+   - descarta el link del producto publicado (`_clave_link` / `_clave_producto_link`);
+   - descarta links de **otros** productos (ASIN de Amazon, id de MELI, id de Éxito);
+   - descarta lo que esté a **más de 6 líneas** de la línea del producto
+     (`_CERCA_CUPON_LINEAS = 6`), para no agarrar el link de la oferta de al lado
+     cuando el mensaje trae 2 o 3 productos con 2 o 3 cupones.
+2. **`extraer_minimo_cupon()`** (nueva) + `_RE_MINIMO_CUPON`: lee `mínimo $150.000`,
+   `minimo de compra: 150.000`, `mín. $80.000`. El monto exige separadores de miles
+   o 4+ dígitos, así que `mínimo 2 unidades` **no** es un monto. `_formatear_monto()`
+   lo deja legible (`150000` → `150.000`).
+3. **El mínimo se muestra donde corresponde**: en la línea `🏷️ Cupón:` cuando hay
+   código, y en la línea `🎟️` cuando solo hay link. Nunca se calcula ni se supone.
+4. **La línea `🎟️` se arma como enlace entero**:
+   `🎟️ <a href="…">Activa tu cupón aquí</a>`, con el link pasado por
+   `_link_cupon_con_tag()` y escapado con `html.escape(..., quote=True)`. Telegram
+   la pinta clickeable; Facebook la recibe como
+   `🎟️ Activa tu cupón aquí: URL` gracias a `_html_a_texto_plano()`, sin repetir la
+   frase (se quitó el prefijo `Activa tu cupón aquí:` que antes quedaba duplicado).
+   Va en **línea propia**, nunca como `⚡ Ver oferta:`, para no ensuciar
+   `_RE_CUPON_LINEA` / `_RE_LINK` / `_RE_CODIGOS_EN_LINEA` de Oferta Radar.
+
+**Dos defectos que salieron al probar y se corrigieron de una.**
+
+- **El código se perdía con el mínimo.** `Cupón: JBL10 · mínimo $150.000` devolvía
+  el valor completo como `code`. Ahora `extraer_cupon()` limpia el mínimo con
+  `_RE_MINIMO_CUPON.sub(" ", valor)` **antes** de partir, y el `re.split` incluye
+  `·` (y `|`, `+`, `,`, `/`, `y`): devuelve `['JBL10']`.
+- **El título del producto salía como `Activar cupón (mínimo de compra 150000)`.**
+  La línea hablaba de cupón y `_titulo_del_canal` la tomaba como nombre del
+  producto. Se amplió `_RE_LINEA_ETIQUETA` (**no** `_RE_TITULO_ANUNCIO`, para no
+  descartar el mensaje completo como "aviso") con `activ(?:a|as|ar|ando)` y
+  `m[ií]nim[oa]` junto a `aplic(?:a|as|ar|ando)`. El título vuelve a ser el
+  bueno (`Televisor 55`, `Llantas En Promocion Rin 14 X2 …`).
+
+**Los tres casos de cupón, como quedaron.**
+
+| El canal trae… | Qué sale en el post |
+|---|---|
+| `Cupón: aguinaldo` (+ mínimo opcional) | `🏷️ Cupón: <code>aguinaldo</code> · mínimo $150.000` y sigue normal |
+| `Activar cupón: <link cerca de la oferta>` | `🎟️ Activa tu cupón aquí` (clickeable, con el tag) y la oferta pasa |
+| `Activar cupón: <link de OTRO producto>` | se descarta: la oferta sale **sin** línea de cupón (nunca un cupón que no es suyo) |
+| Nada de cupón | **sin línea de cupón** |
+
+**Cómo comprobarlo.** Siete pruebas en seco (`t3.py`, fuera del repo) con texto
+real de `ReviuDescuentos` y casos sintéticos: código + link, dos productos (el link
+de cupón equivocado no se pega), código Amazon, sin cupón, mínimo con código,
+mínimo con link y "mínimo 2 unidades" (no se confunde con monto). Todas dan lo
+esperado; `python -m unittest test_oferta_radar.py` sigue **10/10** y
+`py_compile` de `revisar_canales.py`, `aprobaciones.py`, `publicar_facebook.py` y
+`oferta_radar.py` pasa. Barrido con el `_RE_LINEA_ETIQUETA` nuevo sobre las 121
+ofertas de `data/pendientes_revision.json`: **0 falsos rechazos**.
+
+**Lo que NO se tocó.** Tags, duplicados por ASIN, imágenes/logo, ritmo de Facebook
+(1/min, 20-40/h), `FACEBOOK_SEGUNDOS_ENTRE_POSTS`, Oferta Radar (solo se respetó su
+formato de línea), `MAX_OFERTAS_POR_CORRIDA`, `CUOTA_POR_CANAL`, Supabase,
+`concurrency`, el cron de 30 min, `CREATORS_CREDENTIAL_ID/SECRET` ni los cupos por
+canal. Tampoco se abre la página de Amazon a buscar "clip coupon" (riesgo de
+bloqueo): para Amazon se sigue usando solo lo que venga escrito en el texto, y si
+no viene nada no se imprime la línea.
+
+**Estado.** Listo y validado en local; pendiente de subir a `main`.
