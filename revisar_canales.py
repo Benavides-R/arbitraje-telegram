@@ -771,6 +771,13 @@ _RE_CODIGO_CON_DESCRIPCION = re.compile(
     r"^([A-Z0-9][A-Z0-9-]{2,19})\s+(?:\$?\d|descuento\b|dcto\b|off\b|%|descuentos?\b)",
     re.IGNORECASE,
 )
+# "CUPON HORALOCA - OFERTON" (Republicadescuentos, 16-dic-2026): el código
+# viene seguido de una descripción separada por guion. Se toma solo el
+# primer token si está en mayúsculas/números (pinta de código), para no
+# confundir frases como "Cupón válido - hasta agotar".
+_RE_CODIGO_CON_SEPARADOR = re.compile(
+    r"^([A-Z0-9][A-Z0-9-]{2,19})\s+[-\u2013\u2014]\s+\S"
+)
 # Códigos de banco que el dueño usa seguido con tarjetas Bancolombia
 # (martes y Black Friday). Se reconocen aunque vengan sin la etiqueta.
 _CODIGOS_BANCO = ("BANCOLBLACK", "BANCOLMARTES")
@@ -805,6 +812,8 @@ def extraer_cupon(texto_original):
         "Clip cupón ➕ CODE: EPB2TXWK" -> EPB2TXWK (no se come la una a la otra)
       - El código de banco suelto o en un hashtag, sin etiqueta:
         "#bancolblack" -> BANCOLBLACK
+      - Código seguido de descripción con guion:
+        "CUPON HORALOCA - OFERTON" -> HORALOCA
       - Un porcentaje sin código: "Cupón 20%" -> "20%"
     Cada parte se valida: un código real es un token sin espacios
     (letras/números/guiones) y también se aceptan el cupón seleccionable con
@@ -881,6 +890,12 @@ def extraer_cupon(texto_original):
             # "BANCOLBLACK $20 Descuento": el primer token es el código y lo
             # que sigue es solo la descripción del descuento.
             m = _RE_CODIGO_CON_DESCRIPCION.match(candidato)
+            if m and agregar(m.group(1)):
+                return codigos
+
+            # "CUPON HORALOCA - OFERTON": igual, pero la descripción va
+            # separada por guion (sin importar cuántos espacios haya).
+            m = _RE_CODIGO_CON_SEPARADOR.match(candidato)
             if m and agregar(m.group(1)):
                 return codigos
 

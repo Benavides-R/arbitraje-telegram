@@ -1256,3 +1256,26 @@ bloqueo): para Amazon se sigue usando solo lo que venga escrito en el texto, y s
 no viene nada no se imprime la línea.
 
 **Estado.** Listo y validado en local; pendiente de subir a `main`.
+
+### 13.13 Cupón "HORALOCA" con descripción detrás (arreglado el 16-dic-2026)
+
+**Caso.** Republicadescuentos manda la primera línea
+`#MERCADOLIBRE #COMPRAS #AD🛍CUPON HORALOCA  - OFERTON ⚠️`. El código
+`HORALOCA` se perdía porque `extraer_cupon()` recibía como valor
+`HORALOCA  - OFERTON ⚠️`, que tiene espacios y no pasaba la validación de
+token único. La oferta salía sin línea de cupón (Monitor Samsung Essential 22).
+
+**Cambio (`revisar_canales.py`).** Nuevo `_RE_CODIGO_CON_SEPARADOR`:
+cuando el valor empieza con un token en MAYÚSCULAS/números (3-20) seguido
+de guion (` - `, en raya o em dash) y una descripción, se toma solo ese
+primer token como código. Sigue sin confundir frases como "Cupón válido -
+hasta agotar" porque exige mayúsculas/números.
+
+**Resultado.** El post ahora incluye `🏷️ Cupón: <code>HORALOCA</code>`
+(debajo del precio y el envío gratis), copiable con un toque.
+
+**Pruebas.** Nuevo `test_cupones.py` (5 pruebas: HORALOCA, mayúscula con
+guion, frases que no deben confundirse, cupones existentes y el mensaje
+completo de Republicadescuentos). `python -m unittest discover -s . -p "test_*.py"`
+da **15/15** y `py_compile` pasa. La revisión diaria ahora corre todos los
+`test_*.py`.
