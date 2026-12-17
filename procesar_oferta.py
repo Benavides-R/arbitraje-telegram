@@ -12,7 +12,7 @@ import html
 import time
 import requests
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from config import DOMINIOS_TIENDA_FINAL, LOGO_PATH, REDES_SOCIALES_LINEAS
@@ -46,6 +46,45 @@ def tienda_de_url(url):
     return None
 
 
+def _decodificar_location(location):
+    """Convierte el header Location a una URL segura de pedir.
+
+    Algunos servidores (joylink.io, 17-dic-2026) mandan bytes latin-1 en
+    Location (p. ej. 0xB0) y `requests` revienta al intentar decodificarlos
+    como UTF-8 ("'utf-8' codec can't decode byte 0xb0..."). Aquí se
+    reinterpreta como UTF-8 si se puede; si no, se deja como latin-1 y se
+    escapa para poder pedirla."""
+    loc = (location or "").strip()
+    try:
+        crudo = loc.encode("latin-1")
+    except UnicodeEncodeError:
+        crudo = None
+    if crudo is not None:
+        try:
+            loc = crudo.decode("utf-8")
+        except UnicodeDecodeError:
+            loc = crudo.decode("latin-1")
+    return quote(loc, safe=":/?#[]@!$&'()*+,;=%-._~")
+
+
+def _seguir_redirects_simple(url, timeout=10, max_saltos=8):
+    """Sigue redirects HTTP a mano (`allow_redirects=False`) para no tropezar
+    con la decodificación UTF-8 que hace `requests` de headers Location que
+    no vienen en UTF-8. La Session conserva cookies entre saltos."""
+    with requests.Session() as sesion:
+        actual = url
+        for _ in range(max_saltos + 1):
+            resp = sesion.get(actual, headers=HEADERS, timeout=timeout,
+                              allow_redirects=False)
+            location = resp.headers.get("location") \
+                if resp.status_code in (301, 302, 303, 307, 308) else None
+            if location:
+                actual = urljoin(actual, _decodificar_location(location))
+                continue
+            return resp.url
+        return actual
+
+
 def resolver_link_final(url):
     """
     Sigue redirects hasta llegar a la tienda real.
@@ -56,11 +95,12 @@ def resolver_link_final(url):
     Nota: links de Facebook son los más propensos a fallar aquí -- Facebook
     bloquea navegación automatizada agresivamente.
     """
-    # Intento 1: redirect simple por HTTP
+    # Intento 1: redirect simple por HTTP (siguiendo Location a mano para
+    # tolerar headers con bytes latin-1 que `requests` no sabe decodificar)
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=10, allow_redirects=True)
-        if es_tienda_final(resp.url):
-            return resp.url
+        final = _seguir_redirects_simple(url)
+        if es_tienda_final(final):
+            return final
     except Exception as e:
         print(f"[WARN] Redirect simple falló para {url}: {e}")
 
@@ -71,7 +111,7 @@ def resolver_link_final(url):
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             page = browser.new_page(extra_http_headers=HEADERS)
-            page.goto(url, timeout=30000, wait_until="networkidle")
+            page.goto(url, timeout=30000, wait_until="domcontentloaded")
             page.wait_for_timeout(2000)
 
             if es_tienda_final(page.url):

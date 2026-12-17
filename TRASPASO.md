@@ -1279,3 +1279,31 @@ guion, frases que no deben confundirse, cupones existentes y el mensaje
 completo de Republicadescuentos). `python -m unittest discover -s . -p "test_*.py"`
 da **15/15** y `py_compile` pasa. La revisión diaria ahora corre todos los
 `test_*.py`.
+
+### 13.14 Redirect simple con Location no UTF-8 (arreglado el 17-dic-2026)
+
+**Caso.** Logs de Actions del 17-dic (corrida `49976145060`): dos links de
+`joylink.io` fallaban en el intento simple con
+`'utf-8' codec can't decode byte 0xb0` / `0xc5` y caían al navegador, que
+también agotaba timeout (`Page.goto: Timeout 30000ms exceeded`). El header
+`Location` venía con bytes latin-1 y `requests` revienta al decodificarlo
+como UTF-8 al seguir redirects automáticamente.
+
+**Cambio (`procesar_oferta.py`).**
+- Nuevo `_decodificar_location`: reinterpreta el `Location` como UTF-8 si
+  se puede y, si no, lo deja latin-1 y lo escapa (`quote`) para pedirlo.
+- Nuevo `_seguir_redirects_simple`: sigue los 30x a mano con
+  `allow_redirects=False` y una `requests.Session` (conserva cookies), sin
+  dejar que `requests` decodifique el `Location`.
+- `resolver_link_final` usa ese helper en el intento 1.
+- Fallback de navegador: `wait_until="domcontentloaded"` en vez de
+  `networkidle` (evita timeouts por recursos lentos; igual espera 2 s
+  después de cargar el DOM).
+
+**Pruebas.** Nuevo `test_redirects.py` (5 pruebas: `Location` latin-1,
+`Location` UTF-8 leído como latin-1, redirect 307 con cookies/`Session`,
+`Location` relativo y que `resolver_link_final` use el redirect simple).
+`python -m unittest discover -s . -p "test_*.py"` da **20/20** y
+`py_compile` pasa.
+
+**Estado.** Validado en local; pendiente de confirmación para commit y push.
