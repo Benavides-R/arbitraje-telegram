@@ -12,7 +12,7 @@
     "captcha": 5880,
     "navegador_tras_captcha": 437,
     "asin": 887,
-    "api_creators": 15198,
+    "api_creators": 15218,
     "catalogo_exito": 10,
     "meli_vista_previa": 1
   },
@@ -21,12 +21,12 @@
     "intentos": 7873
   },
   "auto_publicadas": {
-    "DescuentosTech": 111,
+    "DescuentosTech": 112,
     "ofertu": 187,
     "Republicadescuentos": 57,
-    "ElPromoHunter": 690,
-    "ReviuDescuentos": 412,
-    "Clubgratis": 136
+    "ElPromoHunter": 700,
+    "ReviuDescuentos": 415,
+    "Clubgratis": 140
   },
   "descartes": {
     "aviso": 1
