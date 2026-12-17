@@ -439,3 +439,15 @@ HORAS_BLOQUEO_DUPLICADO = 24
 # expiraron, por ejemplo si el bot se atrasó y apenas ahora le toca revisar
 # mensajes de hace rato.
 MAX_ANTIGUEDAD_OFERTA_HORAS = 6
+
+# --- Consolidado interno para WhatsApp -------------------------------------
+# NO cambia nada de lo que ya se publica en Telegram, Facebook ni la web: es
+# solo una copia al chat privado del admin con las mejores ofertas del
+# periodo, en texto plano listo para copiar y pegar en el canal de WhatsApp.
+WHATSAPP_DIGEST_ACTIVO = True
+WHATSAPP_DIGEST_INTERVALO_MINUTOS = 60    # 60 = cada hora; 120 = cada 2 horas
+WHATSAPP_DIGEST_MAX_OFERTAS = 3           # cuántas van en cada mensaje
+WHATSAPP_DIGEST_MAX_ANTIGUEDAD_HORAS = 3  # una que no salió en su hora puede salir después hasta este límite
+WHATSAPP_DIGEST_HORA_INICIO = 6           # hora Colombia (0-23) desde la que se envían
+WHATSAPP_DIGEST_HORA_FIN = 23             # hora Colombia a la que se dejan de enviar
+WHATSAPP_DIGEST_INCLUIR_FOTO = True       # agrega la URL de la foto para descargarla si la quieres

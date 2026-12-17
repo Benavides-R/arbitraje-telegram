@@ -48,6 +48,7 @@ from procesar_oferta import (
     datos_producto_exito, HEADERS, _es_imagen_valida, tienda_de_url,
 )
 from publicar_facebook import publicar_facebook
+from digest_whatsapp import registrar_para_digest, enviar_digest_si_toca
 from oferta_radar import enviar_a_oferta_radar, reintentar_pendientes
 from badges import (
     BADGE_ENVIO_CASILLERO, BADGE_ENVIO_PRIME, BADGE_ENVIO_ELEGIBLE,
@@ -2371,17 +2372,27 @@ def publicar_oferta_completa(texto_nuevo, url_imagen=None, imagen_bytes=None, im
         # canal gratis por un VIP que no existe, se publica ya mismo. Aquí
         # el canal gratis SÍ confirma en el momento, así que cuenta.
         gratis_ok = publicar(CANAL_DESTINO_GRATIS, texto_nuevo, imagen_bytes)
-        return bool(gratis_ok or fb_ok)
+        publicada = bool(gratis_ok or fb_ok)
+    else:
+        pendientes_gratis = cargar_estado().get("pendientes_gratis", [])
+        pendientes_gratis.append({"texto": texto_nuevo, "hora": time.time()})
+        estado = cargar_estado()
+        estado["pendientes_gratis"] = pendientes_gratis
+        guardar_estado(estado)
 
-    pendientes_gratis = cargar_estado().get("pendientes_gratis", [])
-    pendientes_gratis.append({"texto": texto_nuevo, "hora": time.time()})
-    estado = cargar_estado()
-    estado["pendientes_gratis"] = pendientes_gratis
-    guardar_estado(estado)
+        # El canal gratis programado (15 min después) NO cuenta como
+        # confirmación: todavía no salió. Solo VIP o Facebook confirman aquí.
+        publicada = bool(vip_ok or fb_ok)
 
-    # El canal gratis programado (15 min después) NO cuenta como
-    # confirmación: todavía no salió. Solo VIP o Facebook confirman aquí.
-    return bool(vip_ok or fb_ok)
+    if publicada:
+        # Copia para el consolidado de WhatsApp. Solo lectura: si falla, la
+        # publicación normal ya salió y no se toca.
+        try:
+            registrar_para_digest(texto_nuevo, url_imagen=url_imagen)
+        except Exception as e:
+            print(f"[WARN] consolidado WhatsApp: no se pudo anotar la oferta: {e}")
+
+    return publicada
 
 
 def publicar_pendientes_gratis():
@@ -2989,6 +3000,13 @@ def main():
 
     # 3. Publica lo que ya cumplió el tiempo de espera para el canal gratis
     publicar_pendientes_gratis()
+
+    # 4. Consolidado interno para WhatsApp: solo copia al chat privado del
+    #    admin; no cambia lo que ya se publicó en Telegram/Facebook/web.
+    try:
+        enviar_digest_si_toca()
+    except Exception as e:
+        print(f"[WARN] consolidado WhatsApp: falló el envío: {e}")
 
     verificar_y_enviar_reporte(enviar_alerta)
     avisar_si_hubo_fallos()

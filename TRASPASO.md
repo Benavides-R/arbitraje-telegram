@@ -1307,3 +1307,40 @@ como UTF-8 al seguir redirects automáticamente.
 `py_compile` pasa.
 
 **Estado.** Validado en local; pendiente de confirmación para commit y push.
+
+## 13.15 Consolidado interno para WhatsApp (`digest_whatsapp.py`)
+
+**Pedido (17-dic-2026).** Telegram, Facebook y la web siguen publicando igual
+que siempre (no se baja el volumen). Además, el bot debe mandar al chat
+privado del admin las mejores ofertas (1, 2, 3 o las que sean) cada hora o
+cada 2 horas, ya en texto plano listo para copiar y pegar en el canal de
+WhatsApp.
+
+**Cambio.**
+- Nuevo `digest_whatsapp.py`:
+  - `registrar_para_digest(texto_nuevo, url_imagen)`: lee la oferta publicada
+    (título, precio, cupón, link, foto), calcula el % de descuento si hay
+    precio anterior (`original` o `antes`) y la guarda en
+    `data/digest_whatsapp.json` (pendientes, sin duplicar por link, caducan a
+    las 3 h).
+  - `enviar_digest_si_toca()`: si ya pasó el intervalo, hay pendientes y es
+    horario (6:00–23:00 Colombia), manda al `ADMIN_CHAT_ID` las mejores por
+    puntaje (descuento + 10 si es tecnología + 5 si trae cupón). Tope de
+    ofertas por mensaje configurable. Texto con `*negrita*` estilo WhatsApp.
+  - Cualquier fallo se avisa en el log y no afecta la publicación normal.
+- `revisar_canales.py`:
+  - `publicar_oferta_completa` anota la oferta (solo si salió de verdad) justo
+    antes de devolver; no cambia ninguna publicación.
+  - `main()` llama a `enviar_digest_si_toca()` después de
+    `publicar_pendientes_gratis()`.
+- `config.py`: `WHATSAPP_DIGEST_ACTIVO`, `WHATSAPP_DIGEST_INTERVALO_MINUTOS`
+  (60; 120 = cada 2 horas), `WHATSAPP_DIGEST_MAX_OFERTAS` (3),
+  `WHATSAPP_DIGEST_MAX_ANTIGUEDAD_HORAS` (3), `WHATSAPP_DIGEST_HORA_INICIO`
+  (6), `WHATSAPP_DIGEST_HORA_FIN` (23) y `WHATSAPP_DIGEST_INCLUIR_FOTO`.
+- `.github/workflows/revisar.yml`: agrega `data/digest_whatsapp.json` al
+  commit de estado (si no, se reenviarían las mismas ofertas cada corrida).
+
+**Pruebas.** Nuevo `test_digest_whatsapp.py` (11 pruebas: parseo, descuento
+con `original`/`antes`, moneda extranjera, top 3 por puntaje, intervalo,
+horario de silencio, duplicados, foto y caducidad). Total del repo: 21.
+Pendiente de confirmación para commit y push.
