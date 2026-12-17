@@ -1,24 +1,4 @@
 {
-  "ReviuDescuentos:117465": {
-    "texto": "📦 <b>Producto:</b> Tommy Hilfiger Vestido Midi Camisero Acampanado\n\n💸 Precio: ~$237.300 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FMS1D1RX?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
-    "url_imagen": "https://m.media-amazon.com/images/I/31WGfPHTS5L._SL500_.jpg",
-    "creado": 1797435328.4952662,
-    "texto_original": "🔥¡Oferta Imperdible!🔥📦AMAZON🛒  \n¡45% Off! ✅$64.97 ¡ENVÍO GRATIS 🇨🇴!\n\nTommy Hilfiger Vestido Midi Camisero Acampanado\n\nCompra aquí➡️: https://joylink.io/reviudescuentos/b2TDxjW\n\n#ad #Amazon #Ropa ​",
-    "asin": "B0FMS1D1RX",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 34577
-  },
-  "Clubgratis:64620": {
-    "texto": "📦 <b>Producto:</b> Creatina Platinum Muscletech 450g Sin Sabor\n\n💸 Precio: $87.840 COP\n⚡ Ver oferta: https://www.mercadolibre.com.co/creatina-platinum-muscletech-450g-sin-sabor/p/MCO69005589?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-    "url_imagen": "https://http2.mlstatic.com/D_NQ_NP_828257-MLA114861182529_072026-P.webp",
-    "creado": 1797435390.1875145,
-    "texto_original": "➡️  💰 87.840 descuento hora \n\nCreatina Platinum Muscletech 450g Sin Sabor\n\n    \nComprar en mercado libre https://meli.la/1wcCbGd\n\nAportes con @Aclubgrabot",
-    "asin": "MELI:MCO69005589",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 34578
-  },
   "ElPromoHunter:96707": {
     "texto": "📦 <b>Producto:</b> NORTIV 8 Botas de senderismo ligeras e impermeables para hombre.\n\n⭐️ Calificación: 4.4 (15.007)\n💸 Precio: ~$164.900 COP (antes $206.900 COP)\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DNZ7YQXR?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
     "url_imagen": "https://m.media-amazon.com/images/I/41bgxs6t94L._SL500_.jpg",
@@ -758,5 +738,25 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 34688
+  },
+  "DescuentosTech:56374": {
+    "texto": "📦 <b>Producto:</b> Calendario de Adviento Navidad 24 días, árbol musical de madera con música clásica, 36 ornamentos Papá Noel y muñecos de nieve, regalo para niños y adultos,\n\n💸 Precio: ~$47.400 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0DFW2LWG1?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #DecoracionHogar",
+    "url_imagen": "https://m.media-amazon.com/images/I/51z33E2LoyL._SL500_.jpg",
+    "creado": 1797523719.948673,
+    "texto_original": "#DecoracionHogar ✨Por solo✨ USD$13✅\n\nCalendario de Adviento Navidad 24 días, árbol musical de madera con música clásica, 36 ornamentos Papá Noel y muñecos de nieve, regalo para niños y adultos, Uspring verde\n\n👉 Ver oferta: https://joylink.io/splendid-musical-advent-calendar\n\n¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "B0DFW2LWG1",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34689
+  },
+  "DescuentosTech:56379": {
+    "texto": "📦 <b>Producto:</b> Set 6 adornos Nutcracker navideño 12cm madera, boca articulada, cinta dorada para colgar ENLAYER\n\n💸 Precio: ~$25.500 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0B7P4ZZ46?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #DecoracionHogar",
+    "url_imagen": "https://m.media-amazon.com/images/I/419LyiuL8jL._SL500_.jpg",
+    "creado": 1797523838.2525928,
+    "texto_original": "#DecoracionHogar ✨Por solo✨ USD$7✅\n\nSet 6 adornos Nutcracker navideño 12cm madera, boca articulada, cinta dorada para colgar ENLAYER\n\n👉 Ver oferta: https://joylink.io/key-christmas-nutcracker-ornaments\n\nGracias Valentina ¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "B0B7P4ZZ46",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34690
   }
 }
