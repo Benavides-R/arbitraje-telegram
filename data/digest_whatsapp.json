@@ -119,6 +119,156 @@
       "foto": "https://m.media-amazon.com/images/I/41bDl0i73vL._SL500_.jpg",
       "puntaje": 0,
       "ts": 1797540381.4358246
+    },
+    {
+      "titulo": "Mini proyector inteligente WiFi6 con Bluetooth y soporte 1080P",
+      "precio": "~$330.500 COP",
+      "descuento": null,
+      "cupon": "CASITA",
+      "link": "https://www.amazon.com/dp/B0HMGCL686?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51zaCxwx6sL._SL500_.jpg",
+      "puntaje": 15,
+      "ts": 1797541304.8458996
+    },
+    {
+      "titulo": "Televisor LG 55 (139 cm) QNED Mini LED IA 4K Smart TV.",
+      "precio": "$1.709.910 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/televisor-lg-55-pulgadas-qned-mini-led-ia-4k-smart-tv/up/MCOU5358218468?pdp_filters=item_id%3AMCO2247886203&matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_700049-MCO116949243994_092026-P.webp",
+      "puntaje": 10,
+      "ts": 1797541370.0633192
+    },
+    {
+      "titulo": "Power Bank Mini Ugreen 5000 mAh, con conector USB-C y potencia de 20 W, color gris.",
+      "precio": "$118.496 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/power-bank-mini-ugreen-5000-mah-conector-usb-c-20-w-color-gris/p/MCO42911370?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_690669-MLA99985737099_112025-P.webp",
+      "puntaje": 10,
+      "ts": 1797541436.403425
+    },
+    {
+      "titulo": "Estación de carga GaN de 165 W, cargador rápido de escritorio USB C de 6 puertos, naranja",
+      "precio": "~$50.800 COP",
+      "descuento": null,
+      "cupon": "BXSZ044K",
+      "link": "https://www.amazon.com/dp/B0H4LBSDQ1?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/414rymwpdEL._SL500_.jpg",
+      "puntaje": 15,
+      "ts": 1797541502.392823
+    },
+    {
+      "titulo": "BTFBM Conjunto casual de dos piezas para mujer",
+      "precio": "~$116.500 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0HK4JPJLJ?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31sfy4SrhgL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797541565.0088186
+    },
+    {
+      "titulo": "Reloj digital Casio F91W, resistente al agua, con luz LED y cronómetro de 1/100 seg.",
+      "precio": "~$79.600 COP (antes $108.800 COP)",
+      "descuento": 27,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B000GAWSDG?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31h6Y5uuSRL._SL500_.jpg",
+      "puntaje": 27,
+      "ts": 1797541627.39977
+    },
+    {
+      "titulo": "Reloj de cuarzo para hombre AX ARMANI EXCHANGE, de acero inoxidable.",
+      "precio": "~$468.200 COP (antes $780.500 COP)",
+      "descuento": 40,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B00BYIMWYE?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41zmUEmxBML._SL500_.jpg",
+      "puntaje": 40,
+      "ts": 1797541691.4275339
+    },
+    {
+      "titulo": "Ésika Perfume Dorsay Grand Hombre 90 ml",
+      "precio": "$35.793 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/esika-perfume-dorsay-grand-hombre-90ml/p/MCO58506417?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_821397-MLA93417415744_092025-P.webp",
+      "puntaje": 0,
+      "ts": 1797541753.3633454
+    },
+    {
+      "titulo": "Esterilla musical 3 en 1 para bebés.",
+      "precio": "~$78.400 COP (antes $87.100 COP)",
+      "descuento": 10,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0D46G8RKB?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51R1D39w6ML._SL500_.jpg",
+      "puntaje": 10,
+      "ts": 1797541818.7456796
+    },
+    {
+      "titulo": "Disco Sólido Interno Adata Legend 710 Aleg-710-512gcs 512gb",
+      "precio": "$216.700 COP",
+      "descuento": null,
+      "cupon": "SABANERO",
+      "link": "https://www.mercadolibre.com.co/disco-solido-interno-adata-legend-710-aleg-710-512gcs-512gb/p/MCO75636501?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_668595-MLA113633850128_072026-P.webp",
+      "puntaje": 5,
+      "ts": 1797541880.7114904
+    },
+    {
+      "titulo": "Mochila para niños, mochila para niños, bolsa escolar para adolescentes",
+      "precio": "~$63.500 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0F4K55P6P?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41J6WgjN8CL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797541944.6562421
+    },
+    {
+      "titulo": "YETI Rambler - Botella de viaje de 12 onzas, acero inoxidable, aislada al vacío con tapa a",
+      "precio": "~$61.000 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0H9ML1BGS?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/21-ArjJDqfL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797542006.2708268
+    },
+    {
+      "titulo": "Decoraciones de Cumpleaños Rojas y Rosas para Mujeres y Niñas",
+      "precio": "~$23.200 COP",
+      "descuento": null,
+      "cupon": "M4I9TMRR",
+      "link": "https://www.amazon.com/dp/B0HN4LHD23?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51P9JtmEvLL._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797542071.1506977
+    },
+    {
+      "titulo": "Aretes de aro chapados en oro de 14 quilates, regalo para mujeres",
+      "precio": "~$25.400 COP",
+      "descuento": null,
+      "cupon": "TPFKJ6HM",
+      "link": "https://www.amazon.com/dp/B0GF7VWT5N?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/4119LnLM11L._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797542133.9224868
+    },
+    {
+      "titulo": "Pistola de silicona SEESII 181 con barril grueso antiderrames, juego 16 herramientas remoción azul",
+      "precio": "~$51.000 COP",
+      "descuento": null,
+      "cupon": "3WY6HCP8",
+      "link": "https://www.amazon.com/dp/B0HGFMMR6W?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41SdSvc4uqL._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797542197.8823047
     }
   ],
   "ultimo_envio": 1797540382.3625505
