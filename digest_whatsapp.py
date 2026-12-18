@@ -6,13 +6,16 @@ Qué hace (y qué NO hace):
 - Cada oferta que se publica con éxito se anota aquí (título, precio, cupón,
   link y foto).
 - Cada `WHATSAPP_DIGEST_INTERVALO_MINUTOS` (60 = cada hora) el bot manda al
-  chat privado del admin las mejores ofertas acumuladas, ya en texto plano
-  listo para copiar y pegar en el canal de WhatsApp.
+  chat privado del admin: primero el encabezado "🟢 Ofertas para WhatsApp" y
+  luego cada oferta como foto real con su texto completo de caption (título,
+  precio, cupón y link) listo para copiar y pegar en el canal de WhatsApp.
+  Si la foto no se puede descargar/enviar, o el texto no cabe en el caption
+  de 1024 caracteres, la oferta igual llega completa como texto.
 - Si algo falla en este módulo, se avisa en el log y la publicación normal
   sigue su curso: nunca tumba la corrida.
 
-El texto del mensaje usa `*negrita*` estilo WhatsApp, así que al pegarlo en
-el canal se ve formateado sin tocar nada.
+El texto de cada oferta usa `*negrita*` estilo WhatsApp, así que al pegarlo
+en el canal se ve formateado sin tocar nada.
 """
 
 import html
@@ -39,6 +42,8 @@ from config import (
 
 RUTA_ESTADO = Path(__file__).parent / "data" / "digest_whatsapp.json"
 BOGOTA = timezone(timedelta(hours=-5))
+CAPTION_MAX_CHARS = 1024
+_TIMEOUT_FOTO = 10
 
 _RE_TITULO = re.compile(r"📦\s*<b>Producto:</b>\s*(.+)")
 _RE_PRECIO = re.compile(r"💸\s*Precio:\s*([^\n]+)")
@@ -193,32 +198,106 @@ def _enviar_telegram(mensaje):
         return False
 
 
-def formatear_digest(ofertas, hora_local):
-    """Mensaje en texto plano listo para copiar y pegar en WhatsApp."""
-    encabezado = f"🟢 Ofertas para WhatsApp · {hora_local} ({len(ofertas)})"
-    lineas = [encabezado]
-    for i, o in enumerate(ofertas, 1):
-        detalle = o.get("precio") or ""
-        extras = []
-        if o.get("descuento"):
-            extras.append(f"{o['descuento']}% DTO.")
-        if extras:
-            detalle = f"{detalle} · {' · '.join(extras)}" if detalle else " · ".join(extras)
-        lineas.append("")
-        lineas.append(f"*{i}. {o['titulo']}*")
-        if detalle:
-            lineas.append(detalle)
-        if o.get("cupon"):
-            lineas.append(f"🏷️ Cupón: {o['cupon']}")
-        lineas.append(f"👉 {o['link']}")
-        if WHATSAPP_DIGEST_INCLUIR_FOTO and o.get("foto"):
-            lineas.append(f"📷 {o['foto']}")
+def _enviar_foto_telegram(imagen_bytes, caption):
+    """Manda una foto real al privado del admin con caption (texto plano
+    estilo WhatsApp, sin parse_mode, para que se copie tal cual)."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not token:
+        print("[WARN] consolidado WhatsApp: falta TELEGRAM_BOT_TOKEN, no se envía la foto")
+        return False
+    if not imagen_bytes:
+        return False
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendPhoto",
+            data={"chat_id": ADMIN_CHAT_ID, "caption": caption},
+            files={"photo": ("oferta.jpg", imagen_bytes, "image/jpeg")},
+            timeout=20,
+        )
+        return bool(resp.ok and resp.json().get("ok", False))
+    except Exception as e:
+        print(f"[WARN] consolidado WhatsApp: no se pudo enviar la foto al admin: {e}")
+        return False
+
+
+def _descargar_foto(url):
+    """Descarga la foto de la oferta. None si falla (se cae a texto)."""
+    if not url:
+        return None
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=_TIMEOUT_FOTO,
+        )
+        if resp.ok and resp.content:
+            return resp.content
+    except Exception as e:
+        print(f"[WARN] consolidado WhatsApp: no se pudo descargar la foto: {e}")
+    return None
+
+
+def formatear_encabezado(cantidad, hora_local):
+    return f"🟢 Ofertas para WhatsApp · {hora_local} ({cantidad})"
+
+
+def formatear_oferta(oferta, indice):
+    """Texto completo de una oferta en formato WhatsApp (*negrita*)."""
+    lineas = [f"*{indice}. {oferta['titulo']}*"]
+    detalle = oferta.get("precio") or ""
+    extras = []
+    if oferta.get("descuento"):
+        extras.append(f"{oferta['descuento']}% DTO.")
+    if extras:
+        detalle = f"{detalle} · {' · '.join(extras)}" if detalle else " · ".join(extras)
+    if detalle:
+        lineas.append(detalle)
+    if oferta.get("cupon"):
+        lineas.append(f"🏷️ Cupón: {oferta['cupon']}")
+    lineas.append(f"👉 {oferta['link']}")
     return "\n".join(lineas)
 
 
-def enviar_digest_si_toca(ahora=None, enviar=None):
+def formatear_digest(ofertas, hora_local):
+    """Mensaje completo en texto plano (encabezado + ofertas). Se mantiene
+    para usos/pruebas que arman todo junto; el envío real manda cada oferta
+    por separado con su foto."""
+    lineas = [formatear_encabezado(len(ofertas), hora_local)]
+    for i, o in enumerate(ofertas, 1):
+        lineas.append("")
+        lineas.append(formatear_oferta(o, i))
+    return "\n".join(lineas)
+
+
+def _caption_corto(oferta, indice):
+    texto = f"*{indice}. {oferta['titulo']}*"
+    if len(texto) > CAPTION_MAX_CHARS:
+        texto = texto[: CAPTION_MAX_CHARS - 1] + "…"
+    return texto
+
+
+def _enviar_oferta(oferta, indice, enviar, enviar_foto, descargar_foto):
+    """Manda UNA oferta: foto real + caption con el texto completo; si el
+    texto excede el caption de Telegram (1024) manda el resto como texto
+    aparte. Si la foto falla, cae a texto completo por sendMessage."""
+    texto = formatear_oferta(oferta, indice)
+    if WHATSAPP_DIGEST_INCLUIR_FOTO and oferta.get("foto"):
+        imagen = descargar_foto(oferta["foto"])
+        if imagen:
+            excede = len(texto) > CAPTION_MAX_CHARS
+            caption = _caption_corto(oferta, indice) if excede else texto
+            if enviar_foto(imagen, caption):
+                if not excede:
+                    return True
+                return bool(enviar(texto))
+    return bool(enviar(texto))
+
+
+def enviar_digest_si_toca(
+    ahora=None, enviar=None, enviar_foto=None, descargar_foto=None
+):
     """Manda el consolidado si ya pasó el intervalo, hay ofertas pendientes y
-    estamos en horario. Devuelve True solo si se envió."""
+    estamos en horario. Devuelve True solo si se envió todo."""
     if not WHATSAPP_DIGEST_ACTIVO:
         return False
 
@@ -243,15 +322,38 @@ def enviar_digest_si_toca(ahora=None, enviar=None):
 
     ordenadas = sorted(pendientes, key=lambda p: p.get("puntaje", 0), reverse=True)
     elegidas = ordenadas[:WHATSAPP_DIGEST_MAX_OFERTAS]
-    mensaje = formatear_digest(elegidas, momento.strftime("%H:%M"))
 
     remitente = enviar or _enviar_telegram
-    if not remitente(mensaje):
+    remitente_foto = enviar_foto or _enviar_foto_telegram
+    bajada_foto = descargar_foto or _descargar_foto
+
+    encabezado = formatear_encabezado(len(elegidas), momento.strftime("%H:%M"))
+    if not remitente(encabezado):
         _guardar_estado(estado)
         return False
 
-    links_enviados = {o["link"] for o in elegidas}
-    estado["pendientes"] = [p for p in pendientes if p.get("link") not in links_enviados]
+    links_enviados = set()
+    todos_ok = True
+    for indice, oferta in enumerate(elegidas, 1):
+        try:
+            ok = _enviar_oferta(
+                oferta, indice, remitente, remitente_foto, bajada_foto
+            )
+        except Exception as e:
+            print(f"[WARN] consolidado WhatsApp: falló una oferta: {e}")
+            ok = False
+        if ok:
+            links_enviados.add(oferta["link"])
+        else:
+            todos_ok = False
+
+    if not links_enviados:
+        _guardar_estado(estado)
+        return False
+
+    estado["pendientes"] = [
+        p for p in pendientes if p.get("link") not in links_enviados
+    ]
     estado["ultimo_envio"] = ahora
     _guardar_estado(estado)
-    return True
+    return todos_ok

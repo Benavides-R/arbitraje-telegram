@@ -1343,4 +1343,31 @@ WhatsApp.
 **Pruebas.** Nuevo `test_digest_whatsapp.py` (11 pruebas: parseo, descuento
 con `original`/`antes`, moneda extranjera, top 3 por puntaje, intervalo,
 horario de silencio, duplicados, foto y caducidad). Total del repo: 21.
-Pendiente de confirmación para commit y push.
+
+## 13.16 Consolidado de WhatsApp con foto real y oferta completa (17-dic-2026)
+
+**Pedido.** Que el mensaje del consolidado se llame "Ofertas para WhatsApp" y
+llegue con las ofertas completas y con foto, listas para copiar y pegar en el
+canal de WhatsApp; si la foto falla, que igual llegue el texto completo.
+
+**Cambio (solo `digest_whatsapp.py` y su prueba; nada más del bot se tocó).**
+- `enviar_digest_si_toca()` mantiene las mismas reglas (cada 60 min, horario
+  6:00–23:00 Colombia, tope 3, caducidad 3 h, sin repetir link, fallos no
+  tumban la corrida) pero ahora manda:
+  1. Encabezado `🟢 Ofertas para WhatsApp · HH:MM (N)` por `sendMessage`.
+  2. Una oferta por mensaje con **foto real** (`sendPhoto`, descargando la foto
+     de la oferta) y en el caption el texto completo en formato WhatsApp:
+     título en `*negrita*`, precio y `% DTO.` si hay precio original, línea
+     `🏷️ Cupón: ...` solo si tiene cupón, y `👉 link`.
+- Si la foto no se descarga o `sendPhoto` falla, la oferta llega completa como
+  texto por `sendMessage`. Si el texto supera el caption de 1024 caracteres,
+  la foto va con caption corto (el título) y el texto completo va aparte.
+- Se conserva `formatear_digest()` por compatibilidad; `formatear_oferta()` y
+  `formatear_encabezado()` arman el texto por oferta.
+- Si una oferta falla, las demás sí se envían y solo se descuentan de
+  pendientes las que salieron de verdad.
+
+**Pruebas.** `test_digest_whatsapp.py` pasa a 19 pruebas (parseo, envío con
+foto y caption completo, respaldo por fallo de foto o de envío, corte de 1024
+con texto aparte, `sendPhoto` contra el endpoint correcto, sin token, y las
+anteriores de tope/intervalo/horario/duplicados/caducidad). Validado 19/19.

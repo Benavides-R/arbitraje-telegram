@@ -4,12 +4,13 @@ Se ejecutan con:
     python -m unittest test_digest_whatsapp.py
 """
 
+import json
 import os
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 for _var in (
     "TELEGRAM_API_ID",
@@ -79,20 +80,49 @@ class EnvioTest(unittest.TestCase):
         self._patch = patch.object(dw, "RUTA_ESTADO", Path(self._tmp.name) / "digest.json")
         self._patch.start()
         self.enviados = []
+        self.fotos = []
+        self.descargas = []
+        self.foto_disponible = True
+        self.foto_ok = True
+        self.fallar_texto_con = None
 
     def tearDown(self):
         self._patch.stop()
         self._tmp.cleanup()
 
     def _enviar(self, mensaje):
+        if self.fallar_texto_con and self.fallar_texto_con in mensaje:
+            return False
         self.enviados.append(mensaje)
         return True
 
-    def _registrar(self, titulo, descuento_pct, link, ahora, cupon=None):
+    def _enviar_foto(self, imagen_bytes, caption):
+        if not self.foto_ok:
+            return False
+        self.fotos.append((imagen_bytes, caption))
+        return True
+
+    def _descargar(self, url):
+        self.descargas.append(url)
+        return b"bytes-de-foto" if self.foto_disponible else None
+
+    def _enviar_digest(self, ahora):
+        return dw.enviar_digest_si_toca(
+            ahora=ahora,
+            enviar=self._enviar,
+            enviar_foto=self._enviar_foto,
+            descargar_foto=self._descargar,
+        )
+
+    def _registrar(self, titulo, descuento_pct, link, ahora, cupon=None, foto=None):
         # Precio actual 100.000 y "original" según el porcentaje pedido.
         original = int(100000 / (1 - descuento_pct / 100)) if descuento_pct else None
         precio = "$100.000 COP" + (f" (original ${original:,} COP)".replace(",", ".") if original else "")
-        dw.registrar_para_digest(_texto(titulo, precio, link, cupon=cupon), ahora=ahora)
+        dw.registrar_para_digest(
+            _texto(titulo, precio, link, cupon=cupon),
+            url_imagen=foto,
+            ahora=ahora,
+        )
 
     def test_envia_solo_las_tres_mejores(self):
         ahora = _ts_utc(2026, 12, 17, 17, 0)  # 12:00 en Colombia
@@ -101,60 +131,178 @@ class EnvioTest(unittest.TestCase):
         self._registrar("Oferta 30", 30, "https://x.co/3", ahora)
         self._registrar("Oferta 10", 10, "https://x.co/4", ahora)
 
-        self.assertTrue(dw.enviar_digest_si_toca(ahora=ahora, enviar=self._enviar))
-        self.assertEqual(len(self.enviados), 1)
-        mensaje = self.enviados[0]
-        self.assertIn("Oferta 50", mensaje)
-        self.assertIn("Oferta 30", mensaje)
-        self.assertIn("Oferta 20", mensaje)
-        self.assertNotIn("Oferta 10", mensaje)
-        self.assertIn("*1. Oferta 50*", mensaje)
-        self.assertIn("50% DTO.", mensaje)
+        self.assertTrue(self._enviar_digest(ahora))
+        # Encabezado + 3 ofertas (sin foto configurada van como texto).
+        self.assertEqual(len(self.enviados), 4)
+        self.assertEqual(self.enviados[0], "🟢 Ofertas para WhatsApp · 12:00 (3)")
+        unido = "\n".join(self.enviados[1:])
+        self.assertIn("Oferta 50", unido)
+        self.assertIn("Oferta 30", unido)
+        self.assertIn("Oferta 20", unido)
+        self.assertNotIn("Oferta 10", unido)
+        self.assertIn("*1. Oferta 50*", self.enviados[1])
+        self.assertIn("50% DTO.", self.enviados[1])
 
     def test_respeta_el_intervalo_y_luego_envia_el_resto(self):
         t0 = _ts_utc(2026, 12, 17, 17, 0)
         for i in range(5):
             self._registrar(f"Oferta {i}", 10 + i, f"https://x.co/{i}", t0)
 
-        self.assertTrue(dw.enviar_digest_si_toca(ahora=t0, enviar=self._enviar))
+        self.assertTrue(self._enviar_digest(t0))
         # 30 minutos después no toca todavía
-        self.assertFalse(dw.enviar_digest_si_toca(ahora=t0 + 30 * 60, enviar=self._enviar))
+        self.assertFalse(self._enviar_digest(t0 + 30 * 60))
         # 61 minutos después sí, con las dos que quedaron
-        self.assertTrue(dw.enviar_digest_si_toca(ahora=t0 + 61 * 60, enviar=self._enviar))
-        self.assertEqual(len(self.enviados), 2)
-        self.assertIn("(2)", self.enviados[1])
-        self.assertIn("Oferta 1", self.enviados[1])
-        self.assertIn("Oferta 0", self.enviados[1])
+        self.assertTrue(self._enviar_digest(t0 + 61 * 60))
+        self.assertEqual(self.enviados[0], "🟢 Ofertas para WhatsApp · 12:00 (3)")
+        self.assertEqual(self.enviados[4], "🟢 Ofertas para WhatsApp · 13:01 (2)")
+        self.assertIn("Oferta 1", self.enviados[5])
+        self.assertIn("Oferta 0", self.enviados[6])
 
     def test_no_envia_de_madrugada(self):
         madrugada = _ts_utc(2026, 12, 17, 8, 0)  # 03:00 en Colombia
         self._registrar("Oferta", 30, "https://x.co/1", madrugada)
-        self.assertFalse(dw.enviar_digest_si_toca(ahora=madrugada, enviar=self._enviar))
+        self.assertFalse(self._enviar_digest(madrugada))
+        self.assertEqual(self.enviados, [])
 
     def test_no_repite_el_mismo_link(self):
         ahora = _ts_utc(2026, 12, 17, 17, 0)
         self._registrar("Oferta", 30, "https://x.co/1", ahora)
         self._registrar("Oferta", 30, "https://x.co/1", ahora)
-        dw.enviar_digest_si_toca(ahora=ahora, enviar=self._enviar)
-        self.assertEqual(self.enviados[0].count("https://x.co/1"), 1)
+        self._enviar_digest(ahora)
+        unido = "\n".join(self.enviados)
+        self.assertEqual(unido.count("https://x.co/1"), 1)
 
-    def test_incluye_foto_si_esta_configurada(self):
+    def test_envia_foto_real_con_texto_completo_de_caption(self):
         ahora = _ts_utc(2026, 12, 17, 17, 0)
-        dw.registrar_para_digest(
-            _texto("Oferta", "$10.000 COP", "https://x.co/1"),
-            url_imagen="https://img.example/foto.jpg",
-            ahora=ahora,
+        self._registrar(
+            "Audífonos Bluetooth Xiaomi",
+            50,
+            "https://www.amazon.com/dp/B0X?tag=benatechs00-20",
+            ahora,
+            cupon="XIAOMI15",
+            foto="https://m.media-amazon.com/images/I/foto.jpg",
         )
         with patch.object(dw, "WHATSAPP_DIGEST_INCLUIR_FOTO", True):
-            dw.enviar_digest_si_toca(ahora=ahora, enviar=self._enviar)
-        self.assertIn("📷 https://img.example/foto.jpg", self.enviados[0])
+            self.assertTrue(self._enviar_digest(ahora))
+        self.assertEqual(len(self.fotos), 1)
+        imagen, caption = self.fotos[0]
+        self.assertEqual(imagen, b"bytes-de-foto")
+        self.assertEqual(self.descargas, ["https://m.media-amazon.com/images/I/foto.jpg"])
+        self.assertIn("*1. Audífonos Bluetooth Xiaomi*", caption)
+        self.assertIn("$100.000 COP (original $200.000 COP) · 50% DTO.", caption)
+        self.assertIn("🏷️ Cupón: XIAOMI15", caption)
+        self.assertIn("👉 https://www.amazon.com/dp/B0X?tag=benatechs00-20", caption)
+        # Con la foto entregada no se repite la oferta como texto aparte.
+        self.assertEqual(self.enviados, ["🟢 Ofertas para WhatsApp · 12:00 (1)"])
+
+    def test_si_falla_descarga_de_foto_igual_llega_texto_completo(self):
+        ahora = _ts_utc(2026, 12, 17, 17, 0)
+        self.foto_disponible = False
+        self._registrar(
+            "Oferta con cupón",
+            30,
+            "https://x.co/1",
+            ahora,
+            cupon="CODIGO10",
+            foto="https://img.example/foto.jpg",
+        )
+        with patch.object(dw, "WHATSAPP_DIGEST_INCLUIR_FOTO", True):
+            self.assertTrue(self._enviar_digest(ahora))
+        self.assertEqual(self.fotos, [])
+        texto = self.enviados[1]
+        self.assertIn("*1. Oferta con cupón*", texto)
+        self.assertIn("🏷️ Cupón: CODIGO10", texto)
+        self.assertIn("👉 https://x.co/1", texto)
+
+    def test_si_falla_envio_de_foto_igual_llega_texto_completo(self):
+        ahora = _ts_utc(2026, 12, 17, 17, 0)
+        self.foto_ok = False
+        self._registrar(
+            "Oferta",
+            20,
+            "https://x.co/1",
+            ahora,
+            foto="https://img.example/foto.jpg",
+        )
+        with patch.object(dw, "WHATSAPP_DIGEST_INCLUIR_FOTO", True):
+            self.assertTrue(self._enviar_digest(ahora))
+        self.assertEqual(len(self.enviados), 2)
+        self.assertIn("*1. Oferta*", self.enviados[1])
+        self.assertIn("👉 https://x.co/1", self.enviados[1])
+
+    def test_sin_foto_configurada_manda_texto(self):
+        ahora = _ts_utc(2026, 12, 17, 17, 0)
+        self._registrar("Oferta", 20, "https://x.co/1", ahora, foto="https://img.example/foto.jpg")
+        with patch.object(dw, "WHATSAPP_DIGEST_INCLUIR_FOTO", False):
+            self.assertTrue(self._enviar_digest(ahora))
+        self.assertEqual(self.fotos, [])
+        self.assertEqual(self.descargas, [])
+        self.assertIn("👉 https://x.co/1", self.enviados[1])
+
+    def test_caption_largo_manda_texto_completo_aparte(self):
+        ahora = _ts_utc(2026, 12, 17, 17, 0)
+        titulo_largo = "Oferta enorme " + ("detalle " * 160)
+        self._registrar(
+            titulo_largo.strip(),
+            30,
+            "https://x.co/1",
+            ahora,
+            cupon="CUPONLARGO",
+            foto="https://img.example/foto.jpg",
+        )
+        with patch.object(dw, "WHATSAPP_DIGEST_INCLUIR_FOTO", True):
+            self.assertTrue(self._enviar_digest(ahora))
+        self.assertEqual(len(self.fotos), 1)
+        _, caption = self.fotos[0]
+        self.assertLessEqual(len(caption), 1024)
+        self.assertTrue(caption.startswith("*1. Oferta enorme"))
+        self.assertEqual(len(self.enviados), 2)
+        texto_aparte = self.enviados[1]
+        self.assertGreater(len(texto_aparte), 1024)
+        self.assertIn("CUPONLARGO", texto_aparte)
+        self.assertIn("👉 https://x.co/1", texto_aparte)
+
+    def test_fallo_en_una_oferta_conserva_esa_pendiente(self):
+        ahora = _ts_utc(2026, 12, 17, 17, 0)
+        self._registrar("Oferta Buena", 10, "https://x.co/buena", ahora)
+        self._registrar("Oferta Mala", 40, "https://x.co/mala", ahora)
+        self.fallar_texto_con = "Oferta Mala"
+        self.assertFalse(self._enviar_digest(ahora))
+        estado = json.loads(dw.RUTA_ESTADO.read_text(encoding="utf-8"))
+        self.assertEqual([p["link"] for p in estado["pendientes"]], ["https://x.co/mala"])
+        self.assertIn("Oferta Buena", "\n".join(self.enviados))
 
     def test_caduca_lo_viejo(self):
         t0 = _ts_utc(2026, 12, 17, 17, 0)
         self._registrar("Vieja", 50, "https://x.co/vieja", t0)
         # 5 horas después ya superó la antigüedad máxima (3 h)
-        self.assertFalse(dw.enviar_digest_si_toca(ahora=t0 + 5 * 3600, enviar=self._enviar))
+        self.assertFalse(self._enviar_digest(t0 + 5 * 3600))
         self.assertEqual(self.enviados, [])
+
+
+class TelegramRealTest(unittest.TestCase):
+    def test_send_photo_usa_endpoint_y_caption(self):
+        resp = MagicMock()
+        resp.ok = True
+        resp.json.return_value = {"ok": True}
+        with patch.object(dw.requests, "post", return_value=resp) as post:
+            with patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "tok"}):
+                ok = dw._enviar_foto_telegram(b"img", "caption de prueba")
+        self.assertTrue(ok)
+        args, kwargs = post.call_args
+        self.assertIn("/bot" + "tok" + "/sendPhoto", args[0])
+        self.assertEqual(kwargs["data"]["chat_id"], dw.ADMIN_CHAT_ID)
+        self.assertEqual(kwargs["data"]["caption"], "caption de prueba")
+        self.assertIn("photo", kwargs["files"])
+
+    def test_sin_token_no_envia(self):
+        with patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": ""}):
+            self.assertFalse(dw._enviar_foto_telegram(b"img", "x"))
+            self.assertFalse(dw._enviar_telegram("x"))
+
+    def test_descargar_foto_falla_devuelve_none(self):
+        with patch.object(dw.requests, "get", side_effect=RuntimeError("sin red")):
+            self.assertIsNone(dw._descargar_foto("https://img.example/foto.jpg"))
 
 
 if __name__ == "__main__":
