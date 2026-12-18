@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "payload": {
+      "externalId": "B0H7M26Z21",
+      "product": "Taburete plegable portátil de 16 pulgadas",
+      "rating": null,
+      "reviews": null,
+      "price": 49000,
+      "currency": "COP",
+      "affiliateUrl": "https://www.amazon.com/dp/B0H7M26Z21?tag=benatechs00-20",
+      "amazonUrl": "https://www.amazon.com/dp/B0H7M26Z21",
+      "imageUrl": "https://m.media-amazon.com/images/I/41+LGDjGq+L._SL500_.jpg",
+      "category": "Tecnologia",
+      "coupon": "KUYJ278J",
+      "shipping": "elegible",
+      "isPrime": false,
+      "tienda": "amazon",
+      "source": "github",
+      "approved": true
+    },
+    "intentos": 1,
+    "guardado": 1797609999.9223669
+  }
+]
