@@ -349,16 +349,6 @@
     "auto_bloqueada": true,
     "message_id": 34738
   },
-  "ElPromoHunter:97238": {
-    "texto": "📦 <b>Producto:</b> Parches de péptido de colágeno para el cuidado de la piel debajo de los ojos.\n\n⭐️ Calificación: 4.3 (56)\n💸 Precio: ~$43.600 COP (antes $87.100 COP)\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: Seleccionable 40% + <code>UBSLXSTE</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0HKFM9CFJ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #alimentos",
-    "url_imagen": "https://m.media-amazon.com/images/I/41zT4wlByeL._SL500_.jpg",
-    "creado": 1797543714.7941957,
-    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Parches de péptido de colágeno para el cuidado de la piel debajo de los ojos.\n\n⭐️ Calificación: 4.3 (56)\n💸 Precio: $41.972 COP (original $83.979 COP)\n🏷️ Cupón: Seleccionable 40% + UBSLXSTE\n🔗 Ir a Amazon: https://link.amazon/B003fn9gh\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #alimentos",
-    "asin": "B0HKFM9CFJ",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 34739
-  },
   "ReviuDescuentos:118008": {
     "texto": "📦 <b>Producto:</b> Lifewit - Contenedores plegables para almacenamiento de ropa\n\n💸 Precio: ~$58.300 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B09ZV2TX28?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
     "url_imagen": "https://m.media-amazon.com/images/I/410WGAHNxfL._SL500_.jpg",
@@ -778,5 +768,35 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 34792
+  },
+  "ElPromoHunter:97625": {
+    "texto": "📦 <b>Producto:</b> STANLEY Quencher H2.0 Flow State - Vaso de 30 oz (887 ml), color Spring Green.\n\n⭐️ Calificación: 4.7 (209.859)\n💸 Precio: ~$71.800 COP (antes $143.600 COP)\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0G78CCFP1?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/311MTDmx0HL._SL500_.jpg",
+    "creado": 1797566695.5234165,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: STANLEY Quencher H2.0 Flow State - Vaso de 30 oz (887 ml), color Spring Green.\n\n⭐️ Calificación: 4.7 (209.859)\n💸 Precio: $69.234 COP (original $138.468 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B07FRazte\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
+    "asin": "B0G78CCFP1",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34793
+  },
+  "Clubgratis:64796": {
+    "texto": "📦 <b>Producto:</b> Vaso de baño de plástico para cepillo de dientes, 13 fl oz\n\n💸 Precio: ~$2.900 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0HN6L1F22?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Home #Baño",
+    "url_imagen": "https://m.media-amazon.com/images/I/315P7Yx5phL._SL500_.jpg",
+    "creado": 1797567075.165017,
+    "texto_original": "➡️  💰0.79\n\nVaso de baño de plástico para cepillo de dientes, 13 fl oz\n\n#Home #Baño #Organización\n#ad\n\n\n Comprar en Amazon https://joylink.io/clubgratis/easy-clean-toothbrush-holder\n\nAportes con @Aclubgrabot",
+    "asin": "B0HN6L1F22",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34794
+  },
+  "DescuentosTech:56465": {
+    "texto": "📦 <b>Producto:</b> Bolsa de hombro Calvin Klein Lucy, tres compartimentos, cuatro bolsillos, correa crossbody extraíble, marrón\n\n💸 Precio: ~$179.300 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B097YW18C3?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+    "url_imagen": "https://m.media-amazon.com/images/I/41sjanCF4pL._SL500_.jpg",
+    "creado": 1797567076.5929174,
+    "texto_original": "#Bolso ✨Por solo✨ USD$50✅\n\nBolsa de hombro Calvin Klein Lucy, tres compartimentos, cuatro bolsillos, correa crossbody extraíble, marrón\n\n👉 Ver oferta: https://joylink.io/practical-removable-crossbody-shoulder-handbag\n\n¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "B097YW18C3",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34795
   }
 }
