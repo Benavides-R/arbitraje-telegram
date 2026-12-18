@@ -1,36 +1,6 @@
 {
   "pendientes": [
     {
-      "titulo": "Mini proyector inteligente nativo 1080P con WiFi y Bluetooth.",
-      "precio": "~$215.400 COP (antes $466.700 COP)",
-      "descuento": 54,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0HFW17ZPY?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/81FfwZVWxXL._AC_SX425_.jpg",
-      "puntaje": 64,
-      "ts": 1797568286.97812
-    },
-    {
-      "titulo": "Invincible VS, juego de lucha 3v3 brutal con personajes del universo Invincible, PlayStation 5 exclusiva Amazon",
-      "precio": "~$68.200 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0G3RWJSP4?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51f96CUHRtL._SL500_.jpg",
-      "puntaje": 10,
-      "ts": 1797568346.904433
-    },
-    {
-      "titulo": "Dove Oil Body Wash for Women, 14.2 oz, ultra hidratante con glicerina, aroma almendra",
-      "precio": "~$39.500 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0F4QKFM51?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31I4QiwBPOL._SL500_.jpg",
-      "puntaje": 0,
-      "ts": 1797568408.8151853
-    },
-    {
       "titulo": "Aire Acondicionado Hisense Amatista Inverter 12.000 Btu Color Blanco",
       "precio": "$1.079.900 COP",
       "descuento": null,
