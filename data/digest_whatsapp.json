@@ -1,35 +1,4 @@
 {
-  "pendientes": [
-    {
-      "titulo": "Gel de baño nutritivo multi-aceites para hombre y mujer, espino amarillo, rosa mosqueta, jojoba y coco, BIGBIO amarillo",
-      "precio": "~$28.700 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0HF156LGX?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41VcT9MsQML._SL500_.jpg",
-      "puntaje": 0,
-      "ts": 1797575439.5461328
-    },
-    {
-      "titulo": "Reloj Invicta Speedway hombre 42mm acero inoxidable dorado esfera verde movimiento cuarzo",
-      "precio": "~$107.600 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0CK2NH23T?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41pQSxBMLsL._SL500_.jpg",
-      "puntaje": 0,
-      "ts": 1797575503.200353
-    },
-    {
-      "titulo": "Spray facial clarificante Neutrogena Evenly Clear con ácido hipocloroso 118ml, purifica piel acneica",
-      "precio": "~$32.300 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0G1VGRHXH?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31hqhscvyzL._SL500_.jpg",
-      "puntaje": 0,
-      "ts": 1797575573.6159854
-    }
-  ],
+  "pendientes": [],
   "ultimo_envio": 1797562010.4664319
 }
