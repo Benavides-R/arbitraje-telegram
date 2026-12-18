@@ -1,4 +1,89 @@
 {
-  "pendientes": [],
+  "pendientes": [
+    {
+      "titulo": "Tommy Hilfiger Paquete de 6 calcetines deportivos acolchados",
+      "precio": "~$43.100 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0GT2B8FPH?smid=A17INTH98RYPM8&tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41UF5BGlubL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Tommy Hilfiger Paquete de 6 calcetines deportivos acolchados\n\n💸 Precio: ~$43.100 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GT2B8FPH?smid=A17INTH98RYPM8&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$43.100 COP",
+      "tienda": "amazon.",
+      "ts": 1797606076.770099
+    },
+    {
+      "titulo": "Columbia Camisa de pesca PFG Bahama II de manga corta",
+      "precio": "~$95.000 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0FB2S19ML?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/414gRwLIaZL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Columbia Camisa de pesca PFG Bahama II de manga corta\n\n💸 Precio: ~$95.000 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FB2S19ML?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+      "con_logo": true,
+      "precio_badge": "$95.000 COP",
+      "tienda": "amazon.",
+      "ts": 1797606139.6112201
+    },
+    {
+      "titulo": "Bulova Reloj de hombre de 3 manecillas con calendario y fecha",
+      "precio": "~$593.000 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B004TB226Q?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41xiDAMnueL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Bulova Reloj de hombre de 3 manecillas con calendario y fecha\n\n💸 Precio: ~$593.000 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B004TB226Q?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+      "con_logo": true,
+      "precio_badge": "$593.000 COP",
+      "tienda": "amazon.",
+      "ts": 1797606201.4575229
+    },
+    {
+      "titulo": "Zapatos minimalistas con puntera ancha para hombre",
+      "precio": "~$60.200 COP",
+      "descuento": null,
+      "cupon": "1H1UXJVM",
+      "link": "https://www.amazon.com/dp/B0GH28Q9QP?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41pyoAETyOL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: Zapatos minimalistas con puntera ancha para hombre\n\n💸 Precio: ~$60.200 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: 1H1UXJVM\n⚡ Ver oferta: https://www.amazon.com/dp/B0GH28Q9QP?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+      "con_logo": true,
+      "precio_badge": "$60.200 COP",
+      "tienda": "amazon.",
+      "ts": 1797606269.089937
+    },
+    {
+      "titulo": "Purificador de aire para mascotas AromaRoom con True HEPA, para olores",
+      "precio": "~$72.600 COP",
+      "descuento": null,
+      "cupon": "L116SZAI",
+      "link": "https://www.amazon.com/dp/B0G6JZLCY1?smid=A2E88Z6K5I20D&tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41u9DajMuBL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: Purificador de aire para mascotas AromaRoom con True HEPA, para olores\n\n💸 Precio: ~$72.600 COP\n🚚 ¡Envío GRATIS!\n🏷️ Cupón: L116SZAI\n⚡ Ver oferta: https://www.amazon.com/dp/B0G6JZLCY1?smid=A2E88Z6K5I20D&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "con_logo": true,
+      "precio_badge": "$72.600 COP",
+      "tienda": "amazon.",
+      "ts": 1797606331.1637712
+    },
+    {
+      "titulo": "Chaqueta de franela para mujer, camisa de manga larga con botones",
+      "precio": "~$50.800 COP",
+      "descuento": null,
+      "cupon": "N4AUT9D8",
+      "link": "https://www.amazon.com/dp/B0D4LW8V62?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51v22ObqYXL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: Chaqueta de franela para mujer, camisa de manga larga con botones\n\n💸 Precio: ~$50.800 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: N4AUT9D8\n⚡ Ver oferta: https://www.amazon.com/dp/B0D4LW8V62?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+      "con_logo": true,
+      "precio_badge": "$50.800 COP",
+      "tienda": "amazon.",
+      "ts": 1797606395.9680974
+    }
+  ],
   "ultimo_envio": 1797604334.9634686
 }

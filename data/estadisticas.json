@@ -9,12 +9,12 @@
   "imagenes_origen": {
     "fallo": 1077,
     "navegador": 677,
-    "html": 2750,
+    "html": 2751,
     "captcha": 5880,
     "navegador_tras_captcha": 449,
     "asin": 887,
-    "api_creators": 15806,
-    "catalogo_exito": 10,
+    "api_creators": 15813,
+    "catalogo_exito": 11,
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
@@ -23,7 +23,7 @@
   },
   "auto_publicadas": {
     "DescuentosTech": 172,
-    "ofertu": 288,
+    "ofertu": 294,
     "Republicadescuentos": 86,
     "ElPromoHunter": 938,
     "ReviuDescuentos": 531,
