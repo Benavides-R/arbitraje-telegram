@@ -2328,6 +2328,7 @@ def publicar_oferta_completa(texto_nuevo, url_imagen=None, imagen_bytes=None, im
     if url_imagen is None and imagen_original_bytes:
         url_imagen = subir_a_supabase(imagen_original_bytes)
 
+    logo_aplicado = False
     if imagen_bytes is None and url_imagen:
         m = re.search(r"💸 Precio: ([^\n🔻(]+)", texto_nuevo)
         precio_para_badge = m.group(1).strip().lstrip("~").strip() if m else None
@@ -2336,6 +2337,7 @@ def publicar_oferta_completa(texto_nuevo, url_imagen=None, imagen_bytes=None, im
             # tienda se puede sacar de ahí aunque quien llame no la pase.
             dominio = tienda_de_url(texto_nuevo)
         imagen_bytes = preparar_imagen_con_logo(url_imagen, precio_texto=precio_para_badge, tienda=dominio)
+        logo_aplicado = True
 
     # Precio de lista ("tachado") para Oferta Radar, si el canal lo trajo.
     # Se calcula aquí y se reusa en los dos envíos posibles (bridge y normal).
@@ -2388,7 +2390,12 @@ def publicar_oferta_completa(texto_nuevo, url_imagen=None, imagen_bytes=None, im
         # Copia para el consolidado de WhatsApp. Solo lectura: si falla, la
         # publicación normal ya salió y no se toca.
         try:
-            registrar_para_digest(texto_nuevo, url_imagen=url_imagen)
+            registrar_para_digest(
+                texto_nuevo,
+                url_imagen=url_imagen,
+                con_logo=logo_aplicado,
+                tienda=dominio,
+            )
         except Exception as e:
             print(f"[WARN] consolidado WhatsApp: no se pudo anotar la oferta: {e}")
 

@@ -4,18 +4,16 @@ Qué hace (y qué NO hace):
 - NO cambia ni retrasa nada de lo que el bot ya publica en Telegram, Facebook
   o la web. Es solo una copia de lectura.
 - Cada oferta que se publica con éxito se anota aquí (título, precio, cupón,
-  link y foto).
+  link, foto y el texto completo tal cual salió en Telegram).
 - Cada `WHATSAPP_DIGEST_INTERVALO_MINUTOS` (60 = cada hora) el bot manda al
   chat privado del admin: primero el encabezado "🟢 Ofertas para WhatsApp" y
-  luego cada oferta como foto real con su texto completo de caption (título,
-  precio, cupón y link) listo para copiar y pegar en el canal de WhatsApp.
+  luego cada oferta con la misma foto de marca que se publicó en Telegram y
+  Facebook (con logo/precio) y el texto completo de la publicación listo para
+  copiar y pegar en el canal de WhatsApp, sin editar nada.
   Si la foto no se puede descargar/enviar, o el texto no cabe en el caption
   de 1024 caracteres, la oferta igual llega completa como texto.
 - Si algo falla en este módulo, se avisa en el log y la publicación normal
   sigue su curso: nunca tumba la corrida.
-
-El texto de cada oferta usa `*negrita*` estilo WhatsApp, así que al pegarlo
-en el canal se ve formateado sin tocar nada.
 """
 
 import html
@@ -47,6 +45,7 @@ _TIMEOUT_FOTO = 10
 
 _RE_TITULO = re.compile(r"📦\s*<b>Producto:</b>\s*(.+)")
 _RE_PRECIO = re.compile(r"💸\s*Precio:\s*([^\n]+)")
+_RE_PRECIO_BADGE = re.compile(r"💸 Precio: ([^\n🔻(]+)")
 _RE_CUPON = re.compile(r"🏷️\s*Cupón:\s*([^\n]+)")
 _RE_LINK = re.compile(r"⚡\s*Ver oferta:\s*(\S+)")
 _RE_NUMERO = re.compile(r"\$\s*([\d.]+)")
@@ -56,6 +55,19 @@ _RE_ORIGINAL = re.compile(r"(?:original|antes)\s*\$?\s*([\d.]+)", re.IGNORECASE)
 def _limpiar_html(texto):
     texto = re.sub(r"<[^>]+>", "", texto)
     return html.unescape(texto).strip()
+
+
+def _html_a_texto_plano(texto_html):
+    """Pasa el HTML de Telegram a texto plano listo para copiar/pegar en
+    WhatsApp. Los <a href> quedan como "texto: URL" para no perder el link;
+    el resto de etiquetas se quitan y los emojis se conservan."""
+    texto = re.sub(
+        r'<a\s+href="([^"]+)">(.*?)</a>',
+        lambda m: f"{m.group(2)}: {m.group(1)}",
+        texto_html,
+    )
+    texto = re.sub(r"<[^>]+>", "", texto)
+    return html.unescape(texto)
 
 
 def _a_entero(texto_numero):
@@ -83,7 +95,7 @@ def _descuento_porcentaje(linea_precio):
     return round((1 - actual / original) * 100)
 
 
-def parsear_oferta(texto_nuevo, url_imagen=None):
+def parsear_oferta(texto_nuevo, url_imagen=None, con_logo=False, tienda=None):
     """Saca de `texto_nuevo` (el mensaje HTML de Telegram) lo que hace falta
     para el consolidado. Devuelve None si no encuentra título o link."""
     if not texto_nuevo:
@@ -101,6 +113,14 @@ def parsear_oferta(texto_nuevo, url_imagen=None):
     m_precio = _RE_PRECIO.search(texto_nuevo)
     if m_precio:
         precio = _limpiar_html(m_precio.group(1))
+
+    # Mismo texto de precio que usa el badge de la foto publicada.
+    m_precio_badge = _RE_PRECIO_BADGE.search(texto_nuevo)
+    precio_badge = (
+        m_precio_badge.group(1).strip().lstrip("~").strip()
+        if m_precio_badge
+        else None
+    )
 
     cupon = ""
     m_cupon = _RE_CUPON.search(texto_nuevo)
@@ -124,6 +144,13 @@ def parsear_oferta(texto_nuevo, url_imagen=None):
         "link": link,
         "foto": url_imagen or "",
         "puntaje": puntaje,
+        # Texto completo tal cual se publicó (sin HTML), listo para copiar y
+        # pegar en WhatsApp sin perder líneas, emojis ni enlaces.
+        "texto": _html_a_texto_plano(texto_nuevo).strip(),
+        # Datos para reconstruir la foto de marca (con logo/precio) al enviar.
+        "con_logo": bool(con_logo),
+        "precio_badge": precio_badge,
+        "tienda": tienda,
     }
 
 
@@ -147,11 +174,11 @@ def _guardar_estado(estado):
     )
 
 
-def registrar_para_digest(texto_nuevo, url_imagen=None, ahora=None):
+def registrar_para_digest(texto_nuevo, url_imagen=None, ahora=None, con_logo=False, tienda=None):
     """Anota una oferta publicada para el próximo consolidado. No lanza."""
     if not WHATSAPP_DIGEST_ACTIVO:
         return
-    oferta = parsear_oferta(texto_nuevo, url_imagen=url_imagen)
+    oferta = parsear_oferta(texto_nuevo, url_imagen=url_imagen, con_logo=con_logo, tienda=tienda)
     if not oferta:
         return
 
@@ -220,11 +247,22 @@ def _enviar_foto_telegram(imagen_bytes, caption):
         return False
 
 
-def _descargar_foto(url):
-    """Descarga la foto de la oferta. None si falla (se cae a texto)."""
+def _descargar_foto(url, oferta=None):
+    """Obtiene la foto que se va a mandar al admin. Si la oferta se publicó
+    con la foto de marca (logo/precio), la reconstruye igual que en
+    Telegram/Facebook; si no, descarga la foto tal cual. None si falla (se
+    cae a texto)."""
     if not url:
         return None
     try:
+        if oferta and oferta.get("con_logo"):
+            # Import perezoso para no crear ciclo con revisar_canales.
+            from procesar_oferta import preparar_imagen_con_logo
+            return preparar_imagen_con_logo(
+                url,
+                precio_texto=oferta.get("precio_badge"),
+                tienda=oferta.get("tienda"),
+            )
         resp = requests.get(
             url,
             headers={"User-Agent": "Mozilla/5.0"},
@@ -242,7 +280,11 @@ def formatear_encabezado(cantidad, hora_local):
 
 
 def formatear_oferta(oferta, indice):
-    """Texto completo de una oferta en formato WhatsApp (*negrita*)."""
+    """Texto completo de una oferta listo para copiar/pegar en WhatsApp.
+    Usa el texto original de la publicación (formato Telegram); las ofertas
+    viejas guardadas sin texto caen al resumen anterior."""
+    if oferta.get("texto"):
+        return oferta["texto"]
     lineas = [f"*{indice}. {oferta['titulo']}*"]
     detalle = oferta.get("precio") or ""
     extras = []
@@ -270,19 +312,20 @@ def formatear_digest(ofertas, hora_local):
 
 
 def _caption_corto(oferta, indice):
-    texto = f"*{indice}. {oferta['titulo']}*"
+    texto = oferta.get("texto") or f"{indice}. {oferta['titulo']}"
     if len(texto) > CAPTION_MAX_CHARS:
         texto = texto[: CAPTION_MAX_CHARS - 1] + "…"
     return texto
 
 
 def _enviar_oferta(oferta, indice, enviar, enviar_foto, descargar_foto):
-    """Manda UNA oferta: foto real + caption con el texto completo; si el
-    texto excede el caption de Telegram (1024) manda el resto como texto
-    aparte. Si la foto falla, cae a texto completo por sendMessage."""
+    """Manda UNA oferta: foto de marca (la misma de Telegram/Facebook) con
+    el texto completo de caption; si el texto excede el caption de Telegram
+    (1024), manda el texto completo aparte. Si la foto falla, cae a texto
+    completo por sendMessage."""
     texto = formatear_oferta(oferta, indice)
     if WHATSAPP_DIGEST_INCLUIR_FOTO and oferta.get("foto"):
-        imagen = descargar_foto(oferta["foto"])
+        imagen = descargar_foto(oferta["foto"], oferta)
         if imagen:
             excede = len(texto) > CAPTION_MAX_CHARS
             caption = _caption_corto(oferta, indice) if excede else texto

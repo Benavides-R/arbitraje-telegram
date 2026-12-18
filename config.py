@@ -450,4 +450,4 @@ WHATSAPP_DIGEST_MAX_OFERTAS = 3           # cuántas van en cada mensaje
 WHATSAPP_DIGEST_MAX_ANTIGUEDAD_HORAS = 3  # una que no salió en su hora puede salir después hasta este límite
 WHATSAPP_DIGEST_HORA_INICIO = 6           # hora Colombia (0-23) desde la que se envían
 WHATSAPP_DIGEST_HORA_FIN = 23             # hora Colombia a la que se dejan de enviar
-WHATSAPP_DIGEST_INCLUIR_FOTO = True       # agrega la URL de la foto para descargarla si la quieres
+WHATSAPP_DIGEST_INCLUIR_FOTO = True       # manda la foto de marca (con logo) + texto completo

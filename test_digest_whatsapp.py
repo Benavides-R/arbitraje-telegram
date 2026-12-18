@@ -57,6 +57,49 @@ class ParseoTest(unittest.TestCase):
         self.assertEqual(oferta["foto"], "https://m.media-amazon.com/images/I/foto.jpg")
         # 40 de descuento + 10 por tecnología + 5 por cupón
         self.assertEqual(oferta["puntaje"], 55)
+        # Texto completo, sin HTML, tal cual se copia y pega en WhatsApp.
+        self.assertEqual(
+            oferta["texto"],
+            "📦 Producto: Audífonos Bluetooth Xiaomi\n\n"
+            "💸 Precio: $89.900 COP (original $149.900 COP)\n"
+            "🏷️ Cupón: XIAOMI15\n"
+            "⚡ Ver oferta: https://www.amazon.com/dp/B0X?tag=benatechs00-20\n\n"
+            "⚠️ La oferta puede expirar en cualquier momento.\n"
+            "#ad #Tecnologia",
+        )
+
+    def test_guarda_texto_completo_datos_foto_marca_y_enlace_cupon(self):
+        texto = (
+            "📦 <b>Producto:</b> Telescopio Jvcla para niños\n\n"
+            "⭐️ Calificación: 4.5 (60)\n"
+            "💸 Precio: ~$64.600 COP (antes $179.500 COP)\n"
+            "🅿️ Solo con Prime\n"
+            "🏷️ Cupón: <code>FXEM5R94</code>\n"
+            "🎟️ <a href=\"https://x.co/cupon?tag=benatechs00-20\">Activa tu cupón aquí</a>\n"
+            "⚡ Ver oferta: https://www.amazon.com/dp/B0HF3RZZD6?tag=benatechs00-20\n\n"
+            "🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): "
+            "https://www.amazon.com/prime?tag=benatechs00-20\n\n"
+            "⚠️ La oferta puede expirar en cualquier momento.\n"
+            "#ad #Juguetes #Niños"
+        )
+        oferta = dw.parsear_oferta(
+            texto,
+            url_imagen="https://m.media-amazon.com/images/I/foto.jpg",
+            con_logo=True,
+            tienda="amazon.",
+        )
+        self.assertEqual(oferta["texto"], dw._html_a_texto_plano(texto))
+        self.assertIn("📦 Producto: Telescopio Jvcla para niños", oferta["texto"])
+        self.assertIn("⭐️ Calificación: 4.5 (60)", oferta["texto"])
+        self.assertIn("🎁 Prueba gratis de Prime", oferta["texto"])
+        self.assertIn("#ad #Juguetes #Niños", oferta["texto"])
+        self.assertIn(
+            "🎟️ Activa tu cupón aquí: https://x.co/cupon?tag=benatechs00-20",
+            oferta["texto"],
+        )
+        self.assertEqual(oferta["precio_badge"], "$64.600 COP")
+        self.assertTrue(oferta["con_logo"])
+        self.assertEqual(oferta["tienda"], "amazon.")
 
     def test_sin_original_no_inventa_descuento(self):
         oferta = dw.parsear_oferta(_texto("Camisa deportiva", "$59.900 COP", "https://x.co/1"))
@@ -82,6 +125,7 @@ class EnvioTest(unittest.TestCase):
         self.enviados = []
         self.fotos = []
         self.descargas = []
+        self.ofertas_descargadas = []
         self.foto_disponible = True
         self.foto_ok = True
         self.fallar_texto_con = None
@@ -102,8 +146,9 @@ class EnvioTest(unittest.TestCase):
         self.fotos.append((imagen_bytes, caption))
         return True
 
-    def _descargar(self, url):
+    def _descargar(self, url, oferta=None):
         self.descargas.append(url)
+        self.ofertas_descargadas.append(oferta)
         return b"bytes-de-foto" if self.foto_disponible else None
 
     def _enviar_digest(self, ahora):
@@ -114,14 +159,19 @@ class EnvioTest(unittest.TestCase):
             descargar_foto=self._descargar,
         )
 
-    def _registrar(self, titulo, descuento_pct, link, ahora, cupon=None, foto=None):
+    def _registrar(self, titulo, descuento_pct, link, ahora, cupon=None, foto=None,
+                   con_logo=False, tienda=None):
         # Precio actual 100.000 y "original" según el porcentaje pedido.
         original = int(100000 / (1 - descuento_pct / 100)) if descuento_pct else None
-        precio = "$100.000 COP" + (f" (original ${original:,} COP)".replace(",", ".") if original else "")
+        precio = "$100.000 COP" + (
+            f" (original ${original:,.0f} COP)".replace(",", ".") if original else ""
+        )
         dw.registrar_para_digest(
             _texto(titulo, precio, link, cupon=cupon),
             url_imagen=foto,
             ahora=ahora,
+            con_logo=con_logo,
+            tienda=tienda,
         )
 
     def test_envia_solo_las_tres_mejores(self):
@@ -136,12 +186,11 @@ class EnvioTest(unittest.TestCase):
         self.assertEqual(len(self.enviados), 4)
         self.assertEqual(self.enviados[0], "🟢 Ofertas para WhatsApp · 12:00 (3)")
         unido = "\n".join(self.enviados[1:])
-        self.assertIn("Oferta 50", unido)
-        self.assertIn("Oferta 30", unido)
-        self.assertIn("Oferta 20", unido)
+        self.assertIn("📦 Producto: Oferta 50", self.enviados[1])
+        self.assertIn("📦 Producto: Oferta 30", self.enviados[2])
+        self.assertIn("📦 Producto: Oferta 20", self.enviados[3])
         self.assertNotIn("Oferta 10", unido)
-        self.assertIn("*1. Oferta 50*", self.enviados[1])
-        self.assertIn("50% DTO.", self.enviados[1])
+        self.assertIn("⚡ Ver oferta: https://x.co/2", self.enviados[1])
 
     def test_respeta_el_intervalo_y_luego_envia_el_resto(self):
         t0 = _ts_utc(2026, 12, 17, 17, 0)
@@ -181,6 +230,8 @@ class EnvioTest(unittest.TestCase):
             ahora,
             cupon="XIAOMI15",
             foto="https://m.media-amazon.com/images/I/foto.jpg",
+            con_logo=True,
+            tienda="amazon.",
         )
         with patch.object(dw, "WHATSAPP_DIGEST_INCLUIR_FOTO", True):
             self.assertTrue(self._enviar_digest(ahora))
@@ -188,10 +239,17 @@ class EnvioTest(unittest.TestCase):
         imagen, caption = self.fotos[0]
         self.assertEqual(imagen, b"bytes-de-foto")
         self.assertEqual(self.descargas, ["https://m.media-amazon.com/images/I/foto.jpg"])
-        self.assertIn("*1. Audífonos Bluetooth Xiaomi*", caption)
-        self.assertIn("$100.000 COP (original $200.000 COP) · 50% DTO.", caption)
+        # La foto se pide con los datos para reconstruir la de marca.
+        self.assertTrue(self.ofertas_descargadas[0]["con_logo"])
+        self.assertEqual(self.ofertas_descargadas[0]["tienda"], "amazon.")
+        self.assertEqual(self.ofertas_descargadas[0]["precio_badge"], "$100.000 COP")
+        # El caption es el texto completo original, sin numeración ni resumen.
+        self.assertTrue(caption.startswith("📦 Producto: Audífonos Bluetooth Xiaomi"))
+        self.assertIn("💸 Precio: $100.000 COP (original $200.000 COP)", caption)
         self.assertIn("🏷️ Cupón: XIAOMI15", caption)
-        self.assertIn("👉 https://www.amazon.com/dp/B0X?tag=benatechs00-20", caption)
+        self.assertIn("⚡ Ver oferta: https://www.amazon.com/dp/B0X?tag=benatechs00-20", caption)
+        self.assertIn("⚠️ La oferta puede expirar en cualquier momento.", caption)
+        self.assertIn("#ad #Tecnologia", caption)
         # Con la foto entregada no se repite la oferta como texto aparte.
         self.assertEqual(self.enviados, ["🟢 Ofertas para WhatsApp · 12:00 (1)"])
 
@@ -210,9 +268,9 @@ class EnvioTest(unittest.TestCase):
             self.assertTrue(self._enviar_digest(ahora))
         self.assertEqual(self.fotos, [])
         texto = self.enviados[1]
-        self.assertIn("*1. Oferta con cupón*", texto)
+        self.assertTrue(texto.startswith("📦 Producto: Oferta con cupón"))
         self.assertIn("🏷️ Cupón: CODIGO10", texto)
-        self.assertIn("👉 https://x.co/1", texto)
+        self.assertIn("⚡ Ver oferta: https://x.co/1", texto)
 
     def test_si_falla_envio_de_foto_igual_llega_texto_completo(self):
         ahora = _ts_utc(2026, 12, 17, 17, 0)
@@ -227,8 +285,8 @@ class EnvioTest(unittest.TestCase):
         with patch.object(dw, "WHATSAPP_DIGEST_INCLUIR_FOTO", True):
             self.assertTrue(self._enviar_digest(ahora))
         self.assertEqual(len(self.enviados), 2)
-        self.assertIn("*1. Oferta*", self.enviados[1])
-        self.assertIn("👉 https://x.co/1", self.enviados[1])
+        self.assertTrue(self.enviados[1].startswith("📦 Producto: Oferta"))
+        self.assertIn("⚡ Ver oferta: https://x.co/1", self.enviados[1])
 
     def test_sin_foto_configurada_manda_texto(self):
         ahora = _ts_utc(2026, 12, 17, 17, 0)
@@ -237,7 +295,7 @@ class EnvioTest(unittest.TestCase):
             self.assertTrue(self._enviar_digest(ahora))
         self.assertEqual(self.fotos, [])
         self.assertEqual(self.descargas, [])
-        self.assertIn("👉 https://x.co/1", self.enviados[1])
+        self.assertIn("⚡ Ver oferta: https://x.co/1", self.enviados[1])
 
     def test_caption_largo_manda_texto_completo_aparte(self):
         ahora = _ts_utc(2026, 12, 17, 17, 0)
@@ -255,12 +313,12 @@ class EnvioTest(unittest.TestCase):
         self.assertEqual(len(self.fotos), 1)
         _, caption = self.fotos[0]
         self.assertLessEqual(len(caption), 1024)
-        self.assertTrue(caption.startswith("*1. Oferta enorme"))
+        self.assertTrue(caption.startswith("📦 Producto: Oferta enorme"))
         self.assertEqual(len(self.enviados), 2)
         texto_aparte = self.enviados[1]
         self.assertGreater(len(texto_aparte), 1024)
         self.assertIn("CUPONLARGO", texto_aparte)
-        self.assertIn("👉 https://x.co/1", texto_aparte)
+        self.assertIn("⚡ Ver oferta: https://x.co/1", texto_aparte)
 
     def test_fallo_en_una_oferta_conserva_esa_pendiente(self):
         ahora = _ts_utc(2026, 12, 17, 17, 0)
@@ -303,6 +361,37 @@ class TelegramRealTest(unittest.TestCase):
     def test_descargar_foto_falla_devuelve_none(self):
         with patch.object(dw.requests, "get", side_effect=RuntimeError("sin red")):
             self.assertIsNone(dw._descargar_foto("https://img.example/foto.jpg"))
+
+    def test_descarga_foto_con_logo_reconstruye_la_de_marca(self):
+        oferta = {
+            "con_logo": True,
+            "precio_badge": "$64.600 COP",
+            "tienda": "amazon.",
+        }
+        with patch(
+            "procesar_oferta.preparar_imagen_con_logo", return_value=b"logo"
+        ) as prep:
+            resultado = dw._descargar_foto(
+                "https://img.example/foto.jpg", oferta
+            )
+        self.assertEqual(resultado, b"logo")
+        prep.assert_called_once_with(
+            "https://img.example/foto.jpg",
+            precio_texto="$64.600 COP",
+            tienda="amazon.",
+        )
+
+    def test_descarga_foto_sin_logo_usa_la_url_tal_cual(self):
+        resp = MagicMock()
+        resp.ok = True
+        resp.content = b"foto-limpia"
+        oferta = {"con_logo": False}
+        with patch.object(dw.requests, "get", return_value=resp) as get:
+            resultado = dw._descargar_foto(
+                "https://img.example/foto.jpg", oferta
+            )
+        self.assertEqual(resultado, b"foto-limpia")
+        self.assertEqual(get.call_args.args[0], "https://img.example/foto.jpg")
 
 
 if __name__ == "__main__":

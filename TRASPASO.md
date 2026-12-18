@@ -1371,3 +1371,33 @@ canal de WhatsApp; si la foto falla, que igual llegue el texto completo.
 foto y caption completo, respaldo por fallo de foto o de envío, corte de 1024
 con texto aparte, `sendPhoto` contra el endpoint correcto, sin token, y las
 anteriores de tope/intervalo/horario/duplicados/caducidad). Validado 19/19.
+
+## 13.17 Consolidado WhatsApp con texto exacto y foto de marca (18-dic-2026)
+
+**Pedido.** Que al admin le llegue el texto completo tal cual se publicó en
+Telegram (emojis, calificación, Prime, cupón, Ver oferta, prueba de Prime,
+aviso y hashtags) listo para copiar y pegar en WhatsApp, y la misma foto que
+sale en Telegram/Facebook (con logo y badge de precio), no la foto limpia.
+
+**Cambio.**
+- `digest_whatsapp.py`:
+  - `parsear_oferta()` guarda `texto` plano con `_html_a_texto_plano()` (los
+    `<a href>` quedan como `texto: URL`), más `precio_badge`, `tienda` y
+    `con_logo`.
+  - `formatear_oferta()` devuelve ese texto original (si una oferta vieja del
+    estado no lo trae, cae al resumen anterior). El caption de la foto es el
+    texto completo; si supera 1024 caracteres, la foto va con el texto
+    recortado y el texto completo se manda aparte.
+  - `_descargar_foto(url, oferta)`: si `con_logo` es verdadero reconstruye la
+    foto de marca con `preparar_imagen_con_logo(url, precio_texto, tienda)`
+    (la misma que se publica); si no, descarga la imagen tal cual.
+- `revisar_canales.py`: `publicar_oferta_completa()` marca `logo_aplicado`
+  cuando prepara la imagen automática y pasa `con_logo=logo_aplicado` y
+  `tienda=dominio` a `registrar_para_digest()`.
+- Sin cambios en frecuencia: sigue cada 60 min (6:00–23:00 Colombia), tope 3
+  ofertas por envío, caducidad 3 h y sin repetir link.
+
+**Pruebas.** `test_digest_whatsapp.py` pasa a 22 pruebas (texto completo con
+emojis y enlaces, datos de foto de marca, caption sin numeración, respaldo por
+fallo de foto/envío, corte de 1024, reconstrucción con logo, descarga limpia,
+y las anteriores).
