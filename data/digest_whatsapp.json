@@ -1,16 +1,6 @@
 {
   "pendientes": [
     {
-      "titulo": "Mochila Fyvola para laptop de 15.6 (39.6 cm), color negro, tipo daypack.",
-      "precio": "~$66.400 COP (antes $132.800 COP)",
-      "descuento": 50,
-      "cupon": "E8YX4EJM",
-      "link": "https://www.amazon.com/dp/B0H1B82SFC?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31olz7xSiiL._SL500_.jpg",
-      "puntaje": 65,
-      "ts": 1797554017.6714969
-    },
-    {
       "titulo": "Convertidor de voltaje de 220 V a 110 V, 250 W.",
       "precio": "~$69.100 COP (antes $143.600 COP)",
       "descuento": 52,
@@ -69,16 +59,6 @@
       "foto": "https://m.media-amazon.com/images/I/41quKALYYAL._SL500_.jpg",
       "puntaje": 49,
       "ts": 1797551358.8673468
-    },
-    {
-      "titulo": "Reloj de vestir cronógrafo AX Armani Exchange para hombre con correa de acero inoxidable, silicona o cuero.",
-      "precio": "~$471.900 COP (antes $871.300 COP)",
-      "descuento": 46,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B013WFOSCK?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/419u7zuLxUL._SL500_.jpg",
-      "puntaje": 46,
-      "ts": 1797546063.760771
     },
     {
       "titulo": "G4Free Flurrylux pantalones de chándal para hombre, de algodón, con forro polar y cordón.",
@@ -181,6 +161,26 @@
       "ts": 1797551103.1285715
     },
     {
+      "titulo": "Camiones de bomberos de juguete para niños pequeños (1-3 años).",
+      "precio": "~$71.800 COP (antes $107.700 COP)",
+      "descuento": 33,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0F87BBW3M?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51V83GhJLXL._SL500_.jpg",
+      "puntaje": 33,
+      "ts": 1797556700.2319772
+    },
+    {
+      "titulo": "Juguetes de dinosaurio 19 en 1 para niños de 3 a 5 años, camiones.",
+      "precio": "~$98.000 COP (antes $141.600 COP)",
+      "descuento": 31,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0H4QNZ3GR?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51tJ33J9W+L._SL500_.jpg",
+      "puntaje": 31,
+      "ts": 1797556574.0573874
+    },
+    {
       "titulo": "Reloj AX Armani Exchange para hombre con pantalla analógica y correa de acero inoxidable o cuero.",
       "precio": "~$535.700 COP (antes $762.400 COP)",
       "descuento": 30,
@@ -199,6 +199,16 @@
       "foto": "https://m.media-amazon.com/images/I/412BRjZfk9L._SL500_.jpg",
       "puntaje": 30,
       "ts": 1797554773.3882375
+    },
+    {
+      "titulo": "Juguetes sensoriales de dentición para bebés, mordedores Montessori para bebés de 0 a 12 meses.",
+      "precio": "~$28.700 COP (antes $35.900 COP)",
+      "descuento": 20,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0CQKZ14BG?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41SGnRyvnwL._SL500_.jpg",
+      "puntaje": 30,
+      "ts": 1797555881.2185073
     },
     {
       "titulo": "COSRX Snail Mucin - Juego de refuerzo de péptidos al 96%",
@@ -231,16 +241,6 @@
       "ts": 1797552934.9710789
     },
     {
-      "titulo": "Magneverse juego de 10 figuras de acción magnéticas.",
-      "precio": "~$65.300 COP (antes $83.500 COP)",
-      "descuento": 22,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0H3VXJZSC?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51j9WOQy2uL._SL500_.jpg",
-      "puntaje": 22,
-      "ts": 1797545935.6064684
-    },
-    {
       "titulo": "Razer BlackShark V2 X Auriculares para juegos con sonido envolvente espacial.",
       "precio": "~$125.700 COP (antes $143.600 COP)",
       "descuento": 12,
@@ -271,6 +271,16 @@
       "ts": 1797549036.6234567
     },
     {
+      "titulo": "LANEIGE Bespoke Lip Sleeping Mask, tratamiento hidratante para labios secos.",
+      "precio": "~$80.500 COP (antes $100.600 COP)",
+      "descuento": 20,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0HB13144T?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31LlSpM33TL._SL500_.jpg",
+      "puntaje": 20,
+      "ts": 1797556824.9124339
+    },
+    {
       "titulo": "Camisetas sin mangas de entrenamiento para hombre, ajuste holgado, lavado ácido.",
       "precio": "~$91.000 COP (antes $109.400 COP)",
       "descuento": 17,
@@ -299,36 +309,6 @@
       "foto": "https://m.media-amazon.com/images/I/31npzR7qnXL._SL500_.jpg",
       "puntaje": 16,
       "ts": 1797552871.6408958
-    },
-    {
-      "titulo": "KHQ Proyector Mini 1080P para Cine en Casa",
-      "precio": "~$145.600 COP",
-      "descuento": null,
-      "cupon": "23GNW3L9 + CASITA",
-      "link": "https://www.amazon.com/dp/B0HPLTZ7T5?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31fwfukDmXL._SL500_.jpg",
-      "puntaje": 15,
-      "ts": 1797544981.1444113
-    },
-    {
-      "titulo": "EPOMAKER Aula Hero 68 HE Teclado magnético para gaming, 8 kHz",
-      "precio": "~$137.600 COP",
-      "descuento": null,
-      "cupon": "UZVU4TOU",
-      "link": "https://www.amazon.com/dp/B0F214M2GP?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31KS7DlWB1L._SL500_.jpg",
-      "puntaje": 15,
-      "ts": 1797545169.5822463
-    },
-    {
-      "titulo": "Cerradura inteligente SawHero con reconocimiento de huella digital, WiFi incorporado, desbloqueo sin llave, negra",
-      "precio": "~$102.000 COP",
-      "descuento": null,
-      "cupon": "Q0Y53OBN",
-      "link": "https://www.amazon.com/dp/B0HFJVF4QT?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/411K-uXnwoL._SL500_.jpg",
-      "puntaje": 15,
-      "ts": 1797545233.291655
     },
     {
       "titulo": "Monitor Gamer Xiaomi 24 Pulgadas Full Hd 144hz A24i 2026 Negro",
@@ -389,46 +369,6 @@
       "foto": "https://m.media-amazon.com/images/I/41N4n0nar+L._SL500_.jpg",
       "puntaje": 15,
       "ts": 1797552166.3870947
-    },
-    {
-      "titulo": "Bulova Reloj de pulsera de cuarzo para hombre con 3 manecillas.",
-      "precio": "~$581.400 COP (antes $679.100 COP)",
-      "descuento": 14,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B00176N11G?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41FczLEb1UL._SL500_.jpg",
-      "puntaje": 14,
-      "ts": 1797545999.2093077
-    },
-    {
-      "titulo": "Monitor LG Gamer UltraGear 27 (68.58 cm) OLED QHD, 240Hz, 0.03ms de tiempo de respuesta.",
-      "precio": "$2.054.356 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.mercadolibre.com.co/monitor-lg-gamer-ultragear-27-oled-qhd-con-240hz-y-003ms/p/MCO60832552?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_850698-MLA117869493878_102026-P.webp",
-      "puntaje": 10,
-      "ts": 1797545042.9588315
-    },
-    {
-      "titulo": "Ugreen Convertidor Hub de 4 Puertos USB 3.0 para carga.",
-      "precio": "$59.031 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.mercadolibre.com.co/ugreen-convertidor-hub-de-4-puertos-usb-30-carga-usb/p/MCO24830005?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_901806-MLA99975295511_112025-P.webp",
-      "puntaje": 10,
-      "ts": 1797545107.4569805
-    },
-    {
-      "titulo": "Audífonos RIG Plantronics 4VR para PlayStation VR, micrófono flexible desmontable, blanco",
-      "precio": "~$40.100 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B01LYPEQE2?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41Z0iWVwB6L._SL500_.jpg",
-      "puntaje": 10,
-      "ts": 1797545297.8348262
     },
     {
       "titulo": "Just Dance Decades of Hits Limited Edition Nintendo Switch",
@@ -521,84 +461,24 @@
       "ts": 1797554208.7613537
     },
     {
-      "titulo": "Camisa franela con capucha cuadros búfalo hombre, manga larga botones, Geek Lighting, naranja",
-      "precio": "~$32.800 COP",
+      "titulo": "Bawmwim Extensor de enchufe plano con 8 salidas y USB",
+      "precio": "~$62.800 COP",
       "descuento": null,
-      "cupon": "1PHZMODR",
-      "link": "https://www.amazon.com/dp/B0CBBWW9T3?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41srCDQ6yrL._SL500_.jpg",
-      "puntaje": 5,
-      "ts": 1797544420.4535432
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0HNZSKSJ2?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31W2250MRUL._SL500_.jpg",
+      "puntaje": 10,
+      "ts": 1797555754.600036
     },
     {
-      "titulo": "Tarjeta De Video Asrock Rx 9070 Xt Steel Legend 16gb",
-      "precio": "$4.456.000 COP",
+      "titulo": "Micrófonos Inalámbricos Hollyland Lark M2 Duo Usb-c",
+      "precio": "$306.000 COP",
       "descuento": null,
-      "cupon": "ILUSION",
-      "link": "https://www.mercadolibre.com.co/tarjeta-de-video-asrock-rx-9070-xt-steel-legend-16gb/p/MCO47399513?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_749255-MLA99539297338_122025-P.webp",
-      "puntaje": 5,
-      "ts": 1797544484.1553242
-    },
-    {
-      "titulo": "Placa De Video Asrock Intel B570 10gb Gddr6 Hdmi/3xdp",
-      "precio": "$1.708.000 COP",
-      "descuento": null,
-      "cupon": "ILUSION",
-      "link": "https://www.mercadolibre.com.co/placa-de-video-asrock-intel-10gb-gddr6-hdmi3xdp/p/MCO46446806?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_902782-MLA82713559843_022025-P.webp",
-      "puntaje": 5,
-      "ts": 1797544547.6683187
-    },
-    {
-      "titulo": "Patines en Línea Ajustables Semiprofesionales 100mm Speed Color Negro Talle de los Patines 39 42 Tamaño de las Ruedas 10 Cm",
-      "precio": "$157.996 COP",
-      "descuento": null,
-      "cupon": "REGALOSTOP",
-      "link": "https://www.mercadolibre.com.co/patines-en-linea-ajustables-semiprofesionales-100mm-speed-color-negro-talle-de-los-patines-39-42-tamano-de-las-ruedas-10-cm/p/MCO57917892?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_652527-MLA93418305733_092025-P.webp",
-      "puntaje": 5,
-      "ts": 1797545362.5226994
-    },
-    {
-      "titulo": "Reloj Tommy Hilfiger Mujer Pippa 1782736 Malla Azul Bisel Plateado Fondo Azul",
-      "precio": "$269.014 COP",
-      "descuento": null,
-      "cupon": "AGUINALDO",
-      "link": "https://www.mercadolibre.com.co/reloj-tommy-hilfiger-mujer-pippa-1782736-malla-azul-bisel-plateado-fondo-azul/p/MCO37445005?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_677294-MLU76584963890_062024-P.webp",
-      "puntaje": 5,
-      "ts": 1797545556.6442127
-    },
-    {
-      "titulo": "Unidad Lectora de Disco para PS5 Slim Digital",
-      "precio": "$309.900 COP",
-      "descuento": null,
-      "cupon": "REGALOSTOP",
-      "link": "https://www.mercadolibre.com.co/unidad-lectora-de-disco-para-ps5-slim-digital/up/MCOU3461350270?pdp_filters=item_id%3AMCO3173170180&matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_907334-MCO93931677789_102025-P.webp",
-      "puntaje": 5,
-      "ts": 1797545616.860059
-    },
-    {
-      "titulo": "Control Dualsense PS5 Techno Red",
-      "precio": "$239.900 COP",
-      "descuento": null,
-      "cupon": "REGALOSTOP",
-      "link": "https://www.mercadolibre.com.co/control-dualsense-ps5-techno-red/p/MCO66198761?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_722164-MLA107465653880_032026-P.webp",
-      "puntaje": 5,
-      "ts": 1797545743.4708142
-    },
-    {
-      "titulo": "Mando Inalámbrico Gamesir Cyclone 2 con Base de Carga, color Negro.",
-      "precio": "$182.315 COP",
-      "descuento": null,
-      "cupon": "REGALOSTOP",
-      "link": "https://www.mercadolibre.com.co/mando-inalambrico-gamesir-cyclone-2-con-base-de-carga-color-negro/p/MCO46114625?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_861575-MLA99885972945_112025-P.webp",
-      "puntaje": 5,
-      "ts": 1797545872.1809897
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/microfonos-inalambricos-hollyland-lark-m2-duo-usb-c/up/MCOU3065511765?pdp_filters=item_id%3AMCO2832728160&matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_971303-MCO93037615512_092025-P.webp",
+      "puntaje": 10,
+      "ts": 1797555819.2052267
     },
     {
       "titulo": "Volante Logitech G29 Driving Force Con Pedales Para Ps5, Ps4, Ps3 Y Pc Negro",
@@ -751,6 +631,16 @@
       "ts": 1797554898.2113168
     },
     {
+      "titulo": "Tilswall Dreamer400 Ultra-Light HVLP Paint Sprayer",
+      "precio": "~$89.600 COP",
+      "descuento": null,
+      "cupon": "JTGM8ZH7",
+      "link": "https://www.amazon.com/dp/B0HVJ7FJT5?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41Y-PFMWTDL._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797556448.2815485
+    },
+    {
       "titulo": "Play-doh El Dentista Bromista masa 6 botes mas accesorios",
       "precio": "$71.435 COP",
       "descuento": null,
@@ -799,7 +689,87 @@
       "foto": "https://m.media-amazon.com/images/I/41bLup95poL._SL500_.jpg",
       "puntaje": 0,
       "ts": 1797554270.2062497
+    },
+    {
+      "titulo": "Kit para hacer más de 30 pulseras con 2770 cuentas heishi",
+      "precio": "~$71.700 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0F9FSC7WX?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51cxQ54qJML._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797555943.7148335
+    },
+    {
+      "titulo": "Zapatillas Skechers Glide Step para hombre, gris y azul marino",
+      "precio": "~$179.300 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0F36LTYF1?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41b1W5fv4GL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797556007.0148911
+    },
+    {
+      "titulo": "Reloj Invicta para hombre con cronógrafo y esfera negra",
+      "precio": "~$107.600 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B004FGFB2W?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41zUTk1Qd6L._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797556069.0008433
+    },
+    {
+      "titulo": "Reloj Invicta Bolt de cuarzo para hombre, acero inoxidable, 51 mm",
+      "precio": "~$288.600 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B077NRLQJF?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41iwPqb4QAL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797556131.6381066
+    },
+    {
+      "titulo": "Reloj Invicta Speedway de cuarzo blanco para hombre",
+      "precio": "~$179.100 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0159W3I66?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51EPxDRLgQL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797556193.8772464
+    },
+    {
+      "titulo": "Reloj Invicta Pro Diver de acero inoxidable con cronógrafo de cuarzo",
+      "precio": "~$181.700 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0DJDHP2XP?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41lYGxQcPWL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797556258.0347135
+    },
+    {
+      "titulo": "Reloj Invicta Perno para hombre de acero inoxidable con movimiento de cuarzo",
+      "precio": "~$200.800 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0DWJNQN1N?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41ut3qs-yLL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797556320.2675283
+    },
+    {
+      "titulo": "Nike Zapatos deportivos Downshifter 12 para hombre, color rosa, talla 7.",
+      "precio": "~$160.800 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0B2PX4QPM?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31fAlgWrR5L._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797556890.0518663
     }
   ],
-  "ultimo_envio": 1797553574.195161
+  "ultimo_envio": 1797557266.7516437
 }
