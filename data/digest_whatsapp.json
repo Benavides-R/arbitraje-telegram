@@ -1,6 +1,16 @@
 {
   "pendientes": [
     {
+      "titulo": "Mochila Fyvola para laptop de 15.6 (39.6 cm), color negro, tipo daypack.",
+      "precio": "~$66.400 COP (antes $132.800 COP)",
+      "descuento": 50,
+      "cupon": "E8YX4EJM",
+      "link": "https://www.amazon.com/dp/B0H1B82SFC?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31olz7xSiiL._SL500_.jpg",
+      "puntaje": 65,
+      "ts": 1797554017.6714969
+    },
+    {
       "titulo": "Convertidor de voltaje de 220 V a 110 V, 250 W.",
       "precio": "~$69.100 COP (antes $143.600 COP)",
       "descuento": 52,
@@ -91,14 +101,24 @@
       "ts": 1797549227.5656521
     },
     {
-      "titulo": "Kit de maquillaje infantil de 108 piezas, incluye juguetes lavables y estuche de almacenamiento.",
-      "precio": "~$108.900 COP (antes $181.500 COP)",
+      "titulo": "Purificador de aire MOOKA para espacios de hasta 40 m² (430 ft²).",
+      "precio": "~$87.100 COP (antes $145.200 COP)",
       "descuento": 40,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0HDNB6WZ8?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51px7ZvsAXL._SL500_.jpg",
-      "puntaje": 40,
-      "ts": 1797543652.0959315
+      "cupon": "CCZ75J0U",
+      "link": "https://www.amazon.com/dp/B0C1NGDL9P?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41spERKZ+HL._SL500_.jpg",
+      "puntaje": 45,
+      "ts": 1797554710.4560745
+    },
+    {
+      "titulo": "Estante de almacenamiento de metal Lendiro, unidad de estantería de alambre.",
+      "precio": "~$71.900 COP (antes $119.800 COP)",
+      "descuento": 40,
+      "cupon": "7L19JA1X",
+      "link": "https://www.amazon.com/dp/B0HJ6W3X28?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31YeHNvEcrL._SL500_.jpg",
+      "puntaje": 45,
+      "ts": 1797554960.75926
     },
     {
       "titulo": "Sudadera con capucha Under Armour con logotipo de la bandera de la libertad.",
@@ -131,6 +151,16 @@
       "ts": 1797551166.8300695
     },
     {
+      "titulo": "Niorasen Calcetines de lana merino para hombres y mujeres.",
+      "precio": "~$53.900 COP (antes $89.800 COP)",
+      "descuento": 40,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0D6RT162M?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51eimg-CoEL._SL500_.jpg",
+      "puntaje": 40,
+      "ts": 1797554648.0697641
+    },
+    {
       "titulo": "Libbey Baker's Basics - Cuencos de vidrio pequeños con tapas de plástico (8 unidades).",
       "precio": "~$66.700 COP (antes $107.700 COP)",
       "descuento": 38,
@@ -159,6 +189,26 @@
       "foto": "https://m.media-amazon.com/images/I/41WkSbrgiYL._SL500_.jpg",
       "puntaje": 30,
       "ts": 1797548908.397372
+    },
+    {
+      "titulo": "COSRX The Blue Copper Peptide Face Mist, spray facial con péptidos de cobre.",
+      "precio": "~$60.400 COP (antes $86.200 COP)",
+      "descuento": 30,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0HM354NRN?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/412BRjZfk9L._SL500_.jpg",
+      "puntaje": 30,
+      "ts": 1797554773.3882375
+    },
+    {
+      "titulo": "COSRX Snail Mucin - Juego de refuerzo de péptidos al 96%",
+      "precio": "~$89.800 COP (antes $125.700 COP)",
+      "descuento": 29,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0D663VWFC?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41mKuK32mqL._SL500_.jpg",
+      "puntaje": 29,
+      "ts": 1797554835.6424615
     },
     {
       "titulo": "Ediloca 1 TB SSD, unidad de estado sólido interna de 2.5 (6.35 cm) SATA III",
@@ -249,16 +299,6 @@
       "foto": "https://m.media-amazon.com/images/I/31npzR7qnXL._SL500_.jpg",
       "puntaje": 16,
       "ts": 1797552871.6408958
-    },
-    {
-      "titulo": "HKHKPI Impresora térmica de etiquetas Bluetooth",
-      "precio": "~$127.400 COP",
-      "descuento": null,
-      "cupon": "I7HT8GRD",
-      "link": "https://www.amazon.com/dp/B0GWD6F3X3?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41p5K6MV+EL._SL500_.jpg",
-      "puntaje": 15,
-      "ts": 1797543210.3800726
     },
     {
       "titulo": "KHQ Proyector Mini 1080P para Cine en Casa",
@@ -361,26 +401,6 @@
       "ts": 1797545999.2093077
     },
     {
-      "titulo": "Soporte monitor brazo ajustable ergonómico para pantallas de 17 a 32 pulgadas.",
-      "precio": "$109.900 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.mercadolibre.com.co/soporte-monitor-brazo-ajustable-ergonomico-17-a-32-nb-a5-negro/p/MCO66581202?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_970740-MLA108657326921_032026-P.webp",
-      "puntaje": 10,
-      "ts": 1797543272.531299
-    },
-    {
-      "titulo": "GIGABYTE GeForce RTX 5060 Ti WINDFORCE OC 8G",
-      "precio": "~$2.393.400 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0F5B8KQJR?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41ueDDYucVL._SL500_.jpg",
-      "puntaje": 10,
-      "ts": 1797543462.7975216
-    },
-    {
       "titulo": "Monitor LG Gamer UltraGear 27 (68.58 cm) OLED QHD, 240Hz, 0.03ms de tiempo de respuesta.",
       "precio": "$2.054.356 COP",
       "descuento": null,
@@ -461,54 +481,44 @@
       "ts": 1797552231.0077693
     },
     {
-      "titulo": "Hidrolavadora Eléctrica Trent HLT203 1200w Alta Presión 1600 Psi 110 Bar Pistola Boquillas Lanza Amarilla 110v 60Hz",
-      "precio": "$139.119 COP",
+      "titulo": "Wacom Intuos - Tableta de dibujo gráfico pequeña con cable y bolígrafo.",
+      "precio": "~$143.500 COP",
       "descuento": null,
-      "cupon": "REGALOSTOP",
-      "link": "https://www.mercadolibre.com.co/hidrolavadora-electrica-trent-hlt203-1200w-alta-presion-1600-psi-110-bar-pistola-boquillas-lanza-amarilla-110v-60hz/p/MCO54013258?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_768494-MLA110050777260_042026-P.webp",
-      "puntaje": 5,
-      "ts": 1797543524.358853
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B079HL9YSF?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31QUDvbQX0L._SL500_.jpg",
+      "puntaje": 10,
+      "ts": 1797553955.032587
     },
     {
-      "titulo": "Control Inalámbrico Dualsense Icon Blue Ps5 Pc Mac Mobile",
-      "precio": "$269.900 COP",
+      "titulo": "Procesador AMD Ryzen 7 5700X de 8 núcleos para computadora de escritorio.",
+      "precio": "~$678.500 COP",
       "descuento": null,
-      "cupon": "AGUINALDO",
-      "link": "https://www.mercadolibre.com.co/control-inalambrico-dualsense-icon-blue-ps5-pc-mac-mobile/up/MCOU5263892157?pdp_filters=item_id%3AMCO4478152476&matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_713160-MCO116721710908_092026-P.webp",
-      "puntaje": 5,
-      "ts": 1797543777.7377944
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B09VCHQHZ6?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/3116WnNTPKL._SL500_.jpg",
+      "puntaje": 10,
+      "ts": 1797554079.7050278
     },
     {
-      "titulo": "Hidrolavadora Electrica Furius Fpw1460 1400w 1450psi 100bar",
-      "precio": "$127.500 COP",
+      "titulo": "Razer Kraken V3 X Wired USB Gaming Headset",
+      "precio": "~$154.200 COP",
       "descuento": null,
-      "cupon": "SABANERO",
-      "link": "https://www.mercadolibre.com.co/hidrolavadora-electrica-furius-fpw1460-1400w-1450psi-100bar/up/MCOU4788051749?pdp_filters=item_id%3AMCO4336720568&matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_687720-MCO116515788688_092026-P.webp",
-      "puntaje": 5,
-      "ts": 1797543842.3236544
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0BSJYM8FF?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31SvslbPdqL._SL500_.jpg",
+      "puntaje": 10,
+      "ts": 1797554142.8609865
     },
     {
-      "titulo": "Rallador de queso Rallador rotativo de queso, trituradora de queso",
-      "precio": "~$48.900 COP",
+      "titulo": "Tableta digitalizadora Huion HS64 lápiz sensible presión 8192 niveles batería gratis",
+      "precio": "~$100.400 COP",
       "descuento": null,
-      "cupon": "KJK8JURV",
-      "link": "https://www.amazon.com/dp/B0HFRR9XCJ?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51wIpNf98XL._SL500_.jpg",
-      "puntaje": 5,
-      "ts": 1797543905.5666497
-    },
-    {
-      "titulo": "Bolsas de cintura de unicornio Yoolife para niñas, regalos de cumpleaños",
-      "precio": "~$29.000 COP",
-      "descuento": null,
-      "cupon": "3JRF79F0",
-      "link": "https://www.amazon.com/dp/B0H6MHS3VH?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/318-mLG0x8L._SL500_.jpg",
-      "puntaje": 5,
-      "ts": 1797544104.1865544
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B07NZ4DQP8?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31joXE3A5pL._SL500_.jpg",
+      "puntaje": 10,
+      "ts": 1797554208.7613537
     },
     {
       "titulo": "Camisa franela con capucha cuadros búfalo hombre, manga larga botones, Geek Lighting, naranja",
@@ -711,24 +721,34 @@
       "ts": 1797552549.9748049
     },
     {
-      "titulo": "Tenis Adidas Running Treadmove Jq6401, calzado deportivo para correr.",
-      "precio": "$181.967 COP",
+      "titulo": "Imanes de jarrón para nevera con flores preservadas, pack de 9",
+      "precio": "~$35.900 COP",
       "descuento": null,
-      "cupon": "",
-      "link": "https://www.mercadolibre.com.co/tenis-adidas-running-treadmove-jq6401/up/MCOU3955187863?pdp_filters=item_id%3AMCO3952698452&matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_623642-MCO110644069826_052026-P.webp",
-      "puntaje": 0,
-      "ts": 1797543714.790182
+      "cupon": "Z3SIVL5M",
+      "link": "https://www.amazon.com/dp/B0HQCW377Z?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41-hgqlHwoL._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797554395.9555514
     },
     {
-      "titulo": "Tapetes de baño grises, tapetes de baño de felpilla suave, antideslizantes",
-      "precio": "~$29.100 COP",
+      "titulo": "Calendario de Adviento de labios de 12 días con aceites y delineadores",
+      "precio": "~$44.800 COP",
       "descuento": null,
+      "cupon": "FB9Z95DB",
+      "link": "https://www.amazon.com/dp/B0FQVD958R?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51Fc+o0o9iL._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797554584.495714
+    },
+    {
+      "titulo": "STREBITO Juego de destornilladores de precisión 153 en 1.",
+      "precio": "~$102.300 COP (antes $107.700 COP)",
+      "descuento": 5,
       "cupon": "",
-      "link": "https://www.amazon.com/dp/B0H2J1T7XG?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51YlKPU8SfL._SL500_.jpg",
-      "puntaje": 0,
-      "ts": 1797543970.4479814
+      "link": "https://www.amazon.com/dp/B0CDR7JH9J?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51PiRB-DDRL._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797554898.2113168
     },
     {
       "titulo": "Play-doh El Dentista Bromista masa 6 botes mas accesorios",
@@ -769,6 +789,16 @@
       "foto": "https://http2.mlstatic.com/D_NQ_NP_992212-MLA79606466586_102024-P.webp",
       "puntaje": 0,
       "ts": 1797552615.281466
+    },
+    {
+      "titulo": "Rutina Ole Henriksen de vitamina C de 3 pasos con suero al 15%",
+      "precio": "~$111.900 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0HJB64VYL?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41bLup95poL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797554270.2062497
     }
   ],
   "ultimo_envio": 1797553574.195161
