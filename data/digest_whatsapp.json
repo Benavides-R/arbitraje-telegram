@@ -1,6 +1,16 @@
 {
   "pendientes": [
     {
+      "titulo": "Anillo de Infinito de Plata Esterlina STORYJEWELLERY, regalo de cumpleaños para mamá e hijas.",
+      "precio": "~$21.200 COP (antes $57.100 COP)",
+      "descuento": 63,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0DSZS9TD6?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31A-4XzQx5L._SL500_.jpg",
+      "puntaje": 63,
+      "ts": 1797558403.637059
+    },
+    {
       "titulo": "Convertidor de voltaje de 220 V a 110 V, 250 W.",
       "precio": "~$69.100 COP (antes $143.600 COP)",
       "descuento": 52,
@@ -11,6 +21,16 @@
       "ts": 1797552806.9464705
     },
     {
+      "titulo": "Interruptor HDMI 5 en 1, HDMI 2.0 de 4K a 60Hz.",
+      "precio": "~$61.100 COP (antes $125.700 COP)",
+      "descuento": 51,
+      "cupon": "75N9KP3E",
+      "link": "https://www.amazon.com/dp/B0H8SX962D?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/418k4NnYtuL._SL500_.jpg",
+      "puntaje": 56,
+      "ts": 1797558528.717611
+    },
+    {
       "titulo": "Tabla de cortar de titanio puro de doble cara.",
       "precio": "~$61.000 COP (antes $122.100 COP)",
       "descuento": 50,
@@ -19,6 +39,16 @@
       "foto": "https://m.media-amazon.com/images/I/41AqBLcMAKL._SL500_.jpg",
       "puntaje": 55,
       "ts": 1797553126.9714448
+    },
+    {
+      "titulo": "Funda de edredón plisada marrón calabaza tamaño Queen, 3 piezas, suave y transpirable.",
+      "precio": "~$74.900 COP (antes $138.600 COP)",
+      "descuento": 46,
+      "cupon": "B46XNBI5",
+      "link": "https://www.amazon.com/dp/B0BKGJVP1Y?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51Nr1x+P1rL._SL500_.jpg",
+      "puntaje": 51,
+      "ts": 1797558465.6328347
     },
     {
       "titulo": "Tarros de especias de vidrio de 4 oz con 374 etiquetas minimalistas preimpresas.",
@@ -61,16 +91,6 @@
       "ts": 1797551358.8673468
     },
     {
-      "titulo": "G4Free Flurrylux pantalones de chándal para hombre, de algodón, con forro polar y cordón.",
-      "precio": "~$43.100 COP (antes $72.600 COP)",
-      "descuento": 41,
-      "cupon": "2FSI2UJC",
-      "link": "https://www.amazon.com/dp/B0FGDCQ677?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/314Apq9fK8L._SL500_.jpg",
-      "puntaje": 46,
-      "ts": 1797547349.9835496
-    },
-    {
       "titulo": "Derretidor de cera de velas RAOYAN, kit para fabricación de velas.",
       "precio": "~$75.400 COP (antes $125.700 COP)",
       "descuento": 40,
@@ -99,16 +119,6 @@
       "foto": "https://m.media-amazon.com/images/I/31YeHNvEcrL._SL500_.jpg",
       "puntaje": 45,
       "ts": 1797554960.75926
-    },
-    {
-      "titulo": "Sudadera con capucha Under Armour con logotipo de la bandera de la libertad.",
-      "precio": "~$97.000 COP (antes $161.600 COP)",
-      "descuento": 40,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0FXNT68BJ?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31FhCsOmT3L._SL500_.jpg",
-      "puntaje": 40,
-      "ts": 1797547477.4416802
     },
     {
       "titulo": "Reloj de cuarzo GUESS para hombre, cronógrafo, resistente al agua hasta 50 m.",
@@ -149,6 +159,16 @@
       "foto": "https://m.media-amazon.com/images/I/51ZNNoSy7nL._SL500_.jpg",
       "puntaje": 38,
       "ts": 1797552679.531313
+    },
+    {
+      "titulo": "CeraVe Suero de vitamina C iluminador para la cara con ácido hialurónico.",
+      "precio": "~$68.800 COP (antes $104.100 COP)",
+      "descuento": 34,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B07PNCCLD2?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31d5TeZvF4L._SL500_.jpg",
+      "puntaje": 34,
+      "ts": 1797558593.9242146
     },
     {
       "titulo": "Máscara de arcilla purificante y matificante L'Oreal Paris, 1.7 oz (48 g).",
@@ -211,6 +231,16 @@
       "ts": 1797555881.2185073
     },
     {
+      "titulo": "COSRX Máscara facial de hidrogel hialurónico de 5 PDRN, brillo de piel",
+      "precio": "~$37.700 COP (antes $53.900 COP)",
+      "descuento": 30,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0FT7ZC4FJ?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41shY8nszNL._SL500_.jpg",
+      "puntaje": 30,
+      "ts": 1797558273.8960967
+    },
+    {
       "titulo": "COSRX Snail Mucin - Juego de refuerzo de péptidos al 96%",
       "precio": "~$89.800 COP (antes $125.700 COP)",
       "descuento": 29,
@@ -229,6 +259,26 @@
       "foto": "https://m.media-amazon.com/images/I/41o-Ho2qSXL._SL500_.jpg",
       "puntaje": 28,
       "ts": 1797550339.8620186
+    },
+    {
+      "titulo": "Impresora térmica de etiquetas Bluetooth con soporte.",
+      "precio": "~$163.400 COP (antes $181.500 COP)",
+      "descuento": 10,
+      "cupon": "Seleccionable",
+      "link": "https://www.amazon.com/dp/B0GTLFRBFK?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/4123NDa+eLL._SL500_.jpg",
+      "puntaje": 25,
+      "ts": 1797557699.3857303
+    },
+    {
+      "titulo": "Princess Castle - Juego de micro construcción para adultos, kit de modelo de colección de arquitectura.",
+      "precio": "~$121.300 COP (antes $159.600 COP)",
+      "descuento": 24,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0C4CQ2LB9?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/516dFXqj26L._SL500_.jpg",
+      "puntaje": 24,
+      "ts": 1797558338.697441
     },
     {
       "titulo": "TMOL Juego de pintura acrílica, 24 colores (botella de 59 ml)",
@@ -261,6 +311,16 @@
       "ts": 1797551230.6649146
     },
     {
+      "titulo": "Procesador AMD Ryzen 7 7700X de 8 núcleos para computadora de escritorio.",
+      "precio": "~$958.000 COP (antes $1.019.600 COP)",
+      "descuento": 6,
+      "cupon": "Seleccionable",
+      "link": "https://www.amazon.com/dp/B0BBHHT8LY?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31dFmBXJC3L._SL500_.jpg",
+      "puntaje": 21,
+      "ts": 1797557635.4753795
+    },
+    {
       "titulo": "LANEIGE Lip Glowy Balm, bálsamo labial hidratante con manteca de karité.",
       "precio": "~$91.900 COP (antes $114.900 COP)",
       "descuento": 20,
@@ -281,16 +341,6 @@
       "ts": 1797556824.9124339
     },
     {
-      "titulo": "Camisetas sin mangas de entrenamiento para hombre, ajuste holgado, lavado ácido.",
-      "precio": "~$91.000 COP (antes $109.400 COP)",
-      "descuento": 17,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0F21LM92R?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41nPfYVzurL._SL500_.jpg",
-      "puntaje": 17,
-      "ts": 1797547225.2326276
-    },
-    {
       "titulo": "TOMY Pop Up Super Mario - Juego de acción familiar para 2 a 4 jugadores.",
       "precio": "~$54.900 COP (antes $65.400 COP)",
       "descuento": 16,
@@ -309,36 +359,6 @@
       "foto": "https://m.media-amazon.com/images/I/31npzR7qnXL._SL500_.jpg",
       "puntaje": 16,
       "ts": 1797552871.6408958
-    },
-    {
-      "titulo": "Monitor Gamer Xiaomi 24 Pulgadas Full Hd 144hz A24i 2026 Negro",
-      "precio": "$310.000 COP",
-      "descuento": null,
-      "cupon": "AGUINALDO",
-      "link": "https://www.mercadolibre.com.co/monitor-gamer-xiaomi-24-pulgadas-full-hd-144hz-a24i-2026-negro/p/MCO69332529?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_683609-MLA110456727194_052026-P.webp",
-      "puntaje": 15,
-      "ts": 1797546773.9924285
-    },
-    {
-      "titulo": "Proyector portátil WiFi Bluetooth nativo 1080P Android 14 altavoz integrado enoecsy gris",
-      "precio": "~$138.400 COP",
-      "descuento": null,
-      "cupon": "8EN3LHJY",
-      "link": "https://www.amazon.com/dp/B0HNC7RHLT?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51oNYFlSwRL._SL500_.jpg",
-      "puntaje": 15,
-      "ts": 1797546837.0617216
-    },
-    {
-      "titulo": "HONGTUO Juguete de autobús escolar para niños pequeños con volante.",
-      "precio": "~$123.400 COP (antes $145.200 COP)",
-      "descuento": 15,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B09Q21J24P?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51NerGaPInL._SL500_.jpg",
-      "puntaje": 15,
-      "ts": 1797547289.486146
     },
     {
       "titulo": "Cámara web wegear 1080P Full HD dual micrófono tapa privacidad USB plug and play negro",
@@ -369,6 +389,26 @@
       "foto": "https://m.media-amazon.com/images/I/41N4n0nar+L._SL500_.jpg",
       "puntaje": 15,
       "ts": 1797552166.3870947
+    },
+    {
+      "titulo": "Portátil Gamer Victus by HP 15-fb3058la AMD Ryzen 5 12 GB RAM NVIDIA GeForce RTX 3050 512 GB SSD 15.6 FHD Windows 11 Home",
+      "precio": "$2.708.900 COP",
+      "descuento": null,
+      "cupon": "HPWILDCAT",
+      "link": "https://www.mercadolibre.com.co/portatil-gamer-victus-by-hp-15-fb3058la-amd-ryzen-5-12-gb-ram-nvidia-geforce-rtx-3050-512-gb-ssd-156-fhd-windows-11-home/p/MCO66630043?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_799127-MLA116178989122_092026-P.webp",
+      "puntaje": 15,
+      "ts": 1797557827.5962203
+    },
+    {
+      "titulo": "Auriculares Para Juego 6h9b5aa Cloud Stinger Core 2 Hyperx Blanco",
+      "precio": "$139.900 COP",
+      "descuento": null,
+      "cupon": "ARBOLITO",
+      "link": "https://www.mercadolibre.com.co/auriculares-para-juego-6h9b5aa-cloud-stinger-core-2-hyperx-blanco/p/MCO24063147?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_753059-MLA99453787710_112025-P.webp",
+      "puntaje": 15,
+      "ts": 1797557890.0519876
     },
     {
       "titulo": "Just Dance Decades of Hits Limited Edition Nintendo Switch",
@@ -481,64 +521,24 @@
       "ts": 1797555819.2052267
     },
     {
-      "titulo": "Volante Logitech G29 Driving Force Con Pedales Para Ps5, Ps4, Ps3 Y Pc Negro",
-      "precio": "$974.000 COP",
+      "titulo": "Regleta de alimentación con 12 tomas y 3 USB",
+      "precio": "~$104.000 COP",
       "descuento": null,
-      "cupon": "AGUINALDO",
-      "link": "https://www.mercadolibre.com.co/volante-logitech-g29-driving-force-con-pedales-para-ps5-ps4-ps3-y-pc-negro/p/MCO22307702?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_797609-MLA54385954486_032023-P.webp",
-      "puntaje": 5,
-      "ts": 1797546903.710493
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0H82QSGDC?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31+H20AATEL._SL500_.jpg",
+      "puntaje": 10,
+      "ts": 1797557572.0396843
     },
     {
-      "titulo": "Amarillo Colores Rodadero Con Columpio Infantil Bebés Niños Corral Area Juego Color Multicolor Enfantasy",
-      "precio": "$332.900 COP",
+      "titulo": "Silent Hill 2, videojuego de horror psicológico remasterizado para PlayStation 5, Konami",
+      "precio": "~$82.500 COP",
       "descuento": null,
-      "cupon": "AGUINALDO",
-      "link": "https://www.mercadolibre.com.co/amarillo-colores-rodadero-con-columpio-infantil-bebes-ninos-corral-area-juego-color-multicolor-enfantasy/p/MCO52279058?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_736278-MLA95696878364_102025-P.webp",
-      "puntaje": 5,
-      "ts": 1797546967.7186546
-    },
-    {
-      "titulo": "Pista Ultimate Garage 2026 - Hot Wheels",
-      "precio": "$509.000 COP",
-      "descuento": null,
-      "cupon": "AGUINALDO",
-      "link": "https://www.mercadolibre.com.co/pista-ultimate-garage-2026-hot-wheels/up/MCOU5612340820?pdp_filters=item_id%3AMCO4559147358&matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_656079-MCO119799384497_102026-P.webp",
-      "puntaje": 5,
-      "ts": 1797547030.9195025
-    },
-    {
-      "titulo": "Casa de Muñecas interactiva de Gabby's Dollhouse La Película, Multicolor",
-      "precio": "$509.000 COP",
-      "descuento": null,
-      "cupon": "AGUINALDO",
-      "link": "https://www.mercadolibre.com.co/casa-de-munecas-interactiva-de-gabbys-dollhouse-la-pelicula-multicolor/p/MCO58549702?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_950437-MLA99937747719_112025-P.webp",
-      "puntaje": 5,
-      "ts": 1797547095.4820979
-    },
-    {
-      "titulo": "Pokémon Tcg 30th Aniversario Carpeta Colección Binder Inglés",
-      "precio": "$119.584 COP",
-      "descuento": null,
-      "cupon": "SABANERO",
-      "link": "https://www.mercadolibre.com.co/pokemon-tcg-30th-aniversario-carpeta-coleccion-binder-ingles/up/MCOU5261640557?pdp_filters=item_id%3AMCO2234076833&matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_694212-MCO118179867317_092026-P.webp",
-      "puntaje": 5,
-      "ts": 1797547159.3492517
-    },
-    {
-      "titulo": "Control Inálambrico Dualsense Chroma Pearl Ps5 Pc Mac Mobile",
-      "precio": "$187.000 COP",
-      "descuento": null,
-      "cupon": "REGALOSTOP",
-      "link": "https://www.mercadolibre.com.co/control-inalambrico-dualsense-chroma-pearl-ps5-pc-mac-mobile/p/MCO66895528?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_802167-MLA108306565178_032026-P.webp",
-      "puntaje": 5,
-      "ts": 1797547860.4926817
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0CMC3C3Z9?smid=A2XZ7JICGUQ1CX&tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41SO+2GoD6L._SL500_.jpg",
+      "puntaje": 10,
+      "ts": 1797557761.184629
     },
     {
       "titulo": "Patineta Eléctrica Niños Monopatín Scooter Luz Sonido Pt14 Color Rosa Chicle",
@@ -639,6 +639,26 @@
       "foto": "https://m.media-amazon.com/images/I/41Y-PFMWTDL._SL500_.jpg",
       "puntaje": 5,
       "ts": 1797556448.2815485
+    },
+    {
+      "titulo": "WANRU Tienda de campaña opaca para dormir y jugar",
+      "precio": "~$129.100 COP",
+      "descuento": null,
+      "cupon": "8L7NOAEM",
+      "link": "https://www.amazon.com/dp/B0HS7KXQ4X?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41adZa-5xOL._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797557952.580065
+    },
+    {
+      "titulo": "Rociador de pintura inalámbrico Tilswall Shark700",
+      "precio": "~$125.500 COP",
+      "descuento": null,
+      "cupon": "ZHJZ2X3Z + CASITA",
+      "link": "https://www.amazon.com/dp/B0HSP6WRYD?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41BLZ3mGh0L._SL500_.jpg",
+      "puntaje": 5,
+      "ts": 1797558016.7390747
     },
     {
       "titulo": "Play-doh El Dentista Bromista masa 6 botes mas accesorios",
@@ -769,6 +789,16 @@
       "foto": "https://m.media-amazon.com/images/I/31fAlgWrR5L._SL500_.jpg",
       "puntaje": 0,
       "ts": 1797556890.0518663
+    },
+    {
+      "titulo": "Tommy Hilfiger Gorra de béisbol ajustable con logotipo bordado de algodón para hombre, Azul (Space Blue)",
+      "precio": "~$57.400 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0GZJ6GJG4?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31fS8W+oeOL._SL500_.jpg",
+      "puntaje": 0,
+      "ts": 1797558724.2430356
     }
   ],
   "ultimo_envio": 1797557266.7516437
