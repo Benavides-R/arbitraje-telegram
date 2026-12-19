@@ -1,14 +1,4 @@
 {
-  "Clubgratis:64807": {
-    "texto": "📦 <b>Producto:</b> Aceite GOURMET multiusos con omega 3 (2600 ml)\n\n💸 Precio: $21.900 COP\n⚡ Ver oferta: https://www.exito.com/aceite-vegetal-fami-multiusos-gourmet-2600-ml-3085691/p\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-    "url_imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38627535/Aceite-Vegetal-Fami-Multiusos-GOURMET-2600-ml-3268924_a.jpg?v=639330500964230000",
-    "creado": 1797606063.7345386,
-    "texto_original": "➡️ 💰 21.900 tarjeta MasterCard\n\nAceite GOURMET multiusos con omega 3 (2600 ml)\n\n🛒 Comprar en Éxito: https://btz.es/5EkwicS",
-    "asin": "EXITO:3085691",
-    "exito_manual": true,
-    "auto_bloqueada": false,
-    "message_id": 34804
-  },
   "ofertu:17652": {
     "texto": "📦 <b>Producto:</b> Conjunto de pijama de Navidad para la familia\n\n💸 Precio: ~$29.100 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FK57CSRK?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
     "url_imagen": "https://m.media-amazon.com/images/I/51EGdrQZbEL._SL500_.jpg",
@@ -866,5 +856,25 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 34980
+  },
+  "ofertu:17902": {
+    "texto": "📦 <b>Producto:</b> Set Navideño de 72 Piezas con 24 Bolsas, Papel y Tarjetas\n\n💸 Precio: ~$40.200 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>DKJ6TB4Q</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H6LMFWM3?smid=A33ANVKMZAPEI6&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/61ASLWTgyfL._SL500_.jpg",
+    "creado": 1797694249.2218373,
+    "texto_original": "Set Navideño de 72 Piezas con 24 Bolsas, Papel y Tarjetas\n💲 $ 38.731💰\n🔻 Código: DKJ6TB4Q🏷️\n🚚 ¡Elegible para envío gratis!🚀\n🔗 https://joylink.io/amazon/generic-green-gift-bags",
+    "asin": "B0H6LMFWM3",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 34981
+  },
+  "ofertu:17903": {
+    "texto": "📦 <b>Producto:</b> exclusiva para casillero\n\n💸 Precio: ~$2.580.400 COP\n📦 Requiere Casillero USA\n⚡ Ver oferta: https://www.amazon.com/dp/B0GR6JMY9W?smid=ATVPDKIKX0DER&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
+    "url_imagen": "https://m.media-amazon.com/images/I/31wjBg5rSiL._SL500_.jpg",
+    "creado": 1797694251.2119136,
+    "texto_original": "Apple MacBook Neo 13\" A18 Pro 8GB RAM 512GB SSD Índigo\n💲 $ 2.488.308💰\n🚚 ¡Oferta exclusiva para casillero!🇺🇸\n🔗 https://joylink.io/amazon/apple-13-inch-1080p-facetime-hd-laptop",
+    "asin": "B0GR6JMY9W",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "message_id": 34982
   }
 }
