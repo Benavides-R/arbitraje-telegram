@@ -1,4 +1,33 @@
 {
-  "pendientes": [],
-  "ultimo_envio": 1797681667.5965471
+  "pendientes": [
+    {
+      "titulo": "Set de Regalo de Tablas de Charcutería Extra Grandes",
+      "precio": "~$143.600 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0BX4RF3W4?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/518rkoaX4hL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Set de Regalo de Tablas de Charcutería Extra Grandes\n\n💸 Precio: ~$143.600 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0BX4RF3W4?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$143.600 COP",
+      "tienda": "amazon.",
+      "ts": 1797685448.9338362
+    },
+    {
+      "titulo": "Patines de ruedas para niños y niñas, 4 tamaños ajustables con ruedas",
+      "precio": "~$143.600 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0GQDQ5Z3G?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51duoCP2-KL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Patines de ruedas para niños y niñas, 4 tamaños ajustables con ruedas\n\n💸 Precio: ~$143.600 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GQDQ5Z3G?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$143.600 COP",
+      "tienda": "amazon.",
+      "ts": 1797685513.357214
+    }
+  ],
+  "ultimo_envio": 1797685513.3616655
 }
