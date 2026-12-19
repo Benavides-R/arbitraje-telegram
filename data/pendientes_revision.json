@@ -457,16 +457,6 @@
     "auto_bloqueada": true,
     "message_id": 34979
   },
-  "ofertu:17902": {
-    "texto": "📦 <b>Producto:</b> Set Navideño de 72 Piezas con 24 Bolsas, Papel y Tarjetas\n\n💸 Precio: ~$40.200 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>DKJ6TB4Q</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H6LMFWM3?smid=A33ANVKMZAPEI6&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-    "url_imagen": "https://m.media-amazon.com/images/I/61ASLWTgyfL._SL500_.jpg",
-    "creado": 1797694249.2218373,
-    "texto_original": "Set Navideño de 72 Piezas con 24 Bolsas, Papel y Tarjetas\n💲 $ 38.731💰\n🔻 Código: DKJ6TB4Q🏷️\n🚚 ¡Elegible para envío gratis!🚀\n🔗 https://joylink.io/amazon/generic-green-gift-bags",
-    "asin": "B0H6LMFWM3",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 34981
-  },
   "ofertu:17903": {
     "texto": "📦 <b>Producto:</b> exclusiva para casillero\n\n💸 Precio: ~$2.580.400 COP\n📦 Requiere Casillero USA\n⚡ Ver oferta: https://www.amazon.com/dp/B0GR6JMY9W?smid=ATVPDKIKX0DER&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
     "url_imagen": "https://m.media-amazon.com/images/I/31wjBg5rSiL._SL500_.jpg",
@@ -806,5 +796,25 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 35034
+  },
+  "ElPromoHunter:98229": {
+    "texto": "📦 <b>Producto:</b> Comfy Cubs juego de cucharas de silicona para bebé, paquete de 6.\n\n⭐️ Calificación: 4.8 (96)\n💸 Precio: ~$35.600 COP (antes $71.200 COP)\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GGDKB9R6?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/41A-V3O3OOL._SL500_.jpg",
+    "creado": 1797717970.9204767,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Comfy Cubs juego de cucharas de silicona para bebé, paquete de 6.\n\n⭐️ Calificación: 4.8 (96)\n💸 Precio: $34.295 COP (original $68.625 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B0bxjB15T\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
+    "asin": "B0GGDKB9R6",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 35039
+  },
+  "ElPromoHunter:98231": {
+    "texto": "📦 <b>Producto:</b> Parches para granos PAVENRI CENOLVA, hidrocoloides para el rostro.\n\n⭐️ Calificación: 4.6 (27)\n💸 Precio: ~$17.800 COP (antes $32.100 COP)\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>57W1PRQ9</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0HN72MS9B?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/41p8Iw59mEL._SL500_.jpg",
+    "creado": 1797717972.200152,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Parches para granos PAVENRI CENOLVA, hidrocoloides para el rostro.\n\n⭐️ Calificación: 4.6 (27)\n💸 Precio: $17.130 COP (original $30.862 COP)\n🏷️ Cupón: 57W1PRQ9\n🔗 Ir a Amazon: https://link.amazon/B01chB5ow\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad",
+    "asin": "B0HN72MS9B",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 35040
   }
 }
