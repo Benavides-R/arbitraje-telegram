@@ -8,7 +8,7 @@
     "captcha": 5886,
     "navegador_tras_captcha": 478,
     "asin": 887,
-    "api_creators": 16547,
+    "api_creators": 16555,
     "catalogo_exito": 16,
     "meli_vista_previa": 2
   },
@@ -17,8 +17,8 @@
     "intentos": 8200
   },
   "auto_publicadas": {
-    "Clubgratis": 14,
-    "DescuentosTech": 12
+    "Clubgratis": 17,
+    "DescuentosTech": 16
   },
   "descartes": {
     "aviso": 1
