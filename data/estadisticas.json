@@ -4,11 +4,11 @@
   "imagenes_origen": {
     "fallo": 1225,
     "navegador": 683,
-    "html": 2756,
+    "html": 2757,
     "captcha": 5886,
     "navegador_tras_captcha": 478,
     "asin": 887,
-    "api_creators": 16577,
+    "api_creators": 16580,
     "catalogo_exito": 16,
     "meli_vista_previa": 2
   },
@@ -17,7 +17,7 @@
     "intentos": 8200
   },
   "auto_publicadas": {
-    "Clubgratis": 26,
+    "Clubgratis": 29,
     "DescuentosTech": 25
   },
   "descartes": {
