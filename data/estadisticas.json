@@ -7,23 +7,24 @@
     "fallo": 1310,
     "navegador": 683,
     "html": 2761,
-    "captcha": 5888,
+    "captcha": 5889,
     "navegador_tras_captcha": 478,
-    "asin": 889,
-    "api_creators": 16710,
+    "asin": 890,
+    "api_creators": 16727,
     "catalogo_exito": 16,
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
-    "segundos": 28703.4,
-    "intentos": 8289
+    "segundos": 28709.9,
+    "intentos": 8291
   },
   "auto_publicadas": {
-    "Clubgratis": 36,
-    "DescuentosTech": 26,
+    "Clubgratis": 37,
+    "DescuentosTech": 27,
     "ofertu": 64,
     "Republicadescuentos": 14,
-    "ElPromoHunter": 81
+    "ElPromoHunter": 87,
+    "ReviuDescuentos": 6
   },
   "descartes": {
     "aviso": 1
