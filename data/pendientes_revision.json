@@ -288,16 +288,6 @@
     "auto_bloqueada": true,
     "message_id": 35030
   },
-  "ElPromoHunter:98201": {
-    "texto": "📦 <b>Producto:</b> Taza de café calefactada de 12 oz con calentador RGB.\n\n⭐️ Calificación: 4.1 (34)\n💸 Precio: ~$62.300 COP (antes $124.600 COP)\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>XLFY32E7</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H8XM4Z1Z?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #tecnologia",
-    "url_imagen": "https://m.media-amazon.com/images/I/414GFyec-8L._SL500_.jpg",
-    "creado": 1797715980.4583025,
-    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Taza de café calefactada de 12 oz con calentador RGB.\n\n⭐️ Calificación: 4.1 (34)\n💸 Precio: $60.043 COP (original $120.120 COP)\n🏷️ Cupón: XLFY32E7\n🔗 Ir a Amazon: https://link.amazon/B04gl4WWv\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #tecnologia",
-    "asin": "B0H8XM4Z1Z",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 35031
-  },
   "ElPromoHunter:98202": {
     "texto": "📦 <b>Producto:</b> Bedsure Relleno de edredón, manta de cama acolchada, Oeko-TEX.\n\n⭐️ Calificación: 4.7 (78.928)\n💸 Precio: ~$106.700 COP (antes $186.400 COP)\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B07YKLSMFM?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
     "url_imagen": "https://m.media-amazon.com/images/I/41Ir92w6fhL._SL500_.jpg",
@@ -477,5 +467,15 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 35069
+  },
+  "ElPromoHunter:98507": {
+    "texto": "📦 <b>Producto:</b> Cafetera Ninja XL de una sola porción, máquina combinada para cápsulas K-Cup.\n\n⭐️ Calificación: 4.5 (693)\n💸 Precio: ~$391.600 COP (antes $498.400 COP)\n🚚 ¡Envío GRATIS! | ⚡️¡Oferta Relámpago!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DJRNWLXF?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #alimentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/41DopVNBRnL._SL500_.jpg",
+    "creado": 1797739335.221114,
+    "texto_original": "⚡¡Oferta Relámpago!⚡\n🚚¡Envío GRATIS!🚚\n\n📦 Producto: Cafetera Ninja XL de una sola porción, máquina combinada para cápsulas K-Cup.\n\n⭐️ Calificación: 4.5 (693)\n💸 Precio: $377.595 COP (original $480.585 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Amazon: https://link.amazon/B0eqRongx\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #alimentos",
+    "asin": "B0DJRNWLXF",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "message_id": 35070
   }
 }
