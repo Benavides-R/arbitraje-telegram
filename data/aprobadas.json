@@ -2382,5 +2382,21 @@
     "precio": "$125.900 COP",
     "categoria": "#Gaming #Videojuegos",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-20T14:30:39-05:00",
+    "canal": "ElPromoHunter",
+    "titulo": "Suplemento en polvo Bi Pro Classic Proteína sabor cookies and cream, 1.36 kg.",
+    "precio": "$204.256 COP",
+    "categoria": "#Fitness #Salud",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-20T14:31:47-05:00",
+    "canal": "ElPromoHunter",
+    "titulo": "Caminadora eléctrica Walking Pad con control remoto, plataforma vibratoria y monitor digital.",
+    "precio": "$429.900 COP",
+    "categoria": "#Tecnologia #PCGamer",
+    "con_imagen": true
   }
 ]
