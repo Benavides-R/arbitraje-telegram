@@ -1,20 +1,6 @@
 {
   "pendientes": [
     {
-      "titulo": "Astercook Set de 3 tijeras de cocina de acero inoxidable",
-      "precio": "~$35.600 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0GQVFTF6J?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/415uoJXHsSL._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Producto: Astercook Set de 3 tijeras de cocina de acero inoxidable\n\n💸 Precio: ~$35.600 COP\n🚚 ¡Elegible para envío GRATIS! | ⚡️¡Oferta Relámpago!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GQVFTF6J?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$35.600 COP",
-      "tienda": "amazon.",
-      "ts": 1797769977.5123086
-    },
-    {
       "titulo": "Chaqueta de Cuero Sintético para Mujer Estilo Moto Oversize",
       "precio": "~$46.300 COP",
       "descuento": null,
@@ -41,48 +27,6 @@
       "precio_badge": "$85.500 COP",
       "tienda": "amazon.",
       "ts": 1797773552.7768757
-    },
-    {
-      "titulo": "Mini imanes de jarrón para nevera con flores preservadas, paquete de 9",
-      "precio": "~$35.500 COP",
-      "descuento": null,
-      "cupon": "JDKH0LRU",
-      "link": "https://www.amazon.com/dp/B0HQCW377Z?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41-hgqlHwoL._SL500_.jpg",
-      "puntaje": 5,
-      "texto": "📦 Producto: Mini imanes de jarrón para nevera con flores preservadas, paquete de 9\n\n💸 Precio: ~$35.500 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: JDKH0LRU\n⚡ Ver oferta: https://www.amazon.com/dp/B0HQCW377Z?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-      "con_logo": true,
-      "precio_badge": "$35.500 COP",
-      "tienda": "amazon.",
-      "ts": 1797775266.6010318
-    },
-    {
-      "titulo": "Pistola de calafateo con 16 herramientas de eliminación de silicona",
-      "precio": "~$46.700 COP",
-      "descuento": null,
-      "cupon": "3WY6HCP8",
-      "link": "https://www.amazon.com/dp/B0HGFMMR6W?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41SdSvc4uqL._SL500_.jpg",
-      "puntaje": 5,
-      "texto": "📦 Producto: Pistola de calafateo con 16 herramientas de eliminación de silicona\n\n💸 Precio: ~$46.700 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: 3WY6HCP8\n⚡ Ver oferta: https://www.amazon.com/dp/B0HGFMMR6W?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Herramientas #Hogar",
-      "con_logo": true,
-      "precio_badge": "$46.700 COP",
-      "tienda": "amazon.",
-      "ts": 1797775330.4815345
-    },
-    {
-      "titulo": "Calendario de Adviento de labios de 12 días para adultos, mujeres",
-      "precio": "~$43.100 COP",
-      "descuento": null,
-      "cupon": "FB9Z95DB",
-      "link": "https://www.amazon.com/dp/B0FQVD958R?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51Fc+o0o9iL._SL500_.jpg",
-      "puntaje": 5,
-      "texto": "📦 Producto: Calendario de Adviento de labios de 12 días para adultos, mujeres\n\n💸 Precio: ~$43.100 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: FB9Z95DB\n⚡ Ver oferta: https://www.amazon.com/dp/B0FQVD958R?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-      "con_logo": true,
-      "precio_badge": "$43.100 COP",
-      "tienda": "amazon.",
-      "ts": 1797775395.26499
     },
     {
       "titulo": "Juego de destornilladores de trinquete de 2 piezas, 16 en 1 estándar y 7 en 1 rech",
@@ -141,5 +85,5 @@
       "ts": 1797777070.2344496
     }
   ],
-  "ultimo_envio": 1797778835.166895
+  "ultimo_envio": 1797782441.428863
 }
