@@ -8,7 +8,7 @@
     "captcha": 5886,
     "navegador_tras_captcha": 478,
     "asin": 887,
-    "api_creators": 16519,
+    "api_creators": 16523,
     "catalogo_exito": 16,
     "meli_vista_previa": 2
   },
@@ -16,7 +16,9 @@
     "segundos": 28405.0,
     "intentos": 8200
   },
-  "auto_publicadas": {},
+  "auto_publicadas": {
+    "Clubgratis": 4
+  },
   "descartes": {
     "aviso": 1
   }
