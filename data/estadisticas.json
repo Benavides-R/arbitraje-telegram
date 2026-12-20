@@ -5,21 +5,21 @@
     "fallo": 1225,
     "navegador": 683,
     "html": 2757,
-    "captcha": 5886,
+    "captcha": 5887,
     "navegador_tras_captcha": 478,
-    "asin": 887,
-    "api_creators": 16605,
+    "asin": 889,
+    "api_creators": 16610,
     "catalogo_exito": 16,
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
-    "segundos": 28405.0,
-    "intentos": 8200
+    "segundos": 28414.4,
+    "intentos": 8203
   },
   "auto_publicadas": {
     "Clubgratis": 34,
     "DescuentosTech": 25,
-    "ofertu": 9
+    "ofertu": 10
   },
   "descartes": {
     "aviso": 1
