@@ -2,7 +2,7 @@
   "conteo_por_canal": {},
   "ultimo_reporte": "2026-12-20",
   "imagenes_origen": {
-    "fallo": 1226,
+    "fallo": 1236,
     "navegador": 683,
     "html": 2757,
     "captcha": 5887,
@@ -13,14 +13,15 @@
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
-    "segundos": 28417.9,
-    "intentos": 8204
+    "segundos": 28452.9,
+    "intentos": 8214
   },
   "auto_publicadas": {
     "Clubgratis": 34,
     "DescuentosTech": 25,
     "ofertu": 19,
-    "Republicadescuentos": 1
+    "Republicadescuentos": 1,
+    "ElPromoHunter": 9
   },
   "descartes": {
     "aviso": 1
