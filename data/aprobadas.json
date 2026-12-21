@@ -2398,5 +2398,21 @@
     "precio": "$429.900 COP",
     "categoria": "#Tecnologia #PCGamer",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-21T14:00:40-05:00",
+    "canal": "ReviuDescuentos",
+    "titulo": "ChapStick Paquete Navideño Toasty Treats, bálsamos labiales",
+    "precio": "~$12.600 COP",
+    "categoria": "#Amazon #Belleza",
+    "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-21T14:01:48-05:00",
+    "canal": "ElPromoHunter",
+    "titulo": "Proteína Whey Premium 5 lb EGP Elite Gold Pure Sabor Chocolate con Creatina Monohidratada.",
+    "precio": "$204.530 COP",
+    "categoria": "#Fitness #Salud",
+    "con_imagen": true
   }
 ]
