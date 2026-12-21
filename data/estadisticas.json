@@ -9,21 +9,21 @@
     "html": 2773,
     "captcha": 5889,
     "navegador_tras_captcha": 478,
-    "asin": 891,
-    "api_creators": 16930,
+    "asin": 892,
+    "api_creators": 16935,
     "catalogo_exito": 16,
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
-    "segundos": 28737.2,
-    "intentos": 8297
+    "segundos": 28740.3,
+    "intentos": 8298
   },
   "auto_publicadas": {
     "Clubgratis": 41,
     "DescuentosTech": 29,
     "ofertu": 64,
     "Republicadescuentos": 15,
-    "ElPromoHunter": 201,
+    "ElPromoHunter": 205,
     "ReviuDescuentos": 41
   },
   "descartes": {
