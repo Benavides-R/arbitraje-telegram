@@ -1605,7 +1605,7 @@ _RE_TITULO_BASURA = re.compile(
     # título de un cargador Xiaomi.
     r"\b\d{1,3}(?:[.,]\d{3})*\s*(?:%|por\s*ciento)?\s*off\b|"
     r"off\s+en\s+compras|en\s+compras\s+desde|compra\s+m[ií]nima|"
-    r"exclusivo\s+para\s+(?:cuentas|suscriptores)|"
+    r"exclusiv[ao]\s+para\s+(?:cuentas|suscriptores|casillero)|"
     # Líneas de descuento/cupón del canal (NO son el producto). Caso real
     # 2026-12-04: "📦 Producto: - Descuento máximo 20.000" (un cargador de
     # MercadoLibre) se publicó con ese texto como nombre del producto.
@@ -1623,7 +1623,7 @@ _RE_TITULO_BASURA = re.compile(
     r"t[eé]rminos\s+y\s+condiciones|promoci[oó]n\s+v[aá]lida|"
     r"aplica\s+(?:desde|hasta)\b|vigencia\s+de\s+la\s+oferta|"
     r"nuevos\s+cupones|cupones?\s+(?:de\s+)?mercado\s*libre|"
-    r"llegaron\s+nuevos\s+descuentos|aprovecha\s+(?:antes|estos)|"
+    r"llegaron\s+nuevos\s+descuentos|aprovecha(?:r)?\s+(?:antes|estos|para)\b|"
     r"corre\s+a\s+probarlos|comparte\s+esta\s+publicaci[oó]n|"
     # Plantilla del precio ("✳Por solo✳ USD$28.80"): si la línea NO empieza
     # con '#' (el guard de abajo solo cubre ese caso), el texto de ANTES del
@@ -1729,6 +1729,9 @@ _RE_LINEA_ETIQUETA = re.compile(
     # dólares". No son el nombre del producto; el nombre viene en la línea
     # siguiente. Antes se publicaba "Producto: Agrega dos al carrito".
     r"agreg(?:a|as|ar)\b|"
+    # Aviso de casillero (ofertU: "🚚 ¡Oferta exclusiva para casillero!🇺🇸"):
+    # es una condición de envío, nunca el nombre del producto.
+    r"(?:oferta\s+)?exclusiv[ao]\s+para\s+casillero\b|"
     # Misma familia, con el verbo "aplicar": "aplicar cupón 70 dólares" /
     # "Aplicar el cupón antes de pagar". Caso real 2026-12-08 (B0H1DQ3QH5).
     # Y con "activar", que es como lo escribe ReviuDescuentos:
@@ -1769,7 +1772,7 @@ def _limpiar_candidata(texto_bruto):
     promocional)."""
     if _es_linea_etiqueta(texto_bruto):
         return None
-    limpia = re.sub(r"https?://\S+", "", texto_bruto).strip()
+    limpia = html.unescape(re.sub(r"https?://\S+", "", texto_bruto)).strip()
     limpia = re.sub(r"[^\w\sÁÉÍÓÚáéíóúÑñ.,%()'\u2019+/–—-]", "", limpia).strip()
     limpia = re.sub(r"\s+", " ", limpia)
     # ofertU pega el aviso al final del nombre en la MISMA línea:
@@ -1880,7 +1883,7 @@ def _titulo_de_respaldo(texto_original):
             continue  # línea de puros hashtags, no es el título
         if _es_linea_etiqueta(bruta):
             continue  # campo del canal (cupón/precio/compra/aviso), no el producto
-        limpia = re.sub(r"https?://\S+", "", bruta).strip()
+        limpia = html.unescape(re.sub(r"https?://\S+", "", bruta)).strip()
         limpia = re.sub(r"[^\w\sÁÉÍÓÚáéíóúÑñ.,%()'\u2019+/–—-]", "", limpia).strip()
         limpia = re.sub(r"^\s*amazon\.?\s*", "", limpia, flags=re.IGNORECASE).strip()
         limpia = re.sub(r"^\s*(?:producto|oferta)\s*:?\s*", "", limpia, flags=re.IGNORECASE).strip()
@@ -1920,21 +1923,25 @@ CATEGORIAS_HASHTAGS = {
                ["#Gaming", "#Videojuegos"]),
     "computo": (["laptop", "portatil", "computador", "computadora", "pc", "monitor",
                  "teclado", "mouse", "raton", "ram", "memoria ram", "ssd", "disco duro",
-                 "disco externo", "tarjeta grafica", "procesador", "tablet", "ipad",
+                 "disco externo", "tarjeta grafica", "procesador",
                  "webcam", "router", "hub usb", "cargador laptop"],
                 ["#Tecnologia", "#PCGamer"]),
     "celulares": (["celular", "iphone", "samsung galaxy", "galaxy",
+                   "tablet", "ipad",
                    "funda celular", "funda para celular", "mica", "carcasa",
                    "cargador celular", "carga inalambrica", "power bank"],
                   ["#Celulares", "#Tecnologia"]),
-    "seguridad": (["camara", "camaras", "camara de seguridad", "camara espia",
+    "seguridad": (["camara de seguridad", "camara espia", "camara ip",
                    "videovigilancia", "seguridad", "alarma", "cerradura",
                    "cerradura inteligente", "sensor", "timbre inteligente",
                    "rastreador", "localizador", "gps", "detector de humo"],
                   ["#Seguridad", "#Tecnologia"]),
     "hogar": (["cocina", "hogar", "electrodomestico", "aspiradora", "licuadora", "freidora",
                "freidora de aire", "olla", "organizador", "decoracion", "ventilador",
-               "purificador de aire", "bombillo inteligente"],
+               "purificador de aire", "bombillo inteligente",
+               "taza", "tazas", "cafe", "cafetera", "manta", "cobija",
+               "sabana", "sabanas", "almohada", "edredon", "edredones",
+               "toalla", "cortina", "cortinas", "vajilla"],
               ["#Hogar", "#Cocina"]),
     "belleza": (["maquillaje", "skincare", "perfume", "crema facial", "secador",
                  "plancha de cabello", "cuidado personal", "cepillo electrico"],
@@ -1955,8 +1962,10 @@ CATEGORIAS_HASHTAGS = {
     "mascotas": (["mascota", "perro", "gato", "cachorro", "comedero", "correa",
                   "arenero", "transportadora mascota"],
                  ["#Mascotas", "#PetLovers"]),
-    "juguetes": (["juguete", "juguetes", "muñeca", "lego", "peluche", "juego de mesa",
-                  "drone", "dron"],
+    "juguetes": (["juguete", "juguetes", "muneca", "muñeca", "lego", "peluche",
+                  "juego de mesa", "drone", "dron", "tren", "pista", "pistas",
+                  "nino", "nina", "ninos", "ninas", "infantil", "didactico",
+                  "rompecabezas"],
                  ["#Juguetes", "#Niños"]),
     "oficina": (["oficina", "papeleria", "escritorio", "silla oficina", "silla ergonomica",
                  "impresora", "proyector"],
@@ -2064,9 +2073,13 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     texto_minimo = f" · {minimo_cupon}" if minimo_cupon else ""
     hashtags = generar_hashtags(titulo, texto_original)
 
-    lineas = [f"📦 <b>Producto:</b> {html.escape(titulo) if titulo else 'Oferta encontrada'}", ""]
+    # quote=False: en Telegram el HTML solo necesita escapar &, < y >;
+    # con quote=True el apóstrofe ' se volvía &#x27; y salía literal en el
+    # nombre del producto ("Levi&#x27;s", "Women&#x27;s"). El href sí usa
+    # quote=True más abajo (ahí un " sí rompería el atributo).
+    lineas = [f"📦 <b>Producto:</b> {html.escape(titulo, quote=False) if titulo else 'Oferta encontrada'}", ""]
     if calificacion:
-        lineas.append(f"⭐️ Calificación: {html.escape(calificacion)}")
+        lineas.append(f"⭐️ Calificación: {html.escape(calificacion, quote=False)}")
     if precio:
         # Amazon: si el canal escribió el precio anterior ("$76.215 COP
         # (original $191.898 COP)"), se muestra al lado para que se vea el
@@ -2076,8 +2089,8 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
             if es_amazon
             else None
         )
-        sufijo = f" {html.escape(anterior)}" if anterior else ""
-        lineas.append(f"💸 Precio: {html.escape(precio)}{sufijo}")
+        sufijo = f" {html.escape(anterior, quote=False)}" if anterior else ""
+        lineas.append(f"💸 Precio: {html.escape(precio, quote=False)}{sufijo}")
     if badges:
         lineas.append(" | ".join(badges))
     # Uno o varios cupones: cada código va en su propio <code> (se copia por
@@ -2085,7 +2098,7 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     # Los códigos van en <code> (se copian con un toque); "Seleccionable 29%"
     # va como texto normal porque no se copia, se activa en la página.
     _partes_cupon = [
-        ("<code>" + html.escape(c) + "</code>") if re.match(r"^[A-Za-z0-9-]{3,20}$", c) else html.escape(c)
+        ("<code>" + html.escape(c, quote=False) + "</code>") if re.match(r"^[A-Za-z0-9-]{3,20}$", c) else html.escape(c, quote=False)
         for c in cupon
     ]
     if cupon:

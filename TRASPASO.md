@@ -1401,3 +1401,40 @@ sale en Telegram/Facebook (con logo y badge de precio), no la foto limpia.
 emojis y enlaces, datos de foto de marca, caption sin numeración, respaldo por
 fallo de foto/envío, corte de 1024, reconstrucción con logo, descarga limpia,
 y las anteriores).
+
+## 13.18 Nombres de producto y categorías corregidos (20-dic-2026)
+
+**Pedido.** Corregir ofertas que salían con el nombre mal (apóstrofes raros,
+títulos genéricos) y con categorías/hashtags equivocados.
+
+**Cambio (solo `revisar_canales.py` y prueba nueva; nada más del bot se tocó).**
+- `reescribir_texto()`: el texto visible ahora usa `html.escape(..., quote=False)`
+  (Telegram solo necesita escapar `&`, `<` y `>`). Antes `quote=True` convertía
+  el apóstrofe en `&#x27;` y se publicaba "Levi&#x27;s", "Women&#x27;s". El
+  `href` del enlace de cupón conserva `quote=True`.
+- `_limpiar_candidata()` y `_titulo_de_respaldo()`: aplican `html.unescape`
+  antes de limpiar, por si el canal trae entidades HTML literales.
+- Títulos genéricos rechazados:
+  - "Aprovecha para ahorrar…" se agregó a `_RE_TITULO_BASURA` (no a
+    `_RE_TITULO_ANUNCIO`, para no descartar la oferta completa). Así
+    `_extraer_titulo` devuelve None y MercadoLibre entra por
+    `_titulo_desde_slug` (ej. "Consola nintendo switch tlo zelda edicion
+    aniversario").
+  - "exclusiva para casillero" se agregó a `_RE_TITULO_BASURA` y a
+    `_RE_LINEA_ETIQUETA` (aviso de envío de ofertU), para que suba el nombre
+    real de la línea anterior al precio.
+- `CATEGORIAS_HASHTAGS`:
+  - `seguridad`: se quitaron "camara"/"camaras" sueltos; quedan frases
+    específicas ("camara de seguridad", "camara espia", "camara ip",
+    "videovigilancia").
+  - `hogar`: se agregaron taza(s), cafe, cafetera, manta, cobija, sabana(s),
+    almohada, edredon(es), toalla, cortina(s), vajilla.
+  - `juguetes`: se agregaron tren, pista(s), nino/nina/ninos/ninas, infantil,
+    didactico, rompecabezas (y "muneca" sin tilde).
+  - `computo` → `celulares`: "tablet" e "ipad" se movieron a `celulares`
+    (hashtags `#Celulares #Tecnologia`, sin `#PCGamer`).
+
+**Pruebas.** Nuevo `test_nombres_categorias.py` (9 pruebas): apóstrofe sin
+`&#x27;`, entidad literal decodificada, "Aprovecha para ahorrar" descartado y
+slug de MercadoLibre, "exclusiva para casillero" descartado, y categorías de
+taza, tren, manta y tablet. Suite completa: 51/51 OK.
