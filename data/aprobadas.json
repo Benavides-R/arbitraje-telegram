@@ -2414,5 +2414,13 @@
     "precio": "$204.530 COP",
     "categoria": "#Fitness #Salud",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-21T16:31:04-05:00",
+    "canal": "ElPromoHunter",
+    "titulo": "STANLEY Quencher H2.0 Flow State - Vaso de 30 onzas (887 ml), color escarcha.",
+    "precio": "~$71.200 COP (antes $142.300 COP)",
+    "categoria": "#Hogar #Cocina",
+    "con_imagen": true
   }
 ]
