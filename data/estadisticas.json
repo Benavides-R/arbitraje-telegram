@@ -6,11 +6,11 @@
   "imagenes_origen": {
     "fallo": 1314,
     "navegador": 688,
-    "html": 2782,
+    "html": 2784,
     "captcha": 5889,
     "navegador_tras_captcha": 478,
     "asin": 892,
-    "api_creators": 17037,
+    "api_creators": 17045,
     "catalogo_exito": 16,
     "meli_vista_previa": 2
   },
@@ -19,12 +19,12 @@
     "intentos": 8302
   },
   "auto_publicadas": {
-    "Clubgratis": 41,
+    "Clubgratis": 42,
     "DescuentosTech": 29,
     "ofertu": 83,
     "Republicadescuentos": 17,
-    "ElPromoHunter": 265,
-    "ReviuDescuentos": 42
+    "ElPromoHunter": 269,
+    "ReviuDescuentos": 43
   },
   "descartes": {
     "aviso": 1
