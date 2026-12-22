@@ -247,11 +247,15 @@ def _limpiar_link_amazon_corto(link):
     return link_limpio
 
 
-def limpiar_link_tienda(link, dominio):
+def limpiar_link_tienda(link, dominio, texto=None):
     """
     Quita todo el 'ruido' de tracking que traía el link original (del canal
     de origen) y deja solo lo esencial: dominio + identificador de producto.
     Devuelve None si el link no es un producto válido (ej. página de error).
+
+    texto (opcional): mensaje original del canal. Solo se usa en MercadoLibre
+    cuando el link cae en un perfil social, para confirmar que el producto
+    extraído de la página coincide con el título de la oferta.
     """
     if dominio == "amazon.":
         if "/errors/" in link or "/error/" in link:
@@ -309,7 +313,7 @@ def limpiar_link_tienda(link, dominio):
         return link_limpio
 
     if dominio == "mercadolibre.com":
-        return _limpiar_link_meli(link)
+        return _limpiar_link_meli(link, texto=texto)
 
     if dominio == "exito.com":
         return _limpiar_link_exito(link)
@@ -452,13 +456,158 @@ def _resolver_acortador_meli(link):
 _IMAGEN_SOCIAL_MELI = {}
 
 
-def _producto_desde_social_meli(link):
-    """Los links meli.la de ElPromoHunter caen en /social/<perfil>?ref=...
-    Esa página es el perfil del afiliado, pero el parámetro 'ref' hace que
-    el primer polycard sea el producto compartido. Se lee ese primer
-    producto del estado JSON de la página y se devuelve (URL real, imagen).
+# Palabras que aparecen en el título de casi cualquier oferta (colores,
+# categorías, atributos genéricos) y no sirven para confirmar que el producto
+# del perfil social es el mismo. Evitan que "color negro" o "smart" hagan
+# pasar un producto equivocado como si coincidiera.
+_PALABRAS_PRODUCTO_SOCIAL_IGNORADAS = frozenset({
+    "para", "con", "los", "las", "del", "una", "uno", "unos", "unas", "por",
+    "que", "como", "desde", "hasta", "sin", "entre", "sobre", "este", "esta",
+    "estos", "estas", "mas", "muy", "solo", "tambien", "segun", "todo", "toda",
+    "producto", "oferta", "precio", "original", "originales", "calificacion",
+    "cupon", "envio", "gratis", "mercado", "libre", "amazon", "tienda", "marca",
+    "nuevo", "nueva", "nuevos", "nuevas", "calidad", "alta", "mejor",
+    "color", "colores", "negro", "negra", "negros", "negras", "blanco",
+    "blanca", "blancos", "blancas", "gris", "grises", "azul", "azules",
+    "rojo", "roja", "rojos", "rojas", "verde", "verdes", "amarillo",
+    "naranja", "rosa", "dorado", "plateado", "hombre", "mujer", "nino",
+    "nina", "ninos", "ninas", "unisex", "talla", "tallas", "medida",
+    "medidas", "pulgada", "pulgadas", "pack", "kit", "set", "juego",
+    "juegos", "pieza", "piezas", "unidad", "unidades", "par", "pares",
+    # Categorías genéricas (el modelo/marca sí distingue; la categoría no).
+    "audifono", "audifonos", "auricular", "auriculares", "parlante",
+    "parlantes", "altavoz", "altavoces", "bocina", "bocinas", "soundbar",
+    "reloj", "relojes", "smartwatch", "pulsera", "pulseras", "celular",
+    "celulares", "telefono", "telefonos", "smartphone", "tablet", "tablets",
+    "computador", "computadora", "computadores", "portatil", "portatiles",
+    "laptop", "laptops", "monitor", "monitores", "televisor", "televisores",
+    "camara", "camaras", "webcam", "consola", "consolas", "videojuego",
+    "videojuegos", "control", "mando", "gamepad", "teclado", "teclados",
+    "mouse", "raton", "cargador", "cargadores", "cable", "cables", "bateria",
+    "baterias", "power", "bank", "mochila", "bolso", "bolsos", "maleta",
+    "maletas", "zapato", "zapatos", "tenis", "zapatilla", "zapatillas",
+    "sandalia", "sandalias", "camisa", "camisas", "camiseta", "camisetas",
+    "blusa", "blusas", "pantalon", "pantalones", "jean", "jeans", "chaqueta",
+    "chaquetas", "abrigo", "vestido", "vestidos", "faja", "fajas", "ropa",
+    "silla", "sillas", "escritorio", "mesa", "mesas", "cama", "camas",
+    "colchon", "colchones", "almohada", "almohadas", "sabana", "sabanas",
+    "cobija", "cobijas", "manta", "mantas", "cortina", "cortinas", "cocina",
+    "licuadora", "cafetera", "freidora", "olla", "ollas", "aspiradora",
+    "ventilador", "ventiladores", "nevera", "microondas", "estufa", "lavadora",
+    "organizador", "juguete", "juguetes", "peluche", "maquillaje", "perfume",
+    "crema", "secador", "cepillo", "proteina", "suplemento", "vitamina",
+    "gimnasio", "deporte", "herramienta", "herramientas", "taladro",
+    # Atributos / marketing genéricos.
+    "smart", "inteligente", "inteligentes", "inalambrico", "inalambrica",
+    "inalambricos", "inalambricas", "bluetooth", "wifi", "usb", "hdmi",
+    "led", "lcd", "oled", "qled", "uhd", "fhd", "ips", "full", "gamer",
+    "gaming", "premium", "plus", "pro", "max", "mini", "ultra", "active",
+    "recargable", "resistente", "impermeable", "funciones", "seguimiento",
+    "actividad", "salud", "deportivo", "deportiva", "deportivos",
+    "deportivas", "casual", "casuales", "elegante", "elegantes", "moderno",
+    "moderna", "comodo", "comoda", "comodos", "comodas", "ergonomico",
+    "ergonomica",
+})
 
-    Devuelve (None, None) si la página no trae un producto reconocible."""
+# Mínimo de palabras distintivas que deben coincidir con el slug del producto.
+# Sin esto, una sola palabra genérica compartida ("smart", "inalambrico"...)
+# podría hacer pasar otro producto como si fuera el de la oferta.
+_MIN_COINCIDENCIAS_PRODUCTO_SOCIAL = 2
+
+
+def _titulo_pista_social(texto):
+    """Título estimado del mensaje (sin IA) para validar el producto que
+    devuelve el perfil social de MercadoLibre."""
+    if not texto:
+        return None
+    try:
+        titulo = _titulo_del_canal(texto)
+        if not titulo or _es_titulo_basura(titulo):
+            titulo = _titulo_de_respaldo(texto)
+    except Exception:
+        titulo = None
+    return titulo
+
+
+def _palabras_distintivas_social(titulo):
+    normalizado = _sin_tildes((titulo or "").lower())
+    return {
+        p for p in re.findall(r"[a-z0-9]+", normalizado)
+        if len(p) >= 3 and p not in _PALABRAS_PRODUCTO_SOCIAL_IGNORADAS
+        and not p.isdigit()
+    }
+
+
+def _puntaje_producto_social(titulo, url):
+    """Cuenta cuántas palabras distintivas del título aparecen en el slug
+    del producto. 0 = el producto de la URL no coincide con la oferta."""
+    if not titulo or not url:
+        return 0
+    palabras_titulo = _palabras_distintivas_social(titulo)
+    if not palabras_titulo:
+        return 0
+    try:
+        ruta = _sin_tildes(urlsplit(url).path.lower())
+    except Exception:
+        ruta = _sin_tildes((url or "").lower())
+    palabras_url = {p for p in re.findall(r"[a-z0-9]+", ruta) if len(p) >= 3}
+    puntaje = 0
+    for palabra in palabras_titulo:
+        if palabra in palabras_url:
+            puntaje += 1
+        elif len(palabra) >= 5 and any(
+            len(candidata) >= 5 and (palabra in candidata or candidata in palabra)
+            for candidata in palabras_url
+        ):
+            puntaje += 1
+    return puntaje
+
+
+def _candidatos_sociales_meli(data):
+    """URLs de producto que trae la página del perfil social, en el orden en
+    que aparecen. El primer polycard es el compartido cuando MercadoLibre
+    respeta el parámetro 'ref'; los demás suelen ser recomendaciones."""
+    candidatos = []
+
+    def _agregar(url, params=""):
+        if not url or "mercadolibre." not in url:
+            return
+        completo = f"{url}{params or ''}"
+        if not completo.startswith("http"):
+            completo = "https://" + completo
+        if completo not in candidatos:
+            candidatos.append(completo)
+
+    def _recorrer(obj):
+        if isinstance(obj, dict):
+            polycards = obj.get("polycards")
+            if isinstance(polycards, list):
+                for card in polycards:
+                    if not isinstance(card, dict):
+                        continue
+                    metadata = card.get("metadata") or {}
+                    _agregar(metadata.get("url"), metadata.get("url_params"))
+            for valor in obj.values():
+                _recorrer(valor)
+        elif isinstance(obj, list):
+            for valor in obj:
+                _recorrer(valor)
+
+    _recorrer(data)
+    return candidatos
+
+
+def _producto_desde_social_meli(link, texto=None):
+    """Los links meli.la de ElPromoHunter caen en /social/<perfil>?ref=...
+    Esa página es el perfil del afiliado; cuando MercadoLibre respeta el
+    'ref', el primer polycard es el producto compartido. Desde IPs de
+    servidor a veces devuelve una vitrina genérica (p. ej. /lists) con
+    productos que NO son el de la oferta, así que con `texto` se valida que
+    el producto elegido coincida con el título del mensaje; si ninguno
+    coincide se devuelve (None, None) para no publicar otro producto.
+
+    Devuelve (URL real, imagen) o (None, None) si no hay un producto
+    reconocible/coincidente."""
     try:
         resp = requests.get(link, headers=HEADERS, timeout=20, allow_redirects=True)
     except Exception as e:
@@ -482,46 +631,57 @@ def _producto_desde_social_meli(link):
         resp.text, re.DOTALL,
     )
     if not match:
-        return None, imagen
+        return None, None
 
     cuerpo = match.group(1)
     # El script arranca con "_n.ctx.r=" y puede traer más JS después del
     # JSON; raw_decode se queda solo con el objeto JSON.
     inicio = cuerpo.find("{")
     if inicio < 0:
-        return None, imagen
+        return None, None
     try:
         data, _ = json.JSONDecoder().raw_decode(cuerpo[inicio:])
     except (ValueError, TypeError):
-        return None, imagen
+        return None, None
 
-    def _primer_polycard(obj):
-        if isinstance(obj, dict):
-            polycards = obj.get("polycards")
-            if isinstance(polycards, list):
-                for card in polycards:
-                    metadata = card.get("metadata") or {}
-                    url = metadata.get("url")
-                    if url and "mercadolibre." in url:
-                        params = metadata.get("url_params") or ""
-                        return f"{url}{params}"
-            for valor in obj.values():
-                encontrado = _primer_polycard(valor)
-                if encontrado:
-                    return encontrado
-        elif isinstance(obj, list):
-            for valor in obj:
-                encontrado = _primer_polycard(valor)
-                if encontrado:
-                    return encontrado
-        return None
+    candidatos = _candidatos_sociales_meli(data)
+    if not candidatos:
+        return None, None
 
-    producto = _primer_polycard(data)
-    if not producto:
-        return None, imagen
-    if not producto.startswith("http"):
-        producto = "https://" + producto
-    return producto, imagen
+    # Sin texto (p. ej. un link secundario) se mantiene el comportamiento
+    # anterior: el primer polycard de la página.
+    if not texto:
+        return candidatos[0], imagen
+
+    titulo = _titulo_pista_social(texto)
+    if not titulo:
+        print("[SKIP] MercadoLibre: perfil social sin título de oferta para "
+              "validar que el producto sea el mismo")
+        return None, None
+
+    palabras = _palabras_distintivas_social(titulo)
+    if len(palabras) < _MIN_COINCIDENCIAS_PRODUCTO_SOCIAL:
+        print(f"[SKIP] MercadoLibre: el título de la oferta ('{titulo}') no "
+              "tiene suficientes palabras distintivas para confirmar el "
+              "producto del perfil social")
+        return None, None
+
+    mejor = None
+    mejor_puntaje = 0
+    for candidato in candidatos:
+        puntaje = _puntaje_producto_social(titulo, candidato)
+        if puntaje > mejor_puntaje:
+            mejor, mejor_puntaje = candidato, puntaje
+    if not mejor or mejor_puntaje < _MIN_COINCIDENCIAS_PRODUCTO_SOCIAL:
+        print(f"[SKIP] MercadoLibre: el perfil social no trae el producto de "
+              f"la oferta ('{titulo}'), se descarta para no publicar otro producto")
+        return None, None
+
+    # og:image solo es confiable si el producto elegido es el primero de la
+    # página (el compartido con 'ref'); si se encontró más abajo, se omite
+    # para no poner la foto de otro producto.
+    imagen_valida = imagen if mejor == candidatos[0] else None
+    return mejor, imagen_valida
 
 
 def _desenvolver_verificacion_meli(link, intentos=3):
@@ -544,29 +704,36 @@ def _desenvolver_verificacion_meli(link, intentos=3):
 _PERFILES_MELI_AVISADOS = set()
 
 
-def _avisar_perfil_meli(link):
+def _avisar_perfil_meli(link, link_original=None):
     """Un link de perfil/vitrina no dice CUÁL producto es, así que la oferta
-    no se puede publicar con ese link. Se avisa al admin UNA vez por link en
-    la corrida, para que mande el link del producto y no se pierda la oferta."""
-    partes = urlsplit(link)
+    no se puede publicar con ese link. Se avisa al admin UNA vez por link
+    original en la corrida (varios meli.la distintos pueden caer en el mismo
+    perfil social, y cada oferta perdida necesita su propio aviso), para que
+    mande el link del producto y no se pierda la oferta."""
+    partes = urlsplit(link_original or link)
     clave = f"{partes.netloc.lower()}{partes.path}".rstrip("/")
     if clave in _PERFILES_MELI_AVISADOS:
         return
     _PERFILES_MELI_AVISADOS.add(clave)
+    texto_link = f"Link: {link_original or link}"
+    if link_original and link_original != link:
+        texto_link += f"\nAbrió en: {link}"
     enviar_alerta(
         "⚠️ Oferta de MercadoLibre descartada: el link abre un perfil/vitrina "
-        "y no se pudo sacar de ahí el producto compartido.\n\n"
-        f"Link: {link}\n\n"
+        "y no se pudo confirmar el producto compartido (o la página devolvió "
+        "otro producto que no coincide con la oferta).\n\n"
+        f"{texto_link}\n\n"
         "Mándame el link del producto (abre el producto, Compartir, Copiar link) "
         "y la publico con tu afiliado."
     )
 
 
-def _limpiar_link_meli(link):
+def _limpiar_link_meli(link, texto=None):
     """Deja solo dominio + ruta del producto, sin ningún parámetro de tracking
     (matt_tool, matt_word, ref, forceInApp...). Devuelve None si no es una
     página de producto -- ej. el perfil social /social/mmXXXX, que es una
     lista y no se puede publicar como una oferta."""
+    link_original = link
     if _es_acortador_meli(link):
         link = _resolver_acortador_meli(link)
         if not link:
@@ -588,11 +755,12 @@ def _limpiar_link_meli(link):
         # ElPromoHunter comparte con meli.la y el redirect cae en su perfil
         # social. El primer producto del perfil es el que se compartió; se
         # saca de la página y se sigue con ese link real.
-        producto, imagen_social = _producto_desde_social_meli(link)
+        producto, imagen_social = _producto_desde_social_meli(link, texto=texto)
         if not producto:
             print("[SKIP] MercadoLibre: el link es un perfil social y no se "
                   "pudo extraer el producto compartido")
-            _avisar_perfil_meli(link)
+            original = link_original if link_original != link else None
+            _avisar_perfil_meli(link, link_original=original)
             return None
         print(f"[INFO] MercadoLibre: producto extraído del perfil social: {producto}")
         link = _desenvolver_verificacion_meli(producto)
@@ -2551,7 +2719,7 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
         print(f"[SKIP] {oferta_id}: tienda {dominio} está en TIENDAS_IGNORADAS, se descarta sin gastar tiempo")
         return
 
-    link_limpio = limpiar_link_tienda(link_final, dominio)
+    link_limpio = limpiar_link_tienda(link_final, dominio, texto=texto_analisis)
     if not link_limpio:
         print(f"[SKIP] Link de {dominio} inválido o roto, se descarta")
         return
