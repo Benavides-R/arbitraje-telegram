@@ -1,4 +1,19 @@
 {
-  "pendientes": [],
-  "ultimo_envio": 1797911445.9021661
+  "pendientes": [
+    {
+      "titulo": "Vaporizador de viaje para ropa, vaporizador de viaje de 100-240 V y plancha 2 en 1 con cal",
+      "precio": "~$66.500 COP",
+      "descuento": null,
+      "cupon": "D0U3JD28",
+      "link": "https://www.amazon.com/dp/B0GKP29MLK?smid=A1YAUAQKHJM6HZ&tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/416rA5cKXBL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: Vaporizador de viaje para ropa, vaporizador de viaje de 100-240 V y plancha 2 en 1 con cal\n\n💸 Precio: ~$66.500 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: D0U3JD28\n⚡ Ver oferta: https://www.amazon.com/dp/B0GKP29MLK?smid=A1YAUAQKHJM6HZ&tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+      "con_logo": true,
+      "precio_badge": "$66.500 COP",
+      "tienda": "amazon.",
+      "ts": 1797948252.897972
+    }
+  ],
+  "ultimo_envio": 1797948252.9023306
 }
