@@ -533,8 +533,8 @@ def _palabras_distintivas_social(titulo):
     normalizado = _sin_tildes((titulo or "").lower())
     return {
         p for p in re.findall(r"[a-z0-9]+", normalizado)
-        if len(p) >= 3 and p not in _PALABRAS_PRODUCTO_SOCIAL_IGNORADAS
-        and not p.isdigit()
+        if (len(p) >= 3 or (len(p) == 2 and p.isdigit()))
+        and p not in _PALABRAS_PRODUCTO_SOCIAL_IGNORADAS
     }
 
 
@@ -550,7 +550,10 @@ def _puntaje_producto_social(titulo, url):
         ruta = _sin_tildes(urlsplit(url).path.lower())
     except Exception:
         ruta = _sin_tildes((url or "").lower())
-    palabras_url = {p for p in re.findall(r"[a-z0-9]+", ruta) if len(p) >= 3}
+    palabras_url = {
+        p for p in re.findall(r"[a-z0-9]+", ruta)
+        if len(p) >= 3 or (len(p) == 2 and p.isdigit())
+    }
     puntaje = 0
     for palabra in palabras_titulo:
         if palabra in palabras_url:

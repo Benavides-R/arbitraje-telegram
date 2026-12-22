@@ -241,7 +241,7 @@ class ProductoDesdeSocialMeliTest(unittest.TestCase):
                 "Audífonos JBL Quantum 50, color negro",
                 "https://www.mercadolibre.com.co/" + URL_JBL,
             ),
-            2,
+            3,
         )
         self.assertEqual(
             rc._puntaje_producto_social(
@@ -249,6 +249,21 @@ class ProductoDesdeSocialMeliTest(unittest.TestCase):
                 "https://www.mercadolibre.com.co/" + URL_TV,
             ),
             0,
+        )
+        # El número de modelo (13) ayuda a confirmar el producto correcto.
+        self.assertEqual(
+            rc._puntaje_producto_social(
+                "Kit Instax Mini 13",
+                "https://www.mercadolibre.com.co/kit-instax-mini-13/up/MCOU5908511847",
+            ),
+            2,
+        )
+        self.assertEqual(
+            rc._puntaje_producto_social(
+                "Kit Instax Mini 13",
+                "https://www.mercadolibre.com.co/kit-instax-mini-12/up/MCOU5908511847",
+            ),
+            1,
         )
 
     def test_titulo_sin_palabras_suficientes_no_publica(self):
