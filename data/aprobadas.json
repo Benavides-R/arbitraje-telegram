@@ -2422,5 +2422,13 @@
     "precio": "~$71.200 COP (antes $142.300 COP)",
     "categoria": "#Hogar #Cocina",
     "con_imagen": true
+  },
+  {
+    "fecha": "2026-12-22T13:01:45-05:00",
+    "canal": "ElPromoHunter",
+    "titulo": "Optimum Nutrition Creatina Micronizada Sin Sabor 300 g",
+    "precio": "$80.651 COP",
+    "categoria": "#Ofertas #Descuentos",
+    "con_imagen": true
   }
 ]

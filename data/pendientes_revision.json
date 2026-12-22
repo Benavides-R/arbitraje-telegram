@@ -739,16 +739,6 @@
     "auto_bloqueada": true,
     "message_id": 35517
   },
-  "ElPromoHunter:99535": {
-    "texto": "📦 <b>Producto:</b> Optimum Nutrition Creatina Micronizada Sin Sabor 300 g\n\n⭐️ Calificación: 4.8 (2.886)\n💸 Precio: $80.651 COP\n⚡ Ver oferta: https://www.mercadolibre.com.co/optimum-nutrition-creatina-micronizada-sin-sabor-300g/p/MCO61812340?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-    "url_imagen": "https://http2.mlstatic.com/D_NQ_NP_732025-MLA121860910743_112026-P.webp",
-    "creado": 1797959842.6551547,
-    "texto_original": "🛒 Oferta de Mercado Libre 🛒\n\n📦 Producto: Optimum Nutrition Creatina Micronizada Sin Sabor 300 g\n\n⭐️ Calificación: 4.8 (2.886)\n💸 Precio: $80.651 COP (original $169.900 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Mercado Libre: https://meli.la/1Qkoz5T\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad",
-    "asin": "MELI:MCO61812340",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 35518
-  },
   "ReviuDescuentos:118771": {
     "texto": "📦 <b>Producto:</b> TRYWISH Sujetador de lactancia inalámbrico para maternidad\n\n💸 Precio: ~$17.800 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>UINXL78X</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0GZKFB651?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
     "url_imagen": "https://m.media-amazon.com/images/I/31PvLwEAx6L._SL500_.jpg",
@@ -788,5 +778,15 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 35524
+  },
+  "ElPromoHunter:99554": {
+    "texto": "📦 <b>Producto:</b> Celular Motorola Edge 70 Fusión 5G Dual Sim, 256 GB de almacenamiento y 12 GB de RAM.\n\n⭐️ Calificación: 4.9 (75)\n💸 Precio: $1.149.900 COP\n⚡ Ver oferta: https://www.mercadolibre.com.co/celular-motorola-edge-70-fusion-5g-dual-sim-256gb-8gb-ram-negro-sihouette/p/MCO70098454?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
+    "url_imagen": null,
+    "creado": 1797963511.6760805,
+    "texto_original": "🛒 Oferta de Mercado Libre 🛒\n\n📦 Producto: Celular Motorola Edge 70 Fusión 5G Dual Sim, 256 GB de almacenamiento y 12 GB de RAM.\n\n⭐️ Calificación: 4.9 (75)\n💸 Precio: $1.149.900 COP (original $3.499.900 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Mercado Libre: https://meli.la/18hXSey\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #tecnologia",
+    "asin": "MELI:MCO70098454",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "message_id": 35531
   }
 }
