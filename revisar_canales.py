@@ -2305,7 +2305,7 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
         lineas.append(f"➕ Suma este para llegar al mínimo: {link_secundario}")
 
     # Enlace de la prueba de Prime: cuando la oferta muestra la insignia
-    # "🅿️ ¡Envío Gratis Con PRIME!" o la de "🅿️ Solo con Prime" (badges.py),
+    # de envío con PRIME o la de "🅿️ Solo con Prime" (badges.py),
     # y va justo debajo de "Ver oferta". En el segundo caso el precio exige
     # Prime, así que el enlace también sirve. Se arma con el tag de
     # config.py, así que se publica con el tag real: el mensaje de revisión

@@ -14,11 +14,24 @@ import re
 import unicodedata
 
 # Texto EXACTO de cada insignia, tal como aparece en el mensaje publicado.
+# Envío gratis / elegible / Prime ahora avisan "e IMPUESTOS INCLUIDOS",
+# igual que ReviuDescuentos desde el 24-dic-2026. Casillero NO lo dice:
+# en casillero el impuesto de importación no viene incluido en el precio.
 BADGE_ENVIO_CASILLERO = "📦 Requiere Casillero USA"
-BADGE_ENVIO_PRIME = "🅿️ ¡Envío Gratis Con PRIME!"
-BADGE_ENVIO_ELEGIBLE = "🚚 ¡Elegible para envío GRATIS!"
-BADGE_ENVIO_GRATIS = "🚚 ¡Envío GRATIS!"
+BADGE_ENVIO_PRIME = "🅿️ ¡Envío Gratis Con PRIME e IMPUESTOS INCLUIDOS!"
+BADGE_ENVIO_ELEGIBLE = "🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!"
+BADGE_ENVIO_GRATIS = "🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!"
 BADGE_RELAMPAGO = "⚡️¡Oferta Relámpago!"
+
+# Textos ANTERIORES de las insignias de envío (antes del aviso de impuestos).
+# Ya no se escriben, pero detectar_envio() los tiene que seguir reconociendo
+# para que los mensajes viejos guardados (pendientes/aprobados) no pierdan
+# su envío.
+BADGES_ENVIO_ANTERIORES = [
+    ("prime", "🅿️ ¡Envío Gratis Con PRIME!"),
+    ("elegible", "🚚 ¡Elegible para envío GRATIS!"),
+    ("gratis", "🚚 ¡Envío GRATIS!"),
+]
 
 # NO es una insignia de ENVÍO: dice que el PRECIO de la oferta es solo para
 # miembros Prime. Va aparte y NUNCA entra en BADGES_ENVIO, para que
@@ -56,8 +69,12 @@ def _nucleo(insignia):
 
 
 # (valor, nucleo de la insignia) calculado una sola vez, en orden de
-# mas especifico a mas generico.
-_NUCLEOS = [(valor, _nucleo(insignia)) for valor, insignia in BADGES_ENVIO]
+# mas especifico a mas generico. Los nucleos de los textos anteriores van
+# despues: solo empatan cuando el texto no trae la insignia nueva.
+_NUCLEOS = [
+    (valor, _nucleo(insignia))
+    for valor, insignia in BADGES_ENVIO + BADGES_ENVIO_ANTERIORES
+]
 
 
 def detectar_envio(texto):

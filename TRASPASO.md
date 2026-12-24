@@ -1438,3 +1438,50 @@ títulos genéricos) y con categorías/hashtags equivocados.
 `&#x27;`, entidad literal decodificada, "Aprovecha para ahorrar" descartado y
 slug de MercadoLibre, "exclusiva para casillero" descartado, y categorías de
 taza, tren, manta y tablet. Suite completa: 51/51 OK.
+
+## 13.19 Aviso de impuestos/importación en las insignias de envío (24-dic-2026)
+
+**Pedido.** ReviuDescuentos ya implementó el aviso de impuestos/importación
+en su mensaje; replicarlo en el nuestro. El 19% aplica a compras
+internacionales (IVA del 19% desde el 1-ene-2027 en compras hasta US$200,
+según el mensaje del propio canal Reviu del 21-dic); MercadoLibre sigue tal
+cual. No inventar causas ni datos: solo se replicó el texto que ya usa Reviu.
+
+**Verificado en ReviuDescuentos (`t.me/s/`).** Del 17 al 23-dic: 0 mensajes
+con "IMPUESTOS INCLUIDOS"; el 24-dic desde ~04:15 UTC: 59/59 mensajes lo traen.
+El cambio exacto en Reviu: `¡Elegible para ENVÍO GRATIS!` →
+`¡Elegible para ENVÍO GRATIS e IMPUESTOS INCLUIDOS!`; `¡ENVÍO GRATIS!` →
+`¡ENVÍO GRATIS e IMPUESTOS INCLUIDOS!`; y en Prime `¡ENVÍO E IMPUESTOS
+INCLUIDOS!` (cuando el original decía solo "Envío Gratis" con Prime).
+
+**Cambio (solo `badges.py`, comentario de `revisar_canales.py` y pruebas;
+nada del motor de ofertas se tocó).**
+- `badges.py` (fuente única):
+  - `BADGE_ENVIO_GRATIS = "🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!"`
+  - `BADGE_ENVIO_ELEGIBLE = "🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!"`
+  - `BADGE_ENVIO_PRIME = "🅿️ ¡Envío Gratis Con PRIME e IMPUESTOS INCLUIDOS!"`
+  - `BADGE_ENVIO_CASILLERO` queda igual (sin impuestos incluidos: ahí el
+    impuesto de importación no viene incluido en el precio).
+  - `BADGES_ENVIO_ANTERIORES`: los 3 textos anteriores (prime/elegible/gratis)
+    se suman a `_NUCLEOS` DESPUÉS de los nuevos, para que `detectar_envio()`
+    siga reconociendo mensajes viejos ya guardados (pendientes/aprobados) y
+    los nuevos; los nuevos ganan cuando el texto los trae. `oferta_radar.py`
+    sigue leyendo `shipping` igual (prime/elegible/gratis/casillero).
+- `revisar_canales.py`: `reescribir_texto()` escribe la insignia nueva por
+  venir de `badges.py` (sin cambios de lógica); solo se actualizó un
+  comentario que citaba el texto viejo.
+
+**Pruebas.** Nuevo `test_badges.py` (10 pruebas): las 3 insignias nuevas
+avisan "IMPUESTOS INCLUIDOS", casillero no; `detectar_envio` con insignias
+nuevas; retrocompatibilidad exacta con las 3 anteriores (con emoji y sin
+emoji/tildes); sin insignia devuelve None; y `reescribir_texto` publicado
+lleva la insignia nueva en gratis, elegible y Prime (con la línea de prueba
+gratis de Prime), y casillero sin impuestos. Se actualizó la aserción de
+`test_cupones.py` al texto nuevo. Suite completa: 78/78 OK.
+
+**Pendiente.** Evaluar leer las ofertas de ElPromoHunter: desde el 23-dic sus
+links de Amazon son `https://elph.site/<código>` → redirige a
+`https://www.elpromohunter.com/oferta/<id>` → el link real de tienda está en
+la página (`Ver oferta en Amazon →` → `https://link.amazon/<ASIN>`). El bot
+hoy solo resuelve tiendas y acortadores conocidos, por eso las salta
+(`[SKIP] No se pudo resolver un link de tienda válido`). No implementado aún.

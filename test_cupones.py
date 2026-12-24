@@ -68,7 +68,7 @@ class CuponHoraLocaTest(unittest.TestCase):
         self.assertEqual(titulo, "Monitor Samsung Essential 22 120hz Vga Hdmi Fhd 22 S3")
         self.assertEqual(precio, "$184.000 COP")
         self.assertIn("🏷️ Cupón: <code>HORALOCA</code>\n", texto)
-        self.assertIn("🚚 ¡Envío GRATIS!", texto)
+        self.assertIn("🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!", texto)
 
 
 if __name__ == "__main__":
