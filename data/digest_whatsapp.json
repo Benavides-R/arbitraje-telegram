@@ -1,48 +1,6 @@
 {
   "pendientes": [
     {
-      "titulo": "CRAFTSMAN Juego de herramientas mecánicas 1/4 pulgada, 20 piezas, 90 dientes",
-      "precio": "~$97.300 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0CPZH9MBJ?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41U7b902DqL._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Producto: CRAFTSMAN Juego de herramientas mecánicas 1/4 pulgada, 20 piezas, 90 dientes\n\n💸 Precio: ~$97.300 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0CPZH9MBJ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Herramientas #Hogar",
-      "con_logo": true,
-      "precio_badge": "$97.300 COP",
-      "tienda": "amazon.",
-      "ts": 1798079706.6184473
-    },
-    {
-      "titulo": "Juego de sábanas tamaño individual de lino caqui",
-      "precio": "~$55.100 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0FGJKN3RL?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41gY7SRvfjL._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Producto: Juego de sábanas tamaño individual de lino caqui\n\n💸 Precio: ~$55.100 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0FGJKN3RL?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$55.100 COP",
-      "tienda": "amazon.",
-      "ts": 1798079770.035574
-    },
-    {
-      "titulo": "Braun MultiQuick 7 Batidora de Mano 3 en 1",
-      "precio": "~$359.200 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B085FRKBMF?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41yB7ApyjwL._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Producto: Braun MultiQuick 7 Batidora de Mano 3 en 1\n\n💸 Precio: ~$359.200 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B085FRKBMF?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$359.200 COP",
-      "tienda": "amazon.",
-      "ts": 1798081309.552137
-    },
-    {
       "titulo": "GobiDex Bloques Magnéticos de Construcción para Niños",
       "precio": "~$70.000 COP",
       "descuento": null,
@@ -559,6 +517,34 @@
       "precio_badge": "$60.500 COP",
       "tienda": "amazon.",
       "ts": 1798090461.6714876
+    },
+    {
+      "titulo": "Funda de viaje para MagicBand con bolsillos y almacenamiento",
+      "precio": "~$54.000 COP",
+      "descuento": null,
+      "cupon": "C5K1V9QZ",
+      "link": "https://www.amazon.com/dp/B0HKHW6RT2?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51fdQVi2juL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: Funda de viaje para MagicBand con bolsillos y almacenamiento\n\n💸 Precio: ~$54.000 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: C5K1V9QZ\n⚡ Ver oferta: https://www.amazon.com/dp/B0HKHW6RT2?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Amazon #Viajes",
+      "con_logo": true,
+      "precio_badge": "$54.000 COP",
+      "tienda": "amazon.",
+      "ts": 1798092046.576643
+    },
+    {
+      "titulo": "ANSHEE Paquete de 2 tijeras de cocina multiusos",
+      "precio": "~$52.200 COP",
+      "descuento": null,
+      "cupon": "GM475Z2Q",
+      "link": "https://www.amazon.com/dp/B0GSQDY4JF?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41GmDqSwfIL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: ANSHEE Paquete de 2 tijeras de cocina multiusos\n\n💸 Precio: ~$52.200 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: GM475Z2Q\n⚡ Ver oferta: https://www.amazon.com/dp/B0GSQDY4JF?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "con_logo": true,
+      "precio_badge": "$52.200 COP",
+      "tienda": "amazon.",
+      "ts": 1798092109.674357
     }
   ],
   "ultimo_envio": 1798083376.090842
