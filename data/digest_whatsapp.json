@@ -1,19 +1,4 @@
 {
-  "pendientes": [
-    {
-      "titulo": "Moose Master",
-      "precio": "~$89.600 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B07XGNSH8Y?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51M-j2XRU8L._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Producto: Moose Master\n\n💸 Precio: ~$89.600 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B07XGNSH8Y?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Juguetes #Niños",
-      "con_logo": true,
-      "precio_badge": "$89.600 COP",
-      "tienda": "amazon.",
-      "ts": 1798095642.491199
-    }
-  ],
+  "pendientes": [],
   "ultimo_envio": 1798083376.090842
 }
