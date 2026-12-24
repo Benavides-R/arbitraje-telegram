@@ -1,20 +1,6 @@
 {
   "pendientes": [
     {
-      "titulo": "Champion Powerblend - Sudadera con capucha de forro polar para hombre, logotipo C, azul marino original, talla M",
-      "precio": "~$124.500 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B01HIUTCVM?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/4165OT-DPPL._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Producto: Champion Powerblend - Sudadera con capucha de forro polar para hombre, logotipo C, azul marino original, talla M\n\n💸 Precio: ~$124.500 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B01HIUTCVM?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
-      "con_logo": true,
-      "precio_badge": "$124.500 COP",
-      "tienda": "amazon.",
-      "ts": 1798140783.4082243
-    },
-    {
       "titulo": "GAP Women's Logo Hoodie Hooded Pull-On Sweatshirt, Turkish Coffee, Medium",
       "precio": "~$145.400 COP",
       "descuento": null,
@@ -57,20 +43,6 @@
       "ts": 1798144334.4492533
     },
     {
-      "titulo": "TMIGIA Mezclador de mano de licuadora de inmersión con cable.",
-      "precio": "~$86.300 COP (antes $99.300 COP)",
-      "descuento": 13,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0HHT6M5NL?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31PVPAjbn0L._SL500_.jpg",
-      "puntaje": 23,
-      "texto": "📦 Producto: TMIGIA Mezclador de mano de licuadora de inmersión con cable.\n\n⭐️ Calificación: 4.5 (202)\n💸 Precio: ~$86.300 COP (antes $99.300 COP)\n✈️ El precio incluye importación\n⚡ Ver oferta: https://www.amazon.com/dp/B0HHT6M5NL?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$86.300 COP",
-      "tienda": "amazon.",
-      "ts": 1798149681.4306614
-    },
-    {
       "titulo": "Shuttle Art Marcadores de pintura acrílica de punta fina y puntos de 36 colores.",
       "precio": "~$56.500 COP (antes $67.400 COP)",
       "descuento": 16,
@@ -99,5 +71,5 @@
       "ts": 1798149807.6929977
     }
   ],
-  "ultimo_envio": 1798147847.2879524
+  "ultimo_envio": 1798153314.0000625
 }
