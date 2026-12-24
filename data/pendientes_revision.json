@@ -228,16 +228,6 @@
     "auto_bloqueada": true,
     "message_id": 35645
   },
-  "ReviuDescuentos:119100": {
-    "texto": "📦 <b>Producto:</b> Vestido largo ajustado formal sin mangas para mujer\n\n💸 Precio: ~$62.800 COP\n🚚 ¡Envío GRATIS!\n🏷️ Cupón: <code>CCGNVZLI</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0DFCKK6ZV?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
-    "url_imagen": "https://m.media-amazon.com/images/I/31Ifjo7IL-L._SL500_.jpg",
-    "creado": 1798047968.5475292,
-    "texto_original": "🔥¡Oferta Imperdible!🔥📦AMAZON🛒  \n¡50% Off! ✅$17.57 ¡ENVÍO GRATIS 🇨🇴!\n\nVestido largo ajustado formal sin mangas para mujer\n\n🎫 CUPÓN: CCGNVZLI\nCompra aquí➡️: https://joylink.io/reviudescuentos/rS83DWH\n\n#ad #Amazon #Ropa ​",
-    "asin": "B0DFCKK6ZV",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 35646
-  },
   "ReviuDescuentos:119114": {
     "texto": "📦 <b>Producto:</b> Kit de 570 extensiones de pestañas en racimo, 6 estilos mixtos\n\n💸 Precio: ~$17.900 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>S0H5Y75Q</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H6HKF1M8?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Amazon #Kit",
     "url_imagen": "https://m.media-amazon.com/images/I/51WByjJHGsL._SL500_.jpg",
@@ -757,5 +747,15 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 35716
+  },
+  "Clubgratis:65260": {
+    "texto": "📦 <b>Producto:</b> Celular XIAOMI Note 17 Pro 5G 256 GB 6 GB RAM Azul + Power Bank 165W\n\n💸 Precio: $1.149.900 COP\n⚡ Ver oferta: https://www.exito.com/celular-xiaomi-redmi-note-17-pro-5g-6256-az-power-bank-165w-256-gb-6-gb-ram-azul-3263882/p\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Celulares #Tecnologia",
+    "url_imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37427815/Celular-XIAOMI-Redmi-Note-17-Pro-5G-6256-Az-Power-Bank-165W-256-GB-6-GB-RAM-Azul-3888408_a.jpg?v=639310440781930000",
+    "creado": 1798070487.3041627,
+    "texto_original": "➡️ 💰 1.149.900\n\nCelular XIAOMI Note 17 Pro 5G 256 GB 6 GB RAM Azul + Power Bank 165W\n\n🛒 Comprar en Éxito: https://btz.es/5EFI0Xj",
+    "asin": "EXITO:3263882",
+    "exito_manual": true,
+    "auto_bloqueada": false,
+    "message_id": 35721
   }
 }
