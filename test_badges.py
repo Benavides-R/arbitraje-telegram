@@ -1,8 +1,10 @@
 """Pruebas de las insignias de envío con aviso de impuestos (sin red).
 
 Desde el 24-dic-2026 el bot avisa "e IMPUESTOS INCLUIDOS" en las insignias de
-envío gratis / elegible / Prime, igual que ReviuDescuentos. Casillero NO lo
-dice (ahí el impuesto de importación no viene incluido en el precio).
+envío gratis / elegible / Prime, PERO SOLO si el mensaje original menciona
+impuestos, IVA o importación. Si el canal solo dice "Envío Gratis" (ej.
+MercadoLibre de ElPromoHunter) la insignia sale sin esa coletilla. Casillero
+NO lo dice nunca (ahí el impuesto de importación no viene incluido).
 
 Se ejecutan con:
     python -m unittest test_badges.py
@@ -26,13 +28,21 @@ import revisar_canales as rc
 
 
 class InsigniasEnvioTest(unittest.TestCase):
-    def test_insignias_nuevas_avisan_impuestos_incluidos(self):
+    def test_insignias_con_impuestos_avisan_impuestos_incluidos(self):
         for insignia in (
             badges.BADGE_ENVIO_GRATIS,
             badges.BADGE_ENVIO_ELEGIBLE,
             badges.BADGE_ENVIO_PRIME,
         ):
             self.assertIn("IMPUESTOS INCLUIDOS", insignia)
+
+    def test_insignias_sin_impuestos_no_lo_afirman(self):
+        for insignia in (
+            badges.BADGE_ENVIO_GRATIS_SIN_IMPUESTOS,
+            badges.BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS,
+            badges.BADGE_ENVIO_PRIME_SIN_IMPUESTOS,
+        ):
+            self.assertNotIn("IMPUESTOS", insignia)
 
     def test_casillero_no_afirma_impuestos_incluidos(self):
         self.assertNotIn("IMPUESTOS", badges.BADGE_ENVIO_CASILLERO)
@@ -45,11 +55,14 @@ class InsigniasEnvioTest(unittest.TestCase):
             badges.detectar_envio(badges.BADGE_ENVIO_CASILLERO), "casillero"
         )
 
-    def test_retrocompatibilidad_con_insignias_anteriores(self):
-        # Mensajes viejos ya guardados (pendientes/aprobados) sin la coletilla
-        # de impuestos tienen que seguir detectando su envío igual que antes.
+    def test_retrocompatibilidad_con_insignias_sin_impuestos(self):
+        # Textos anteriores / sin mención de impuestos: tienen que seguir
+        # detectando su envío igual que antes.
         for valor, insignia in badges.BADGES_ENVIO_ANTERIORES:
             self.assertEqual(badges.detectar_envio(insignia), valor)
+        self.assertEqual(badges.detectar_envio(badges.BADGE_ENVIO_GRATIS_SIN_IMPUESTOS), "gratis")
+        self.assertEqual(badges.detectar_envio(badges.BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS), "elegible")
+        self.assertEqual(badges.detectar_envio(badges.BADGE_ENVIO_PRIME_SIN_IMPUESTOS), "prime")
 
     def test_retrocompatibilidad_sin_emoji_ni_signos(self):
         self.assertEqual(badges.detectar_envio("envio gratis con prime"), "prime")
@@ -65,35 +78,82 @@ class InsigniasEnvioTest(unittest.TestCase):
 
 
 class TextoPublicadoTest(unittest.TestCase):
-    def _texto(self, pie):
+    def _texto(self, pie, extra=""):
         original = (
             "OFERTA\n\n"
             "Audífonos Bluetooth con cancelación de ruido\n\n"
             "Precio: $120.000 COP\n\n"
             f"{pie}\n\n"
+            f"{extra}\n\n"
             "https://www.amazon.com/dp/B000000000"
         )
         texto, _, _ = rc.reescribir_texto(original, "https://www.amazon.com/dp/B000000000")
         return texto
 
-    def test_envio_gratis_lleva_impuestos_incluidos(self):
+    def test_envio_gratis_sin_mencion_no_lleva_impuestos(self):
         texto = self._texto("Envío Gratis")
-        self.assertIn(badges.BADGE_ENVIO_GRATIS, texto)
+        self.assertIn(badges.BADGE_ENVIO_GRATIS_SIN_IMPUESTOS, texto)
+        self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
+
+    def test_elegible_sin_mencion_no_lleva_impuestos(self):
+        texto = self._texto("Elegible para envío GRATIS")
+        self.assertIn(badges.BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS, texto)
+        self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
+
+    def test_prime_sin_mencion_no_lleva_impuestos_y_si_prueba(self):
+        texto = self._texto("Envío gratis con Prime")
+        self.assertIn(badges.BADGE_ENVIO_PRIME_SIN_IMPUESTOS, texto)
+        self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
+        self.assertIn("🎁 Prueba gratis de Prime", texto)
+
+    def test_envio_gratis_con_impuestos_mencionados_si_lleva(self):
+        for extra in ("Impuestos incluidos", "Precio con IVA", "Total + importación"):
+            texto = self._texto("Envío Gratis", extra)
+            self.assertIn(badges.BADGE_ENVIO_GRATIS, texto, extra)
+            self.assertIn("IMPUESTOS INCLUIDOS", texto, extra)
+
+    def test_elegible_con_iva_mencionado_si_lleva(self):
+        texto = self._texto("Elegible para envío GRATIS", "Precio con IVA: $140.000 COP")
+        self.assertIn(badges.BADGE_ENVIO_ELEGIBLE, texto)
         self.assertIn("IMPUESTOS INCLUIDOS", texto)
 
-    def test_elegible_lleva_impuestos_incluidos(self):
-        texto = self._texto("Elegible para envío GRATIS")
-        self.assertIn(badges.BADGE_ENVIO_ELEGIBLE, texto)
-
-    def test_prime_lleva_impuestos_incluidos_y_prueba(self):
-        texto = self._texto("Envío gratis con Prime")
+    def test_prime_con_importacion_mencionada_si_lleva(self):
+        texto = self._texto("Envío gratis con Prime", "Total + importación: $150.000 COP")
         self.assertIn(badges.BADGE_ENVIO_PRIME, texto)
         self.assertIn("IMPUESTOS INCLUIDOS", texto)
         self.assertIn("🎁 Prueba gratis de Prime", texto)
 
+    def test_iva_no_se_confunde_dentro_de_otra_palabra(self):
+        # "privada"/"derivada" contienen "iva" pero no son IVA.
+        texto = self._texto("Envío Gratis", "Marca privada")
+        self.assertIn(badges.BADGE_ENVIO_GRATIS_SIN_IMPUESTOS, texto)
+        self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
+
     def test_casillero_no_dice_impuestos(self):
-        texto = self._texto("Requiere casillero USA")
+        texto = self._texto("Requiere casillero USA", "Impuestos incluidos")
         self.assertIn(badges.BADGE_ENVIO_CASILLERO, texto)
+        self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
+
+
+class EjemploMercadoLibreTest(unittest.TestCase):
+    """Caso real reportado (TV Hisense): el original solo dice Envio Gratis."""
+
+    def test_tv_hisense_mercadolibre_sin_impuestos(self):
+        original = (
+            "#MERCADOLIBRE #COMPRAS #AD🔥CUPON 200.000 OFF HISENSE\n\n"
+            "1.349.900\n"
+            "Envio Gratis\n\n"
+            "Televisor Hisense | 50 Pulgadas | ULED MiniLED 4K | 50U6ESV\n\n"
+            "COMPRA AQUI\n"
+            "https://meli.la/17umMrp"
+        )
+        link = (
+            "https://www.mercadolibre.com.co/televisor-hisense-50-pulgadas-"
+            "uled-miniled-4k-50u6esv/p/MCO73403342"
+            "?matt_tool=78241955&matt_word=mm20260910150339745"
+        )
+        texto, _, _ = rc.reescribir_texto(original, link)
+        self.assertIn("🚚 ¡Envío GRATIS!", texto)
         self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
 
 

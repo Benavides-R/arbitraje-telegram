@@ -1597,3 +1597,44 @@ precio en las ofertas con "Precio con IVA": ahora recibe el precio con IVA
 **Pendiente.** Correr el workflow en producción y confirmar en los logs /
 canal que las ofertas con "Precio con IVA" salen con el monto con IVA y su
 nota.
+
+## 13.22 "IMPUESTOS INCLUIDOS" solo si el original lo menciona (24-dic-2026)
+
+**Motivo.** Salió una oferta de MercadoLibre (TV Hisense 50U6ESV, canal
+original de ElPromoHunter) con la insignia `🚚 ¡Envío GRATIS e IMPUESTOS
+INCLUIDOS!`, pero el mensaje original solo decía `Envio Gratis`: no
+mencionaba impuestos, IVA ni importación. El dueño pidió: "si no sale que
+impuestos o IVA o importación no lo pongas".
+
+**Cambio (solo `badges.py`, `revisar_canales.py` y pruebas).**
+- `badges.py`: se agregan las versiones SIN la coletilla
+  `BADGE_ENVIO_GRATIS_SIN_IMPUESTOS = "🚚 ¡Envío GRATIS!"`,
+  `BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS = "🚚 ¡Elegible para envío GRATIS!"` y
+  `BADGE_ENVIO_PRIME_SIN_IMPUESTOS = "🅿️ ¡Envío Gratis Con PRIME!"` (son los
+  mismos textos anteriores). `BADGES_ENVIO_ANTERIORES` ahora las referencia y
+  `detectar_envio()` sigue reconociendo ambas versiones (con y sin
+  impuestos) para Oferta Radar y mensajes viejos guardados.
+- `revisar_canales.py` → `extraer_badges()`: calcula
+  `menciona_impuestos` con `\bimpuestos?\b|\biva\b|\bimportaci[oó]n\b`
+  sobre el texto original normalizado (sin tildes). Si aparece alguna de esas
+  palabras usa la insignia CON `e IMPUESTOS INCLUIDOS`; si no, usa la versión
+  SIN la coletilla. Casillero sigue igual (nunca dice impuestos). El chequeo
+  de "Oferta Prime sin mención de envío" y el enlace de prueba gratis de
+  Prime ahora reconocen también la versión sin impuestos.
+- No se toca el monto del precio ni la nota de §13.21 (`El precio incluye
+  IVA / importación / envío`): eso sigue saliendo solo cuando el original
+  trae "Precio con IVA" / "Total + importación" / "Total + envío".
+
+**Pruebas.** `test_badges.py` actualizado (21 pruebas): sin mención de
+impuestos las insignias salen sin la coletilla (gratis, elegible y Prime, y
+el enlace de prueba de Prime se conserva); con "Impuestos incluidos",
+"Precio con IVA" o "Total + importación" sí sale con "IMPUESTOS INCLUIDOS";
+"privada" no se confunde con "IVA"; casillero nunca lo dice; y el caso real
+del TV Hisense de MercadoLibre sale con `🚚 ¡Envío GRATIS!` sin "IMPUESTOS
+INCLUIDOS". `test_cupones.py` actualizado al texto sin impuestos (el original
+solo dice "Envio Gratis"). Suite completa: **109/109 OK**.
+
+**Pendiente.** Confirmar en producción que la próxima oferta de MercadoLibre
+(o cualquier canal que solo diga "Envío Gratis") sale con `🚚 ¡Envío GRATIS!`
+y que las de ElPromoHunter con "Precio con IVA" / "Total + importación"
+conservan su insignia con "IMPUESTOS INCLUIDOS".

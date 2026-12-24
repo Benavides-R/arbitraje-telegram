@@ -14,23 +14,33 @@ import re
 import unicodedata
 
 # Texto EXACTO de cada insignia, tal como aparece en el mensaje publicado.
-# Envío gratis / elegible / Prime ahora avisan "e IMPUESTOS INCLUIDOS",
-# igual que ReviuDescuentos desde el 24-dic-2026. Casillero NO lo dice:
-# en casillero el impuesto de importación no viene incluido en el precio.
+# Envío gratis / elegible / Prime avisan "e IMPUESTOS INCLUIDOS" SOLO cuando
+# el mensaje ORIGINAL menciona impuestos, IVA o importación (ver
+# extraer_badges en revisar_canales.py). Si el canal solo dijo "Envío Gratis"
+# (ej. MercadoLibre) se usa la versión de abajo, SIN inventar impuestos.
+# Casillero NO lo dice nunca: ahí el impuesto de importación no viene
+# incluido en el precio.
 BADGE_ENVIO_CASILLERO = "📦 Requiere Casillero USA"
 BADGE_ENVIO_PRIME = "🅿️ ¡Envío Gratis Con PRIME e IMPUESTOS INCLUIDOS!"
 BADGE_ENVIO_ELEGIBLE = "🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!"
 BADGE_ENVIO_GRATIS = "🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!"
 BADGE_RELAMPAGO = "⚡️¡Oferta Relámpago!"
 
+# Versiones SIN "e IMPUESTOS INCLUIDOS": el canal no mencionó impuestos, IVA
+# ni importación, así que no se afirma nada al respecto. Son los mismos textos
+# anteriores al 24-dic-2026 y detectar_envio() los sigue reconociendo.
+BADGE_ENVIO_PRIME_SIN_IMPUESTOS = "🅿️ ¡Envío Gratis Con PRIME!"
+BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS = "🚚 ¡Elegible para envío GRATIS!"
+BADGE_ENVIO_GRATIS_SIN_IMPUESTOS = "🚚 ¡Envío GRATIS!"
+
 # Textos ANTERIORES de las insignias de envío (antes del aviso de impuestos).
-# Ya no se escriben, pero detectar_envio() los tiene que seguir reconociendo
-# para que los mensajes viejos guardados (pendientes/aprobados) no pierdan
-# su envío.
+# Se siguen escribiendo cuando el original no menciona impuestos/IVA/
+# importación, y detectar_envio() los tiene que reconocer para que los
+# mensajes viejos guardados (pendientes/aprobados) no pierdan su envío.
 BADGES_ENVIO_ANTERIORES = [
-    ("prime", "🅿️ ¡Envío Gratis Con PRIME!"),
-    ("elegible", "🚚 ¡Elegible para envío GRATIS!"),
-    ("gratis", "🚚 ¡Envío GRATIS!"),
+    ("prime", BADGE_ENVIO_PRIME_SIN_IMPUESTOS),
+    ("elegible", BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS),
+    ("gratis", BADGE_ENVIO_GRATIS_SIN_IMPUESTOS),
 ]
 
 # NO es una insignia de ENVÍO: dice que el PRECIO de la oferta es solo para

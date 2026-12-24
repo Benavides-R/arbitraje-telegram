@@ -52,7 +52,9 @@ from digest_whatsapp import registrar_para_digest, enviar_digest_si_toca
 from oferta_radar import enviar_a_oferta_radar, reintentar_pendientes
 from badges import (
     BADGE_ENVIO_CASILLERO, BADGE_ENVIO_PRIME, BADGE_ENVIO_ELEGIBLE,
-    BADGE_ENVIO_GRATIS, BADGE_RELAMPAGO, BADGE_PRIME_EXCLUSIVA,
+    BADGE_ENVIO_GRATIS, BADGE_ENVIO_PRIME_SIN_IMPUESTOS,
+    BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS, BADGE_ENVIO_GRATIS_SIN_IMPUESTOS,
+    BADGE_RELAMPAGO, BADGE_PRIME_EXCLUSIVA,
 )
 from supabase_storage import subir_a_supabase
 from aprobaciones import enviar_para_revision, revisar_actividad_admin, limpiar_pendientes_viejos
@@ -1786,6 +1788,25 @@ def extraer_badges(texto_original):
     """
     badges = []
     texto_normalizado = _sin_tildes(texto_original.lower())
+    # "e IMPUESTOS INCLUIDOS" SOLO si el mensaje original lo menciona
+    # (impuestos, IVA o importación). Si el canal solo dijo "Envío Gratis"
+    # no se puede afirmar nada de impuestos: se usa la insignia sin la
+    # coletilla (ej. MercadoLibre de ElPromoHunter).
+    menciona_impuestos = bool(re.search(
+        r"\bimpuestos?\b|\biva\b|\bimportaci[oó]n\b", texto_normalizado
+    ))
+    badge_prime = (
+        BADGE_ENVIO_PRIME if menciona_impuestos
+        else BADGE_ENVIO_PRIME_SIN_IMPUESTOS
+    )
+    badge_elegible = (
+        BADGE_ENVIO_ELEGIBLE if menciona_impuestos
+        else BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS
+    )
+    badge_gratis = (
+        BADGE_ENVIO_GRATIS if menciona_impuestos
+        else BADGE_ENVIO_GRATIS_SIN_IMPUESTOS
+    )
     # "¡Oferta Prime!", "¡Oferta exclusiva para Prime!", "solo para Prime":
     # el canal está diciendo que el PRECIO es de Prime. Es un dato distinto
     # del envío (ver BADGE_PRIME_EXCLUSIVA en badges.py).
@@ -1800,7 +1821,7 @@ def extraer_badges(texto_original):
         # ofertU escribe "🚚 ¡Envío Prime!" sin la palabra "gratis" -- es el
         # mismo envío gratis por Prime, así que se etiqueta igual (y con eso
         # también se anexa la línea de la prueba gratis de Prime).
-        badges.append(BADGE_ENVIO_PRIME)
+        badges.append(badge_prime)
     elif re.search(r"envio\s*gratis|free\s*shipping|envio\s*gratuito", texto_normalizado):
         # "con Prime" solo si Prime aparece pegado a la mención de envío
         # gratis -- si "Prime" aparece en otra parte del texto por otro
@@ -1815,16 +1836,16 @@ def extraer_badges(texto_original):
             texto_normalizado,
         )
         if con_prime:
-            badges.append(BADGE_ENVIO_PRIME)
+            badges.append(badge_prime)
         elif elegible:
-            badges.append(BADGE_ENVIO_ELEGIBLE)
+            badges.append(badge_elegible)
         else:
-            badges.append(BADGE_ENVIO_GRATIS)
+            badges.append(badge_gratis)
 
     # Oferta de Prime SIN ninguna mención de envío: no se puede afirmar
     # "envío gratis" (sería inventar), pero sí avisar que el precio es solo
     # para miembros Prime.
-    if oferta_prime and BADGE_ENVIO_PRIME not in badges and BADGE_ENVIO_CASILLERO not in badges:
+    if oferta_prime and badge_prime not in badges and BADGE_ENVIO_CASILLERO not in badges:
         badges.append(BADGE_PRIME_EXCLUSIVA)
 
     if re.search(r"oferta\s*rel[aá]mpago|lightning\s*deal", texto_normalizado):
@@ -2485,7 +2506,11 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     # el texto guardado y publicado lo conserva.
     # es_cop_exacto (MercadoLibre y Éxito): el enlace de Prime es solo de
     # Amazon, así que en esas dos tiendas no se agrega.
-    if (BADGE_ENVIO_PRIME in badges or BADGE_PRIME_EXCLUSIVA in badges) and not es_cop_exacto:
+    if (
+        BADGE_ENVIO_PRIME in badges
+        or BADGE_ENVIO_PRIME_SIN_IMPUESTOS in badges
+        or BADGE_PRIME_EXCLUSIVA in badges
+    ) and not es_cop_exacto:
         id_afiliado_amazon = TIENDAS.get("amazon.", {}).get("id_afiliado")
         if id_afiliado_amazon:
             # Línea en blanco antes para separar el bloque del enlace de la
