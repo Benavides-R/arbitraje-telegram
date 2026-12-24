@@ -1,20 +1,6 @@
 {
   "pendientes": [
     {
-      "titulo": "Maleta 23 Kg Viaje Equipaje Bodega Mediana 24 Pulgadas 360",
-      "precio": "$189.999 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://articulo.mercadolibre.com.co/MCO-1657802477-maleta-23-kg-viaje-equipaje-bodega-mediana-24-pulgadas-360-_JM?matt_tool=78241955&matt_word=mm20260910150339745",
-      "foto": "https://http2.mlstatic.com/D_NQ_NP_709030-MCO93080942406_092025-P.webp",
-      "puntaje": 0,
-      "texto": "📦 Producto: Maleta 23 Kg Viaje Equipaje Bodega Mediana 24 Pulgadas 360\n\n💸 Precio: $189.999 COP\n🚚 ¡Envío GRATIS! | ⚡️¡Oferta Relámpago!\n⚡ Ver oferta: https://articulo.mercadolibre.com.co/MCO-1657802477-maleta-23-kg-viaje-equipaje-bodega-mediana-24-pulgadas-360-_JM?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #MERCADOLIBRE #COMPRAS",
-      "con_logo": true,
-      "precio_badge": "$189.999 COP",
-      "tienda": "mercadolibre.com",
-      "ts": 1798124524.009071
-    },
-    {
       "titulo": "MUXHOMO Juego de Funda Nórdica Floral Verde 3 Piezas, tamaño Queen (90 x 90 pulg).",
       "precio": "~$95.900 COP",
       "descuento": null,
@@ -27,20 +13,6 @@
       "precio_badge": "$95.900 COP",
       "tienda": "amazon.",
       "ts": 1798131652.844543
-    },
-    {
-      "titulo": "Set de maquillaje para niñas MTDXILTAI, incluye pinceles y cosméticos en un estuche organizador.",
-      "precio": "~$86.400 COP (antes $106.400 COP)",
-      "descuento": 19,
-      "cupon": "AOOO8NNZ",
-      "link": "https://www.amazon.com/dp/B0D8KRBT5C?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51B0L85uKeL._SL500_.jpg",
-      "puntaje": 24,
-      "texto": "📦 Producto: Set de maquillaje para niñas MTDXILTAI, incluye pinceles y cosméticos en un estuche organizador.\n\n⭐️ Calificación: 4.7 (363)\n💸 Precio: ~$86.400 COP (antes $106.400 COP)\n✈️ El precio incluye importación\n🏷️ Cupón: AOOO8NNZ\n⚡ Ver oferta: https://www.amazon.com/dp/B0D8KRBT5C?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$86.400 COP",
-      "tienda": "amazon.",
-      "ts": 1798131713.7941241
     },
     {
       "titulo": "POP Funko SNL 50 Aniversario - Directo desde Domingo",
@@ -57,5 +29,5 @@
       "ts": 1798131779.394162
     }
   ],
-  "ultimo_envio": 1798129836.4600852
+  "ultimo_envio": 1798133443.6674361
 }
