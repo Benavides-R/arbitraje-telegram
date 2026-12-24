@@ -338,36 +338,6 @@
     "auto_bloqueada": true,
     "message_id": 35676
   },
-  "ReviuDescuentos:119155": {
-    "texto": "📦 <b>Producto:</b> Fayenne blusas bohemias de manga larga\n\n💸 Precio: ~$28.600 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>3SOGHZRK</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0H8DWM8HZ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
-    "url_imagen": "https://m.media-amazon.com/images/I/41qyYNQBp8L._SL500_.jpg",
-    "creado": 1798055266.7347734,
-    "texto_original": "🔥¡Oferta Imperdible!🔥📦AMAZON🛒  \n¡50% Off! ✅$7.99 ¡Elegible para ENVÍO GRATIS 🇨🇴!\n\nFayenne blusas bohemias de manga larga\n\n🎫 CUPÓN: 3SOGHZRK\nCompra aquí➡️: https://joylink.io/reviudescuentos/OpF8q1l\n\n#ad #Amazon #Ropa ​",
-    "asin": "B0H8DWM8HZ",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 35677
-  },
-  "ReviuDescuentos:119162": {
-    "texto": "📦 <b>Producto:</b> ZAFUL Bikini de mujer de cintura alta, dos piezas\n\n💸 Precio: ~$39.300 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: <code>R1PW3GCM</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0FVT186CV?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
-    "url_imagen": "https://m.media-amazon.com/images/I/41WhA+YSFCL._SL500_.jpg",
-    "creado": 1798055521.900202,
-    "texto_original": "🔥¡Oferta Imperdible!🔥📦AMAZON🛒  \n¡58% Off! ✅$10.99 ¡Elegible para ENVÍO GRATIS 🇨🇴!\n\nZAFUL Bikini de mujer de cintura alta, dos piezas\n\n🎫 CUPÓN: R1PW3GCM\nCompra aquí➡️: https://joylink.io/reviudescuentos/eEXrRM7\n\n#ad #Amazon #Ropa ​",
-    "asin": "B0FVT186CV",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 35678
-  },
-  "ofertu:18369": {
-    "texto": "📦 <b>Producto:</b> Manta Eléctrica Térmica 183 213 cm con 10 Niveles de Calor\n\n💸 Precio: ~$138.900 COP\n🚚 ¡Envío GRATIS!\n🏷️ Cupón: <code>DQ6NPIQH</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0HD6P8SDT?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://m.media-amazon.com/images/I/41Rfvt+h3sL._SL500_.jpg",
-    "creado": 1798055969.6182218,
-    "texto_original": "Manta Eléctrica Térmica 183 × 213 cm con 10 Niveles de Calor\n💲 $ 133.872💰\n🔻 Código: DQ6NPIQH🏷️\n🚚 ¡Envío gratis!🚀\n🔗 https://joylink.io/amazon/PG5nsi9",
-    "asin": "B0HD6P8SDT",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 35679
-  },
   "ofertu:18377": {
     "texto": "📦 <b>Producto:</b> Apple AirPods Pro 3 con Cancelación de Ruido y Sensor Cardíaco\n\n💸 Precio: ~$538.800 COP\n📦 Requiere Casillero USA\n⚡ Ver oferta: https://www.amazon.com/dp/B0FQFB8FMG?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Seguridad #Tecnologia",
     "url_imagen": "https://m.media-amazon.com/images/I/218Mmzk0EaL._SL500_.jpg",
@@ -687,5 +657,15 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "message_id": 35724
+  },
+  "DescuentosTech:56792": {
+    "texto": "📦 <b>Producto:</b> Bebida hidratante POWERADE surtido x3und 500ml (1500 ml)\n\n💸 Precio: $5.286 COP\n⚡ Ver oferta: https://www.exito.com/treepack-powerade-surtido-x-3500-ml-578234/p\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Bebidas #Exito",
+    "url_imagen": "https://exitocol.vteximg.com.br/arquivos/ids/36793701/Treepack-Powerade-Surtido-X-3500-ml-501548_a.jpg?v=639291540910670000",
+    "creado": 1798077994.61561,
+    "texto_original": "#Bebidas  #Exito ✨Por solo✨ COP$5.286✅ Pagando con tarjeta Exito\n\nBebida hidratante POWERADE surtido x3und 500ml (1500 ml)\n\nVer oferta: https://joylink.io/33vZu06\n\n¿Viste una promo? 👉 ¡Compártela aquí! 📩",
+    "asin": "EXITO:578234",
+    "exito_manual": true,
+    "auto_bloqueada": false,
+    "message_id": 35729
   }
 }
