@@ -1485,3 +1485,67 @@ links de Amazon son `https://elph.site/<código>` → redirige a
 la página (`Ver oferta en Amazon →` → `https://link.amazon/<ASIN>`). El bot
 hoy solo resuelve tiendas y acortadores conocidos, por eso las salta
 (`[SKIP] No se pudo resolver un link de tienda válido`). No implementado aún.
+(Implementado en §13.20.)
+
+## 13.20 Soporte para links de ElPromoHunter (`elph.site` / `elpromohunter.com`)
+
+**Motivo.** Desde el 23-dic-2026 ElPromoHunter comparte sus ofertas de Amazon
+con `https://elph.site/<código>` (302 a
+`https://www.elpromohunter.com/oferta/<id>?utm_source=telegram`), además de
+`meli.la` (MercadoLibre). El bot no conocía ni el acortador ni la página, por
+eso las ofertas de Amazon de ese canal se descartaban.
+
+**Verificado en vivo (24-dic-2026, lectura pública de
+`https://t.me/s/ElPromoHunter`).** 19 códigos de la portada probados: todos
+`elph.site/<código>` → 200 en `elpromohunter.com/oferta/<id>`. La página trae
+el botón principal `<a class="btn-primary ..."
+href="https://link.amazon/<código>">Ver oferta en Amazon →</a>`; las
+recomendaciones usan `class="dealcard-cta"` con `Ver oferta ›` y un JSON RSC
+del `deal` con `"enlace_afiliado": "https://link.amazon/<código>"`,
+`"enlace": "https://www.amazon.com/dp/<ASIN>"` y `"asin"`. El código de
+`link.amazon/<código>` tiene **9 caracteres** (no es un ASIN): al seguirlo
+redirige a `https://www.amazon.com/dp/<ASIN de 10>` (ej. `elph.site/uggzpT`
+→ oferta 98213 → `link.amazon/B0f2cxQnO` → `amazon.com/dp/B0GYYYNPKK`).
+Con el helper real ya implementado se repitió en vivo con `uggzpT`, `YKf5Wd`
+y `6zg5tm` → `amazon.com/dp/B0GYYYNPKK`, `B0BTZB7F88` y `B0D6NN87T8`.
+
+**Cambio (solo `revisar_canales.py`; motor de cálculo/reglas intacto).**
+- Helpers y regex nuevos (~L250–335): `_es_link_de_amazon`, 
+  `_href_principal_elph(pagina)` con prioridad:
+  1. ancla `class="btn-primary"` (regex en orden normal e invertido) si su
+     `href` es de Amazon;
+  2. ancla cuyo texto normalizado es "ver oferta en amazon" y `href` de
+     Amazon;
+  3. JSON RSC: primero `"enlace_afiliado"`, luego `"enlace"`, validando que
+     sea de Amazon.
+  Si nada sirve devuelve `None` (nunca se inventa un link).
+- `_limpiar_link_elph(link)`: `requests.get` con `HEADERS`, timeout 20 y
+  `allow_redirects=True`; exige 200; extrae el href principal y delega en
+  `_limpiar_link_amazon_corto(href)` (que sigue el redirect una vez hasta el
+  `/dp/<ASIN>` de 10). Ante no-200, error de red o página sin link de Amazon
+  avisa (`[WARN]`/`[SKIP]`) y devuelve `None`.
+- `_ACORTADORES_ELPH = {"elph.site", "elpromohunter.com"}` +
+  `_es_acortador_elph(link)` (normaliza `www.`). `detectar_dominio_tienda()`
+  devuelve `"amazon."` para esos hosts. `limpiar_link_tienda()` llama a
+  `_limpiar_link_elph` en la rama Amazon antes de exigir ASIN en la URL.
+  `_segundo_link_tienda()` incorpora `and not _es_acortador_elph(link)` en la
+  condición de Amazon US: como segundo link ya no se descarta por no ser host
+  de `amazon.com`, se resuelve y compite como otro producto (con una petición
+  HTTP extra si se usa).
+- No cambia el manejo de `link.amazon` directo, `amzn.to`, `meli.la` ni
+  `amazon.com/dp/<ASIN>`.
+
+**Pruebas.** Nuevo `test_elph.py` (14 pruebas, sin red real: `requests.get`
+parcheado): `detectar_dominio_tienda`/`_es_acortador_elph` para `elph.site` y
+`www.elpromohunter.com` sin afectar acortadores conocidos; resolución desde el
+botón principal (2 peticiones y URLs exactas, sigue redirects); respaldo por
+ancla con texto "Ver oferta en Amazon" (ignora recomendaciones); respaldo por
+JSON RSC con `enlace_afiliado` y con `enlace` solo; HTML sin link de Amazon →
+`None`; no-200 → `None`; excepción de red → `None` sin reventar;
+`link.amazon/B08y6Y6VPX` directo y `amazon.com/dp/...` no hacen ninguna
+petición; `_segundo_link_tienda` acepta un `elph.site` de otro producto y
+rechaza el mismo ASIN. Suite completa: **92/92 OK**.
+
+**Pendiente.** Correr el workflow en producción y confirmar en los logs que
+las ofertas de Amazon de ElPromoHunter dejan de saltarse (y que el costo de
+las 2 peticiones extra por link elph es aceptable).

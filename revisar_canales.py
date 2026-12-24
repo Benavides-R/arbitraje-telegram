@@ -247,6 +247,94 @@ def _limpiar_link_amazon_corto(link):
     return link_limpio
 
 
+# ElPromoHunter usa su propio acortador desde el 23-dic-2026
+# (elph.site/<codigo> -> www.elpromohunter.com/oferta/<id>). La página de la
+# oferta trae el link real de Amazon en el botón principal
+# ("Ver oferta en Amazon ->", class="btn-primary", href="https://link.amazon/<codigo>").
+# El resto de links link.amazon de la página (recomendaciones y el JSON de
+# ofertas sugeridas) son otros productos: si cambia el HTML del botón, se
+# busca el ancla cuyo TEXTO dice "Ver oferta en Amazon" y, como último
+# respaldo, el JSON del deal principal ("enlace_afiliado"/"enlace").
+_ELPH_BOTON_PRINCIPAL_RE = re.compile(
+    r'class="[^"]*\bbtn-primary\b[^"]*"[^>]*href="([^"]+)"', re.IGNORECASE
+)
+_ELPH_BOTON_PRINCIPAL_INV_RE = re.compile(
+    r'href="([^"]+)"[^>]*class="[^"]*\bbtn-primary\b[^"]*"', re.IGNORECASE
+)
+_ELPH_ANCHOR_RE = re.compile(
+    r'<a\b[^>]*\bhref="([^"]+)"[^>]*>(.*?)</a>', re.IGNORECASE | re.DOTALL
+)
+_ELPH_JSON_ENLACE_AFILIADO_RE = re.compile(
+    r'\\?"enlace_afiliado\\?"\s*:\s*\\?"(https?://link\.amazon/[A-Za-z0-9]+)',
+    re.IGNORECASE,
+)
+_ELPH_JSON_ENLACE_RE = re.compile(
+    r'\\?"enlace\\?"\s*:\s*\\?"(https?://(?:www\.)?amazon\.[^"\\]+)',
+    re.IGNORECASE,
+)
+
+
+def _es_link_de_amazon(href):
+    host = urlsplit(href).netloc.lower().split(":")[0]
+    return _es_acortador_amazon(href) or "amazon." in host
+
+
+def _href_principal_elph(pagina):
+    """Saca el href del link real de Amazon de la página de ElPromoHunter.
+    Devuelve None si no encuentra un href que sea de Amazon."""
+    match = (_ELPH_BOTON_PRINCIPAL_RE.search(pagina)
+             or _ELPH_BOTON_PRINCIPAL_INV_RE.search(pagina))
+    if match:
+        href = html.unescape(match.group(1))
+        if _es_link_de_amazon(href):
+            return href
+    for m in _ELPH_ANCHOR_RE.finditer(pagina):
+        href = html.unescape(m.group(1))
+        if not _es_link_de_amazon(href):
+            continue
+        texto = html.unescape(re.sub(r"<[^>]+>|<!--.*?-->", " ", m.group(2), flags=re.DOTALL))
+        if "ver oferta en amazon" in " ".join(texto.lower().split()):
+            return href
+    for patron in (_ELPH_JSON_ENLACE_AFILIADO_RE, _ELPH_JSON_ENLACE_RE):
+        match = patron.search(pagina)
+        if match:
+            href = html.unescape(match.group(1).replace("\\/", "/"))
+            if _es_link_de_amazon(href):
+                return href
+    return None
+
+
+def _limpiar_link_elph(link):
+    """Resuelve un link de ElPromoHunter (elph.site/<codigo>) al link real de
+    Amazon.
+
+    Se abre la página de la oferta y se toma el href del botón principal
+    ("Ver oferta en Amazon ->"), que es el producto compartido. Ese href es
+    "link.amazon/<codigo>" (código de 9 caracteres, NO un ASIN: el ASIN real
+    llega tras seguir su redirect, p.ej. link.amazon/B0cKKN7Wr -> .../dp/B0BTZB7F88).
+    Se normaliza con el mismo camino de los acortadores de Amazon
+    (_limpiar_link_amazon_corto), así que el resto del flujo (afiliado,
+    ASIN, imagen, duplicados, precio) sigue igual.
+    Devuelve None si la página no responde o no trae un link de Amazon válido.
+    """
+    try:
+        resp = requests.get(link, headers=HEADERS, timeout=20, allow_redirects=True)
+    except Exception as e:
+        print(f"[WARN] No se pudo resolver el link de ElPromoHunter {link}: {e}")
+        return None
+    if resp.status_code != 200:
+        print(f"[WARN] ElPromoHunter respondió {resp.status_code} al resolver {link}")
+        return None
+    href = _href_principal_elph(resp.text or "")
+    if not href:
+        print(f"[SKIP] ElPromoHunter sin link de Amazon reconocible: {link} -> {resp.url}")
+        return None
+    limpio = _limpiar_link_amazon_corto(href)
+    if limpio:
+        print(f"[INFO] ElPromoHunter resuelto: {link} -> {limpio}")
+    return limpio
+
+
 def limpiar_link_tienda(link, dominio, texto=None):
     """
     Quita todo el 'ruido' de tracking que traía el link original (del canal
@@ -265,6 +353,11 @@ def limpiar_link_tienda(link, dominio, texto=None):
         # al link largo de amazon.com. Antes se descartaba aquí.
         if _es_acortador_amazon(link):
             return _limpiar_link_amazon_corto(link)
+
+        # ElPromoHunter (elph.site/<codigo>): se abre la página de la oferta
+        # y se saca el link real de Amazon de su botón principal.
+        if _es_acortador_elph(link):
+            return _limpiar_link_elph(link)
 
         match = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", link, re.IGNORECASE)
         if not match:
@@ -394,11 +487,29 @@ def _es_acortador_amazon(link):
     return host in _ACORTADORES_AMAZON
 
 
+# Acortador propio de ElPromoHunter: elph.site/<codigo> (y la página
+# www.elpromohunter.com/oferta/<id>). No trae el ASIN en la URL: se abre la
+# página de la oferta para sacar el link real de Amazon (_limpiar_link_elph).
+_ACORTADORES_ELPH = {"elph.site", "elpromohunter.com"}
+
+
+def _es_acortador_elph(link):
+    host = urlsplit(link).netloc.lower().split(":")[0]
+    if host.startswith("www."):
+        host = host[4:]
+    return host in _ACORTADORES_ELPH
+
+
 def detectar_dominio_tienda(link):
     # Antes que nada: si es un acortador de Amazon, es Amazon. Sin esto el
     # link no calzaba con la clave "amazon." (el punto va ANTES de "amazon"
     # en "link.amazon") y la oferta se descartaba como link inválido.
     if _es_acortador_amazon(link):
+        return "amazon."
+    # ElPromoHunter: sus ofertas de Amazon salen con elph.site/<codigo>, que
+    # redirige a la página de la oferta; el link real de Amazon se saca de
+    # ahí al limpiar (.limpiar_link_tienda -> _limpiar_link_elph).
+    if _es_acortador_elph(link):
         return "amazon."
     # Igual con los acortadores de MercadoLibre (meli.la/2kbVbnb): la URL no
     # contiene "mercadolibre", pero el redirect lleva a un producto.
@@ -2642,7 +2753,8 @@ def _segundo_link_tienda(links, link_elegido, dominio_elegido, url_imagen_manual
             # producto (mismo criterio que la oferta principal, y de paso
             # evita la verificación de ASIN contra amazon.com).
             netloc = urlsplit(link).netloc.lower().split(":")[0]
-            if not _es_amazon_us(netloc) and not _es_acortador_amazon(link):
+            if (not _es_amazon_us(netloc) and not _es_acortador_amazon(link)
+                    and not _es_acortador_elph(link)):
                 continue
 
         limpio = limpiar_link_tienda(link, dominio)
