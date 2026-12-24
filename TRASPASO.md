@@ -1549,3 +1549,51 @@ rechaza el mismo ASIN. Suite completa: **92/92 OK**.
 **Pendiente.** Correr el workflow en producción y confirmar en los logs que
 las ofertas de Amazon de ElPromoHunter dejan de saltarse (y que el costo de
 las 2 peticiones extra por link elph es aceptable).
+
+## 13.21 Precio con IVA / importación / envío explicado en el mensaje (24-dic-2026)
+
+**Motivo.** ElPromoHunter (Amazon) manda, además del precio base, una línea
+con el monto que la persona paga de verdad, en tres formatos:
+`🧾 Precio con IVA: $40.507 COP`, `✈️ Total + importación: $1.373.692 COP`
+y `🚚 Total + envío: $531.841 COP` (leído en vivo de `t.me/s/ElPromoHunter`,
+24-dic-2026: en 280 mensajes había 58 con "Total + importación", 21 con
+"Total + envío" y 6 con "Precio con IVA"). "Total + importación" y
+"Total + envío" ya se usaban como precio; **"Precio con IVA" no**: el bot
+publicaba el precio base y encima la insignia "e IMPUESTOS INCLUIDOS" (se
+contradecía). Además, los mensajes con "Total + ..." salían sin ninguna
+nota que aclarara que el monto ya incluye importación / envío.
+
+**Cambio (solo `revisar_canales.py` y prueba nueva; motor de ofertas intacto).**
+- `_RE_PRECIO_CON_IVA` (nuevo) reconoce `Precio con IVA`, `Precio con
+  impuestos`, `Total con IVA`, `Total con impuestos` e `IVA/impuestos
+  incluido(s):` seguidos de un monto. Tiene prioridad sobre
+  `_RE_PRECIO_TOTAL` (`Total + importación/envío`, `Envío incluido`...).
+- `_match_precio_total()` y `nota_precio_incluido()` (nuevos):
+  `extraer_precio()` usa el monto total (IVA / importación / envío) y
+  `nota_precio_incluido()` devuelve la línea que lo explica:
+  `🧾 El precio incluye IVA`, `✈️ El precio incluye importación` o
+  `🚚 El precio incluye envío` (None si el mensaje no trae ninguna).
+- `reescribir_texto()`: justo debajo de `💸 Precio: ...` agrega esa nota en
+  SU PROPIA línea (no toca la línea de precio: Oferta Radar, el badge de la
+  foto y el digest cortan en `(` o leen el texto completo sin conflicto).
+  El `(antes $...)` sigue igual (solo si el "original" escrito por el canal
+  es mayor que el precio mostrado).
+
+**Pruebas.** Nuevo `test_precio_impuestos.py` (11 pruebas, con mensajes
+reales 100154, 100169, 100161 y 100180): `Precio con IVA` manda sobre el
+precio base (~$42.100 en vez de ~$21.500; ~$181.500 en vez de ~$142.500),
+nota de IVA / importación / envío en el mensaje publicado, mensaje normal
+sin nota, la insignia "IMPUESTOS INCLUIDOS!" no se confunde con "Precio con
+IVA", `IVA incluido: $X` también cuenta, y Oferta Radar lee el precio con
+IVA (42100 COP), el total con importación (1424600 COP), el cupón y el
+shipping ("elegible") sin cambios. Suite completa: **103/103 OK**.
+
+**Oferta Radar / digest / badge.** Sin cambios de formato para ellos: la
+línea `💸 Precio: ...` conserva su estructura (`~$X COP (antes $Y COP)`) y
+la nota va aparte. Lo único que cambia para Oferta Radar es el VALOR del
+precio en las ofertas con "Precio con IVA": ahora recibe el precio con IVA
+(el que se publica) en vez del precio base.
+
+**Pendiente.** Correr el workflow en producción y confirmar en los logs /
+canal que las ofertas con "Precio con IVA" salen con el monto con IVA y su
+nota.

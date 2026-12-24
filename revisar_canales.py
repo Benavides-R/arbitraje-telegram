@@ -1417,6 +1417,61 @@ _RE_PRECIO_SUELTO = re.compile(
     r"^\s*(\d{1,3}(?:[.,]\d{3})+)\s*$", re.MULTILINE
 )
 
+# Precio TOTAL escrito por el canal. ElPromoHunter (Amazon) manda, además del
+# precio base, una de estas líneas con el monto que la persona paga de verdad:
+#   "🧾 Precio con IVA: $40.507 COP"
+#   "✈️ Total + importación: $1.373.692 COP"
+#   "🚚 Total + envío: $531.841 COP"
+# Se prefiere ese monto sobre el precio base y se agrega una nota debajo de
+# la línea de precio (NOTAS_PRECIO_INCLUIDO) para que quede claro que ya trae
+# IVA / importación / envío. Nunca se SUMA nada: el total ya viene del canal.
+_RE_PRECIO_CON_IVA = re.compile(
+    r"(?:precio\s+con\s+iva|precio\s+con\s+impuestos|total\s+con\s+iva|"
+    r"total\s+con\s+impuestos|(?:iva|impuestos)\s+incluid[oa]s?\s*:)\s*:?\s*"
+    r"([\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?)",
+    re.IGNORECASE,
+)
+_RE_PRECIO_TOTAL = re.compile(
+    r"(?:total\s*\+?\s*(?:env[ií]o|importaci[oó]n)|env[ií]o\s+incluido|"
+    r"total\s+con\s+env[ií]o)\s*:?\s*"
+    r"([\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?)",
+    re.IGNORECASE,
+)
+
+# Nota que se publica en su propia línea justo debajo de "💸 Precio: ...".
+NOTAS_PRECIO_INCLUIDO = {
+    "iva": "🧾 El precio incluye IVA",
+    "importacion": "✈️ El precio incluye importación",
+    "envio": "🚚 El precio incluye envío",
+}
+
+
+def _match_precio_total(texto_original):
+    """Busca el precio TOTAL que escribe el canal. Devuelve (match, tipo) con
+    tipo "iva" | "importacion" | "envio", o (None, None) si no hay.
+    "Precio con IVA" va primero: es el precio final con impuestos."""
+    if not texto_original:
+        return None, None
+    m = _RE_PRECIO_CON_IVA.search(texto_original)
+    if m:
+        return m, "iva"
+    m = _RE_PRECIO_TOTAL.search(texto_original)
+    if not m:
+        return None, None
+    etiqueta = _sin_tildes(m.group(0).lower())
+    if "importaci" in etiqueta:
+        return m, "importacion"
+    if "envio" in etiqueta:
+        return m, "envio"
+    return m, None
+
+
+def nota_precio_incluido(texto_original):
+    """Línea que explica que el precio mostrado ya incluye IVA, importación o
+    envío (según lo que el canal haya escrito). None si no aplica."""
+    _, tipo = _match_precio_total(texto_original)
+    return NOTAS_PRECIO_INCLUIDO.get(tipo)
+
 
 def extraer_precio(texto_original, link, sin_colchon=False):
     """
@@ -1438,16 +1493,13 @@ def extraer_precio(texto_original, link, sin_colchon=False):
     # longitud, para que los índices que se usan más abajo sigan sirviendo).
     texto_original = texto_original.replace("✅", "$")
 
-    # Si el canal menciona el total CON envío (ej. "Total + envío: $1.331.267
-    # COP" o "Total + importación: $879.066 COP"), se prefiere ese sobre el
-    # precio base -- si no, se le mostraría a la gente un precio que no
-    # incluye lo que realmente van a pagar. OJO: nunca se SUMA nada aquí,
-    # el total ya viene sumado del canal (sumar de nuevo sería doble conteo).
-    match_envio = re.search(
-        r"(?:total\s*\+?\s*(?:env[ií]o|importaci[oó]n)|env[ií]o\s*incluido|total\s*con\s*env[ií]o)\s*:?\s*"
-        r"([\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?)",
-        texto_original, re.IGNORECASE,
-    )
+    # Si el canal escribe el precio TOTAL con impuestos / importación / envío
+    # ("🧾 Precio con IVA: $40.507 COP", "✈️ Total + importación: $879.066 COP",
+    # "🚚 Total + envío: $1.331.267 COP"), se prefiere ese sobre el precio
+    # base -- si no, se le mostraría a la gente un precio que no es el que van
+    # a pagar. OJO: nunca se SUMA nada aquí, el total ya viene del canal
+    # (sumar de nuevo sería doble conteo).
+    match_envio, _tipo_precio_total = _match_precio_total(texto_original)
     match = match_envio
     if not match:
         # Precio por unidad sin "$" (solo tiendas COP como MELI): se usa
@@ -2373,6 +2425,15 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
         )
         sufijo = f" {html.escape(anterior, quote=False)}" if anterior else ""
         lineas.append(f"💸 Precio: {html.escape(precio, quote=False)}{sufijo}")
+        # "🧾 El precio incluye IVA" / "✈️ El precio incluye importación" /
+        # "🚚 El precio incluye envío": el canal escribió un total (Precio con
+        # IVA, Total + importación, Total + envío) y hay que decir claro que
+        # el monto mostrado ya lo incluye. Va en su propia línea para no tocar
+        # lo que leen Oferta Radar y el badge de la foto (cortan en "(" o
+        # leen la línea de precio completa).
+        nota = nota_precio_incluido(texto_original)
+        if nota:
+            lineas.append(nota)
     if badges:
         lineas.append(" | ".join(badges))
     # Uno o varios cupones: cada código va en su propio <code> (se copia por
