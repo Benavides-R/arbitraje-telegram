@@ -58,6 +58,7 @@ from badges import (
 )
 from supabase_storage import subir_a_supabase
 from aprobaciones import enviar_para_revision, revisar_actividad_admin, limpiar_pendientes_viejos
+from cupones_bloqueados import cupon_bloqueado
 from alertas import registrar_fallo, avisar_si_hubo_fallos, avisar_corrida_caida, enviar_alerta
 from estadisticas import verificar_y_enviar_reporte, registrar_auto_publicacion, registrar_descarte
 from aliexpress_afiliado import generar_link_afiliado_aliexpress
@@ -2884,6 +2885,19 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     # oferta: se quita antes de analizar el texto (título con IA, precio,
     # hashtags) para que esa URL no se cuele en el post publicado.
     texto_analisis = _RE_IMAGEN_MANUAL.sub("", texto)
+    # Comprueba temprano si el mensaje trae algún cupón bloqueado por el
+    # admin ("agotado JOJOJO"): se descarta antes de resolver links, generar
+    # afiliado o pedir imágenes. Las ofertas manuales del admin se respetan
+    # (igual que el bloqueo de duplicados): si él las manda, es porque quiere.
+    es_manual = str(oferta_id).startswith("Manual:")
+    cupones_oferta = extraer_cupon(texto_analisis)
+    if cupones_oferta and not es_manual:
+        cupon_bloqueado_en = cupon_bloqueado(cupones_oferta)
+        if cupon_bloqueado_en:
+            registrar_descarte("cupon_agotado")
+            print(f"[SKIP] {oferta_id}: cupón {cupon_bloqueado_en} bloqueado "
+                  f"(agotado), se descarta sin resolver el link")
+            return
     # El link de la imagen (media-amazon.com) se saca de la lista: su dominio
     # contiene "amazon." y se confundiría con el link de la tienda.
     links_en_mensaje = [l for l in extraer_links(texto_analisis) if l != url_imagen_manual]
@@ -2944,11 +2958,8 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
     elif dominio == "exito.com":
         clave_dup = _id_producto_exito(link_limpio)
 
-    # Las ofertas que manda el admin a mano NUNCA se bloquean por duplicado:
-    # a veces el cupón cambia o se agota y vuelve a subir el mismo producto
-    # con otro cupón. El bloqueo de 24h es solo para el escaneo automático.
-    es_manual = str(oferta_id).startswith("Manual:")
-
+    # Las ofertas que manda el admin a mano nunca se bloquean por duplicado
+    # (es_manual ya se calculó arriba, junto con el chequeo de cupones).
     # Aviso de cupón/promo (no es un producto): se descarta y se cuenta.
     # Se revisa antes de pedir link de afiliado, título o foto para no gastar
     # tiempo/IA en algo que no se va a publicar. Las ofertas manuales del
@@ -3060,6 +3071,7 @@ def preparar_oferta(oferta_id, texto, asins_en_vuelo=None, fecha_mensaje=None):
         "url_imagen": url_imagen,
         "dominio": dominio,
         "asin": asin,
+        "cupones": cupones_oferta,
         "titulo_normalizado": _sin_tildes(titulo.lower()),
         "requiere_casillero": requiere_casillero(texto_analisis),
         # Amazon JP: el link se dejó en su tienda (no se pasó a amazon.com),
@@ -3208,7 +3220,8 @@ def finalizar_oferta(prep):
         # queda libre para volver a aparecer cuando quiera.
         enviar_para_revision(oferta_id, texto_nuevo, url_imagen, texto_original=texto, asin=asin,
                              exito_manual=prep.get("exito_manual", False),
-                             auto_bloqueada=hay_prohibida)
+                             auto_bloqueada=hay_prohibida,
+                             cupones=prep.get("cupones"))
     else:
         print(f"[OFERTA] {dominio} -> publicando directo")
         publicado = publicar_oferta_completa(texto_nuevo, url_imagen, texto_original=texto)

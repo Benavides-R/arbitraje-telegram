@@ -21,6 +21,9 @@ from pathlib import Path
 from config import ADMIN_CHAT_ID
 from procesar_oferta import preparar_imagen_con_logo, aplicar_logo_a_bytes, tienda_de_url
 from estadisticas import registrar_publicacion
+from cupones_bloqueados import (
+    parsear_comando, bloquear_cupon, reactivar_cupon, cupon_bloqueado,
+)
 
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 API = f"https://api.telegram.org/bot{BOT_TOKEN}"
@@ -50,6 +53,22 @@ def _cargar_pendientes():
 def _guardar_pendientes(pendientes):
     PENDIENTES_FILE.parent.mkdir(parents=True, exist_ok=True)
     PENDIENTES_FILE.write_text(json.dumps(pendientes, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _cupones_de_oferta(datos):
+    """Cupones que usa una oferta pendiente (para el bloqueo de agotados).
+
+    Primero usa la lista guardada al prepararla; si es una oferta vieja que
+    no la trae, la saca de la línea '🏷️ Cupón: ...' del mensaje armado."""
+    cupones = datos.get("cupones") if isinstance(datos, dict) else None
+    if cupones:
+        return list(cupones)
+    texto = (datos or {}).get("texto") or ""
+    m = re.search(r"🏷️\s*Cupón:\s*([^\n]+)", texto)
+    if not m:
+        return []
+    valor = re.sub(r"<[^>]+>", "", m.group(1))
+    return [parte.strip() for parte in re.split(r"\s*\+\s*|,\s*", valor) if parte.strip()]
 
 
 # Cuánto dura una oferta en la cola de revisión antes de descartarse sola.
@@ -162,7 +181,7 @@ def quitar_tag_afiliado(texto):
 
 
 def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin=None,
-                         exito_manual=False, auto_bloqueada=False):
+                         exito_manual=False, auto_bloqueada=False, cupones=None):
     """Manda la oferta candidata al chat del admin, con botones para decidir.
     Guarda el message_id del envío, para poder detectar después si le
     respondes con una foto propia. Guarda también el ASIN: solo se marcará
@@ -187,6 +206,7 @@ def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin
         "texto_original": texto_original, "asin": asin,
         "exito_manual": bool(exito_manual),
         "auto_bloqueada": bool(auto_bloqueada),
+        "cupones": list(cupones or []),
     }
     _guardar_pendientes(pendientes)
 
@@ -358,6 +378,12 @@ def _exito_publicar(oferta_id, pendientes, publicar_func, marcar_publicado_func)
     oferta = pendientes.pop(oferta_id, None)
     if not oferta:
         return False
+    cupon_bloq = cupon_bloqueado(_cupones_de_oferta(oferta))
+    if cupon_bloq:
+        print(f"[EXITO] {oferta_id}: cupón {cupon_bloq} bloqueado por agotado, no se publica")
+        _avisar(f"🚫 No se publicó la oferta de Éxito: el cupón {cupon_bloq} está "
+                f"bloqueado por agotado. Manda \"activo {cupon_bloq}\" si ya se reactivó.")
+        return False
     try:
         imagen_bytes = io.BytesIO(base64.b64decode(oferta["imagen_base64"])) \
             if oferta.get("imagen_base64") else None
@@ -473,6 +499,21 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                     pass
                 continue
 
+            if accion == "aprobar":
+                cupon_bloq = cupon_bloqueado(_cupones_de_oferta(oferta))
+                if cupon_bloq:
+                    print(f"[REVISION] {oferta_id}: cupón {cupon_bloq} bloqueado por agotado, no se publica")
+                    _avisar(f"🚫 No se publicó: el cupón {cupon_bloq} está bloqueado por "
+                            f"agotado. Manda \"activo {cupon_bloq}\" si ya se reactivó.")
+                    try:
+                        requests.post(f"{API}/answerCallbackQuery", data={
+                            "callback_query_id": callback["id"],
+                            "text": "Cupón agotado (bloqueado)",
+                        }, timeout=15)
+                    except Exception:
+                        pass
+                    continue
+
             falta_exito = _exito_falta(oferta) if accion == "aprobar" else None
             try:
                 requests.post(f"{API}/answerCallbackQuery", data={
@@ -555,6 +596,40 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
 
         # Caso 2: respondiste con una foto a un mensaje de revisión
         msg = update.get("message")
+
+        # Comandos de cupones agotados (solo el admin, mensaje suelto):
+        #   "agotado JOJOJO"  -> lo bloquea 3 h (o las horas indicadas)
+        #   "activo JOJOJO"   -> lo reactiva al instante
+        if msg and "text" in msg and str(msg.get("chat", {}).get("id")) == str(ADMIN_CHAT_ID):
+            comando = parsear_comando(msg["text"])
+            if comando:
+                accion, codigo, horas = comando
+                if accion == "bloquear":
+                    bloquear_cupon(codigo, horas)
+                    quitadas = []
+                    for oid, datos in list(pendientes.items()):
+                        if cupon_bloqueado(_cupones_de_oferta(datos)):
+                            pendientes.pop(oid, None)
+                            quitadas.append(oid)
+                    if quitadas:
+                        hubo_cambios_pendientes = True
+                        _guardar_pendientes(pendientes)
+                    print(f"[CUPON] Bloqueado {codigo} por {horas:g}h"
+                          + (f"; {len(quitadas)} oferta(s) de la cola descartadas" if quitadas else ""))
+                    aviso = (f"🚫 Cupón {codigo} bloqueado por {horas:g} h. "
+                             "No se publicarán ofertas que lo usen.")
+                    if quitadas:
+                        aviso += f" Saqué {len(quitadas)} oferta(s) de la cola de revisión."
+                    _avisar(aviso)
+                else:
+                    existia = reactivar_cupon(codigo)
+                    if existia:
+                        print(f"[CUPON] Reactivado {codigo}")
+                        _avisar(f"✅ Cupón {codigo} reactivado. Ya se puede volver a publicar.")
+                    else:
+                        print(f"[CUPON] {codigo} no estaba bloqueado")
+                        _avisar(f"ℹ️ El cupón {codigo} no estaba bloqueado (o ya se le había vencido el bloqueo).")
+                continue
 
         # Caso 0: mensaje NUEVO (no respuesta) del admin con una URL --
         # oferta manual tuya, se procesa con el mismo pipeline de las
@@ -789,6 +864,12 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 if not oferta:
                     continue
                 if palabra in aprobar_palabras:
+                    cupon_bloq = cupon_bloqueado(_cupones_de_oferta(oferta))
+                    if cupon_bloq:
+                        print(f"[REVISION] {oferta_id_encontrada}: cupón {cupon_bloq} bloqueado por agotado, no se publica")
+                        _avisar(f"🚫 No se publicó: el cupón {cupon_bloq} está bloqueado por "
+                                f"agotado. Manda \"activo {cupon_bloq}\" si ya se reactivó.")
+                        continue
                     falta_exito = _exito_falta(oferta)
                     if falta_exito:
                         pendientes[oferta_id_encontrada] = oferta

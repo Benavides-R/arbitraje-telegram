@@ -1638,3 +1638,77 @@ solo dice "Envio Gratis"). Suite completa: **109/109 OK**.
 (o cualquier canal que solo diga "Envío Gratis") sale con `🚚 ¡Envío GRATIS!`
 y que las de ElPromoHunter con "Precio con IVA" / "Total + importación"
 conservan su insignia con "IMPUESTOS INCLUIDOS".
+
+## 13.23 Bloqueo temporal de cupones agotados por comando del admin (24-dic-2026)
+
+**Motivo.** Los cupones de MercadoLibre se agotan rápido (ej. `JOJOJO` en las
+ofertas de República de Descuentos del 24-dic) y el bot seguía publicando
+ofertas con ese cupón. El dueño pidió poder avisarle al bot que un cupón
+está agotado para bloquearlo unas horas (3 h), y reactivarlo con un mensaje
+simple si vuelve a estar disponible.
+
+**Comandos (solo desde `ADMIN_CHAT_ID`, mensaje de texto al bot; puede ser
+suelto o respuesta a una oferta):**
+- `agotado JOJOJO` → bloquea `JOJOJO` **3 h** (`HORAS_BLOQUEO_CUPON` en
+  `config.py`). También acepta `agotar`, `expirado`, `expiró`, `bloquear`,
+  `cupón agotado JOJOJO`, `cupón JOJOJO agotado`, `código JOJOJO agotado`.
+  Duración opcional: `agotado JOJOJO 6h` (horas 0 < x ≤ 72).
+- `activo JOJOJO` → lo reactiva al instante. También `reactivar`,
+  `desbloquear`, `cupón activo JOJOJO`, `cupón JOJOJO activo`.
+- El bot responde en el chat del admin: `🚫 Cupón JOJOJO bloqueado por 3 h...`
+  (y cuántas ofertas quitó de la cola) o `✅ Cupón JOJOJO reactivado...`.
+
+**Cambio.**
+- Nuevo `cupones_bloqueados.py` (fuente única): lee/escribe
+  `data/cupones_bloqueados.json` (`{CODIGO: expira_epoch}`), normaliza
+  códigos a MAYÚSCULAS, valida `[A-Z0-9-]{3,20}` (no bloquea porcentajes
+  genéricos como `20%` ni `Seleccionable 29%`), vence solo por tiempo y
+  expone `parsear_comando`, `bloquear_cupon`, `reactivar_cupon`,
+  `cupon_bloqueado`, `bloqueados_activos`.
+- `config.py`: `HORAS_BLOQUEO_CUPON = 3`.
+- `revisar_canales.py` → `preparar_oferta()`: extrae los cupones apenas
+  normaliza el texto; si alguno está bloqueado, descarta la oferta **antes
+  de resolver links/imágenes** (`[SKIP] ... cupón X bloqueado (agotado)`,
+  cuenta `registrar_descarte("cupon_agotado")`) y avanza el puntero del canal
+  como cualquier descarte. Las ofertas manuales del admin (`Manual:`) siguen
+  sin bloquearse, igual que con duplicados. El dict preparado ahora lleva
+  `cupones` y `enviar_para_revision()` lo guarda en el pendiente.
+- `aprobaciones.py` → `revisar_actividad_admin()`: procesa los comandos de
+  cupones antes de los casos de URL/fotos/respuestas. Al bloquear, quita de
+  `pendientes_revision.json` las ofertas que usen ese cupón y avisa. Al
+  aprobar (botón `Publicar`, respuesta `si`, o auto-publicación de Éxito en
+  `_exito_publicar`), si la oferta usa un cupón bloqueado **no se publica** y
+  se avisa (`🚫 No se publicó: el cupón X está bloqueado...`). Cubre también
+  pendientes viejos sin el campo `cupones`: saca los códigos de la línea
+  `🏷️ Cupón: ...` del mensaje guardado.
+- `.github/workflows/revisar.yml`: agrega `data/cupones_bloqueados.json` a la
+  lista de archivos de estado que se versionan tras cada corrida (solo si
+  existe). El archivo se crea con el primer comando `agotado`.
+- **Alcance:** el bloqueo aplica a ofertas nuevas escaneadas y a ofertas en
+  cola de revisión; no borra ofertas ya publicadas. El bot lee los comandos
+  al inicio de la próxima corrida (no en tiempo real). Si el cupón se
+  reactiva antes de las 3 h, `activo CODIGO` lo libera en la siguiente
+  corrida.
+
+**Pruebas.** Nuevo `test_cupones_bloqueados.py` (17 pruebas, sin red):
+comandos de bloquear/reactivar (variantes y horas), textos que NO son
+comando (`producto agotado`, `cupon: JOJOJO`, `20%`, horas inválidas),
+bloqueo por defecto de 3 h y vencimiento exacto, horas personalizadas,
+persistencia en archivo, reactivar, normalización a mayúsculas, rechazo de
+códigos genéricos, `preparar_oferta` descarta oferta de cupón bloqueado sin
+resolver link y cuenta el descarte, oferta manual no se bloquea, bloqueo
+vencido no aplica, y `revisar_actividad_admin` con Telegram simulado:
+`agotado JOJOJO` bloquea 3 h y quita de la cola solo las ofertas de ese
+cupón, `agotado JOJOJO 6h` usa 6 h, `activo JOJOJO` lo libera, botón
+Publicar y respuesta `si` no publican oferta con cupón bloqueado y avisan,
+y pendiente viejo sin `cupones` se reconoce por su línea `🏷️ Cupón:`.
+Suite completa: **126/126 OK**.
+
+**Pendiente / uso real.**
+- Cuando un cupón se agote: mandar al bot `agotado JOJOJO` (3 h por defecto);
+  si vuelve antes de tiempo: `activo JOJOJO`.
+- Confirmar en producción en la próxima corrida con cupón agotado que: (a)
+  el bot responde con el aviso de bloqueo, (b) las ofertas nuevas de ese
+  cupón salen como `[SKIP] ... cupón ... bloqueado (agotado)`, y (c)
+  `data/cupones_bloqueados.json` aparece versionado en el commit
+  `Actualiza estado` y se mantiene entre corridas.

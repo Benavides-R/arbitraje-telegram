@@ -434,6 +434,14 @@ CUOTA_POR_CANAL = {
 # así que ahora conserva 48 h de historial en data/ultimo_id.json.
 HORAS_BLOQUEO_DUPLICADO = 24
 
+# Bloqueo temporal de un cupón agotado (comando "agotado JOJOJO" al bot):
+# mientras esté bloqueado no se publica ninguna oferta que use ese cupón.
+# 3 horas (pedido del dueño, 24-dic-2026): tiempo prudente para que se
+# agote la tanda de ofertas del canal que lo traen. Se puede mandar otra
+# duración en el comando ("agotado JOJOJO 6h") y reactivar antes con
+# "activo JOJOJO".
+HORAS_BLOQUEO_CUPON = 3
+
 # Si un mensaje del canal origen ya es más viejo que esto, se descarta sin
 # procesar -- evita mandar a revisión (o publicar) ofertas relámpago que ya
 # expiraron, por ejemplo si el bot se atrasó y apenas ahora le toca revisar
