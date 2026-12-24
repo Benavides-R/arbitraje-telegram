@@ -1,14 +1,4 @@
 {
-  "ReviuDescuentos:119216": {
-    "texto": "📦 <b>Producto:</b> Paquete de 3 calzoncillos tipo bóxer Dri-Fit\n\n💸 Precio: ~$53.700 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B09XDR129D?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
-    "url_imagen": "https://m.media-amazon.com/images/I/41eqakoM6qL._SL500_.jpg",
-    "creado": 1798060004.05387,
-    "texto_original": "🔥¡Oferta Imperdible!🔥📦AMAZON🛒  \n¡46% Off! ✅$15 ¡Elegible para ENVÍO GRATIS 🇨🇴!\n\nPaquete de 3 calzoncillos tipo bóxer Dri-Fit\n\nCompra aquí➡️: https://joylink.io/reviudescuentos/Cn1vmV0\n\n#ad #Amazon #Ropa ​",
-    "asin": "B09XDR129D",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "message_id": 35701
-  },
   "ReviuDescuentos:119244": {
     "texto": "📦 <b>Producto:</b> Chaleco de mujer Columbia Benton Springs Rich Vino\n\n💸 Precio: ~$128.400 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DK5Z5M9G?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
     "url_imagen": "https://m.media-amazon.com/images/I/41CYqg4dH7L._SL500_.jpg",
@@ -178,5 +168,18 @@
     "auto_bloqueada": true,
     "cupones": [],
     "message_id": 35784
+  },
+  "DescuentosTech:56810": {
+    "texto": "📦 <b>Producto:</b> Maletero Dr1 Lite 45 Lt\n\n💸 Precio: $100.000 COP\n🏷️ Cupón: <code>VUELVE</code>\n⚡ Ver oferta: https://www.mercadolibre.com.co/maletero-dr1-lite-45-lt/up/MCOU6256530611?pdp_filters=item_id%3AMCO2440554973&matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Maletero #Mercadolibre",
+    "url_imagen": null,
+    "creado": 1798147846.815086,
+    "texto_original": "#Maletero #Mercadolibre ✨Por solo✨ COP$100.000✅\nCódigo: VUELVE\n\nMaletero Dr1 Lite 45 Lt\n\n👉 Ver oferta: https://joylink.io/l0K5WQl\n\n¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "MELI:MCOU6256530611",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "cupones": [
+      "VUELVE"
+    ],
+    "message_id": 35789
   }
 }
