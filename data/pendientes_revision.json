@@ -1,14 +1,4 @@
 {
-  "DescuentosTech:56792": {
-    "texto": "📦 <b>Producto:</b> Bebida hidratante POWERADE surtido x3und 500ml (1500 ml)\n\n💸 Precio: $5.286 COP\n⚡ Ver oferta: https://www.exito.com/treepack-powerade-surtido-x-3500-ml-578234/p\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Bebidas #Exito",
-    "url_imagen": "https://exitocol.vteximg.com.br/arquivos/ids/36793701/Treepack-Powerade-Surtido-X-3500-ml-501548_a.jpg?v=639291540910670000",
-    "creado": 1798077994.61561,
-    "texto_original": "#Bebidas  #Exito ✨Por solo✨ COP$5.286✅ Pagando con tarjeta Exito\n\nBebida hidratante POWERADE surtido x3und 500ml (1500 ml)\n\nVer oferta: https://joylink.io/33vZu06\n\n¿Viste una promo? 👉 ¡Compártela aquí! 📩",
-    "asin": "EXITO:578234",
-    "exito_manual": true,
-    "auto_bloqueada": false,
-    "message_id": 35729
-  },
   "Republicadescuentos:30331": {
     "texto": "📦 <b>Producto:</b> Boxer Microfibra Licrado Para Hombre King X6 Unidades Y 6 PARES MEDIAS\n\n💸 Precio: $83.300 COP\n🚚 ¡Envío GRATIS! | ⚡️¡Oferta Relámpago!\n⚡ Ver oferta: https://articulo.mercadolibre.com.co/MCO-1442790301-boxer-microfibra-licrado-para-hombre-king-x6-unidades-_JM?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #MERCADOLIBRE #COMPRAS",
     "url_imagen": "https://http2.mlstatic.com/D_NQ_NP_688326-MCO120620789426_112026-P.webp",
@@ -204,5 +194,16 @@
     "auto_bloqueada": true,
     "cupones": [],
     "message_id": 35813
+  },
+  "ElPromoHunter:100254": {
+    "texto": "📦 <b>Producto:</b> STANLEY Quencher H2.0 vaso de acero inoxidable con asa y pajilla.\n\n⭐️ Calificación: 4.7 (210.875)\n💸 Precio: ~$100.300 COP (antes $141.900 COP)\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0CJZF9XZZ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/31p44EordzL._SL500_.jpg",
+    "creado": 1798166138.131805,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: STANLEY Quencher H2.0 vaso de acero inoxidable con asa y pajilla.\n\n⭐️ Calificación: 4.7 (210.875)\n💸 Precio: $68.390 COP (original $136.780 COP)\n🧾 Precio con IVA: $96.669 COP\n🏷️ Cupón: ¡No necesita!\n🔗 Ver oferta: https://elph.site/YSujvq\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
+    "asin": "B0CJZF9XZZ",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": [],
+    "message_id": 35818
   }
 }
