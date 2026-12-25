@@ -1,14 +1,4 @@
 {
-  "Clubgratis:65260": {
-    "texto": "📦 <b>Producto:</b> Celular XIAOMI Note 17 Pro 5G 256 GB 6 GB RAM Azul + Power Bank 165W\n\n💸 Precio: $1.149.900 COP\n⚡ Ver oferta: https://www.exito.com/celular-xiaomi-redmi-note-17-pro-5g-6256-az-power-bank-165w-256-gb-6-gb-ram-azul-3263882/p\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Celulares #Tecnologia",
-    "url_imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37427815/Celular-XIAOMI-Redmi-Note-17-Pro-5G-6256-Az-Power-Bank-165W-256-GB-6-GB-RAM-Azul-3888408_a.jpg?v=639310440781930000",
-    "creado": 1798070487.3041627,
-    "texto_original": "➡️ 💰 1.149.900\n\nCelular XIAOMI Note 17 Pro 5G 256 GB 6 GB RAM Azul + Power Bank 165W\n\n🛒 Comprar en Éxito: https://btz.es/5EFI0Xj",
-    "asin": "EXITO:3263882",
-    "exito_manual": true,
-    "auto_bloqueada": false,
-    "message_id": 35721
-  },
   "DescuentosTech:56792": {
     "texto": "📦 <b>Producto:</b> Bebida hidratante POWERADE surtido x3und 500ml (1500 ml)\n\n💸 Precio: $5.286 COP\n⚡ Ver oferta: https://www.exito.com/treepack-powerade-surtido-x-3500-ml-578234/p\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Bebidas #Exito",
     "url_imagen": "https://exitocol.vteximg.com.br/arquivos/ids/36793701/Treepack-Powerade-Surtido-X-3500-ml-501548_a.jpg?v=639291540910670000",
@@ -50,19 +40,6 @@
     "auto_bloqueada": false,
     "cupones": [],
     "message_id": 35764
-  },
-  "ElPromoHunter:100184": {
-    "texto": "📦 <b>Producto:</b> Astercook juego de cubiertos de 24 piezas de acero inoxidable para 4 personas.\n\n⭐️ Calificación: 4.7 (657)\n💸 Precio: ~$94.400 COP (antes $99.300 COP)\n✈️ El precio incluye importación\n🏷️ Cupón: <code>V0WK74WM</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0FJFNLBQ9?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://m.media-amazon.com/images/I/51MdZo4xjhL._SL500_.jpg",
-    "creado": 1798135242.7492597,
-    "texto_original": "📦 Producto: Astercook juego de cubiertos de 24 piezas de acero inoxidable para 4 personas.\n\n⭐️ Calificación: 4.7 (657)\n💸 Precio: $62.200 COP (original $95.677 COP)\n✈️ Total + importación: $90.958 COP\n🏷️ Cupón: V0WK74WM\n🔗 Ver oferta: https://elph.site/jscnTM\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #hogar",
-    "asin": "B0FJFNLBQ9",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "cupones": [
-      "V0WK74WM"
-    ],
-    "message_id": 35772
   },
   "ElPromoHunter:100185": {
     "texto": "📦 <b>Producto:</b> STANLEY Quencher H2.0 - Vaso de acero inoxidable de 30 oz (887 ml) con tapa Flowstate y asa.\n\n⭐️ Calificación: 4.7 (210.820)\n💸 Precio: ~$95.300 COP (antes $141.900 COP)\n✈️ El precio incluye importación\n⚡ Ver oferta: https://www.amazon.com/dp/B0G77PXS38?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
@@ -144,5 +121,18 @@
       "Seleccionable 39%"
     ],
     "message_id": 35798
+  },
+  "ElPromoHunter:100220": {
+    "texto": "📦 <b>Producto:</b> Parches para espinillas AVJONE, 144 unidades.\n\n⭐️ Calificación: 4.6 (187)\n💸 Precio: ~$69.100 COP\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: <code>BC973MX8</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0FF9N468G?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+    "url_imagen": "https://m.media-amazon.com/images/I/31ik5sjkzcL._SL500_.jpg",
+    "creado": 1798159193.777475,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Parches para espinillas AVJONE, 144 unidades.\n\n⭐️ Calificación: 4.6 (187)\n💸 Precio: $48.559 COP (original $51.224 COP)\n🧾 Precio con IVA incluido\n🧾 Precio con IVA: $66.546 COP\n🏷️ Cupón: BC973MX8\n🔗 Ver oferta: https://elph.site/qheh2i\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad",
+    "asin": "B0FF9N468G",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": [
+      "BC973MX8"
+    ],
+    "message_id": 35803
   }
 }
