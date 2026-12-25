@@ -1,20 +1,6 @@
 {
   "pendientes": [
     {
-      "titulo": "Shuttle Art Marcadores de pintura acrílica de punta fina y puntos de 36 colores.",
-      "precio": "~$56.500 COP (antes $67.400 COP)",
-      "descuento": 16,
-      "cupon": "Seleccionable 15% + K4RSJ7VG",
-      "link": "https://www.amazon.com/dp/B0BS5Q1T3T?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51+rQ11hFVL._SL500_.jpg",
-      "puntaje": 21,
-      "texto": "📦 Producto: Shuttle Art Marcadores de pintura acrílica de punta fina y puntos de 36 colores.\n\n⭐️ Calificación: 4.6 (529)\n💸 Precio: ~$56.500 COP (antes $67.400 COP)\n✈️ El precio incluye importación\n🏷️ Cupón: Seleccionable 15% + K4RSJ7VG\n⚡ Ver oferta: https://www.amazon.com/dp/B0BS5Q1T3T?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$56.500 COP",
-      "tienda": "amazon.",
-      "ts": 1798149744.9752874
-    },
-    {
       "titulo": "Maletero Dr1 Lite 45 Lt",
       "precio": "$120.000 COP",
       "descuento": null,
@@ -69,7 +55,63 @@
       "precio_badge": "$866.100 COP",
       "tienda": "amazon.",
       "ts": 1798155181.8459117
+    },
+    {
+      "titulo": "Monitor Gamer Samsung Odyssey G5 de 27 (68.6 cm), resolución 2K, 200 Hz, tiempo de respuesta 1 ms.",
+      "precio": "$656.066 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/monitor-gamer-samsung-odyssey-g5-27-2k-200hz-1ms/up/MCOU4212827031?pdp_filters=item_id%3AMCO2018636303&matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_634712-MCO114160921825_072026-P.webp",
+      "puntaje": 10,
+      "texto": "📦 Producto: Monitor Gamer Samsung Odyssey G5 de 27 (68.6 cm), resolución 2K, 200 Hz, tiempo de respuesta 1 ms.\n\n⭐️ Calificación: 4.8 (269)\n💸 Precio: $656.066 COP\n⚡ Ver oferta: https://www.mercadolibre.com.co/monitor-gamer-samsung-odyssey-g5-27-2k-200hz-1ms/up/MCOU4212827031?pdp_filters=item_id%3AMCO2018636303&matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
+      "con_logo": true,
+      "precio_badge": "$656.066 COP",
+      "tienda": "mercadolibre.com",
+      "ts": 1798156892.6216488
+    },
+    {
+      "titulo": "Televisor Samsung 55 Crystal 4K U8500 con control remoto por voz.",
+      "precio": "$1.669.900 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/televisor-samsung-55-crystal-4k-u8500-control-remoto-por-voz-2026/p/MCO68213945?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_667049-MLA118463057077_092026-P.webp",
+      "puntaje": 10,
+      "texto": "📦 Producto: Televisor Samsung 55 Crystal 4K U8500 con control remoto por voz.\n\n⭐️ Calificación: 4.8 (66)\n💸 Precio: $1.669.900 COP\n⚡ Ver oferta: https://www.mercadolibre.com.co/televisor-samsung-55-crystal-4k-u8500-control-remoto-por-voz-2026/p/MCO68213945?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #tecnologia",
+      "con_logo": true,
+      "precio_badge": "$1.669.900 COP",
+      "tienda": "mercadolibre.com",
+      "ts": 1798156957.556074
+    },
+    {
+      "titulo": "DOVE MEN + CARE Champú 2 en 1 y acondicionador anticaspa, 532 ml.",
+      "precio": "~$35.900 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0FL3YGQFF?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/61iivLb199L._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: DOVE MEN + CARE Champú 2 en 1 y acondicionador anticaspa, 532 ml.\n\n⭐️ Calificación: 4.7 (298)\n💸 Precio: ~$35.900 COP\n✈️ El precio incluye importación\n⚡ Ver oferta: https://www.amazon.com/dp/B0FL3YGQFF?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #salud",
+      "con_logo": true,
+      "precio_badge": "$35.900 COP",
+      "tienda": "amazon.",
+      "ts": 1798157020.4421136
+    },
+    {
+      "titulo": "Nature Republic California Aloe Fresh Powdery Sun Stick SPF 50+, 21 g",
+      "precio": "~$84.400 COP (antes $85.200 COP)",
+      "descuento": 1,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0CJBMQ1ZR?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/419yuv-XnsL._SL500_.jpg",
+      "puntaje": 1,
+      "texto": "📦 Producto: Nature Republic California Aloe Fresh Powdery Sun Stick SPF 50+, 21 g\n\n⭐️ Calificación: 4.6 (465)\n💸 Precio: ~$84.400 COP (antes $85.200 COP)\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0CJBMQ1ZR?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$84.400 COP",
+      "tienda": "amazon.",
+      "ts": 1798157085.9650028
     }
   ],
-  "ultimo_envio": 1798153314.0000625
+  "ultimo_envio": 1798157212.3425877
 }
