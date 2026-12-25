@@ -1,4 +1,61 @@
 {
-  "pendientes": [],
+  "pendientes": [
+    {
+      "titulo": "Samsung Galaxy A07 128 GB, teléfono celular de 4 GB, cámara de 50 MP, pantalla 6.7, protección IP54, procesador de 6 nm, verde",
+      "precio": "$409.900 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/samsung-galaxy-a07-128-gb-telefono-celular-de-4-gb-camara-de-50-mp-pantalla-67-proteccion-ip54-procesador-de-6-nm-verde/p/MCO55027908?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_712741-MLA96423997982_102025-P.webp",
+      "puntaje": 10,
+      "texto": "📦 Producto: Samsung Galaxy A07 128 GB, teléfono celular de 4 GB, cámara de 50 MP, pantalla 6.7, protección IP54, procesador de 6 nm, verde\n\n💸 Precio: $409.900 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.mercadolibre.com.co/samsung-galaxy-a07-128-gb-telefono-celular-de-4-gb-camara-de-50-mp-pantalla-67-proteccion-ip54-procesador-de-6-nm-verde/p/MCO55027908?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Celulares #Tecnologia",
+      "con_logo": true,
+      "precio_badge": "$409.900 COP",
+      "tienda": "mercadolibre.com",
+      "ts": 1798223495.2446597
+    },
+    {
+      "titulo": "Televisor Samsung 55 Neo Qled Qn75h Smart 4k",
+      "precio": "$2.099.000 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/televisor-samsung-55-neo-qled-qn75h-smart-4k-2026/p/MCO74740147?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_937005-MLA122326646517_112026-P.webp",
+      "puntaje": 10,
+      "texto": "📦 Producto: Televisor Samsung 55 Neo Qled Qn75h Smart 4k\n\n💸 Precio: $2.099.000 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.mercadolibre.com.co/televisor-samsung-55-neo-qled-qn75h-smart-4k-2026/p/MCO74740147?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #MERCADOLIBRE #COMPRAS",
+      "con_logo": true,
+      "precio_badge": "$2.099.000 COP",
+      "tienda": "mercadolibre.com",
+      "ts": 1798223560.218404
+    },
+    {
+      "titulo": "Antitranspirante en aerosol Rexona Classic 150 ml",
+      "precio": "$17.400 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/antitranspirante-en-aerosol-rexona-classic-150-ml/p/MCO17416711?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_611051-MLA99340231640_112025-P.webp",
+      "puntaje": 0,
+      "texto": "📦 Producto: Antitranspirante en aerosol Rexona Classic 150 ml\n\n💸 Precio: $17.400 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.mercadolibre.com.co/antitranspirante-en-aerosol-rexona-classic-150-ml/p/MCO17416711?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #MERCADOLIBRE #COMPRAS",
+      "con_logo": true,
+      "precio_badge": "$17.400 COP",
+      "tienda": "mercadolibre.com",
+      "ts": 1798223622.35555
+    },
+    {
+      "titulo": "Desodorante Axe Ice Chill 150 ml",
+      "precio": "$12.600 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.mercadolibre.com.co/desodorante-en-aerosol-axe-ice-chill-150ml/p/MCO17018541?matt_tool=78241955&matt_word=mm20260910150339745",
+      "foto": "https://http2.mlstatic.com/D_NQ_NP_972370-MLA120306882359_102026-P.webp",
+      "puntaje": 0,
+      "texto": "📦 Producto: Desodorante Axe Ice Chill 150 ml\n\n💸 Precio: $12.600 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.mercadolibre.com.co/desodorante-en-aerosol-axe-ice-chill-150ml/p/MCO17018541?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #MERCADOLIBRE #COMPRAS",
+      "con_logo": true,
+      "precio_badge": "$12.600 COP",
+      "tienda": "mercadolibre.com",
+      "ts": 1798223686.5775032
+    }
+  ],
   "ultimo_envio": 1798221654.1927505
 }

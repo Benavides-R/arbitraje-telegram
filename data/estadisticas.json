@@ -6,7 +6,7 @@
   },
   "ultimo_reporte": "2026-12-20",
   "imagenes_origen": {
-    "fallo": 1573,
+    "fallo": 1577,
     "navegador": 693,
     "html": 2802,
     "captcha": 5895,
@@ -17,14 +17,14 @@
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
-    "segundos": 29845.1,
-    "intentos": 8599
+    "segundos": 29859.3,
+    "intentos": 8603
   },
   "auto_publicadas": {
     "Clubgratis": 226,
     "DescuentosTech": 139,
     "ofertu": 240,
-    "Republicadescuentos": 38,
+    "Republicadescuentos": 42,
     "ElPromoHunter": 713,
     "ReviuDescuentos": 450,
     "Manual": 1
