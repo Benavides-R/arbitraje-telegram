@@ -1,19 +1,4 @@
 {
-  "pendientes": [
-    {
-      "titulo": "Resident Evil 2 - PlayStation 5",
-      "precio": "~$65.700 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0DKW2H52M?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51s8OQR454L._SL500_.jpg",
-      "puntaje": 10,
-      "texto": "📦 Producto: Resident Evil 2 - PlayStation 5\n\n💸 Precio: ~$65.700 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0DKW2H52M?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
-      "con_logo": true,
-      "precio_badge": "$65.700 COP",
-      "tienda": "amazon.",
-      "ts": 1798218048.9378066
-    }
-  ],
-  "ultimo_envio": 1798216336.2797918
+  "pendientes": [],
+  "ultimo_envio": 1798221654.1927505
 }
