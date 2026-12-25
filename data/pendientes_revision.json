@@ -86,19 +86,6 @@
     "cupones": [],
     "message_id": 35784
   },
-  "ElPromoHunter:100220": {
-    "texto": "📦 <b>Producto:</b> Parches para espinillas AVJONE, 144 unidades.\n\n⭐️ Calificación: 4.6 (187)\n💸 Precio: ~$69.100 COP\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: <code>BC973MX8</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0FF9N468G?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-    "url_imagen": "https://m.media-amazon.com/images/I/31ik5sjkzcL._SL500_.jpg",
-    "creado": 1798159193.777475,
-    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Parches para espinillas AVJONE, 144 unidades.\n\n⭐️ Calificación: 4.6 (187)\n💸 Precio: $48.559 COP (original $51.224 COP)\n🧾 Precio con IVA incluido\n🧾 Precio con IVA: $66.546 COP\n🏷️ Cupón: BC973MX8\n🔗 Ver oferta: https://elph.site/qheh2i\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad",
-    "asin": "B0FF9N468G",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "cupones": [
-      "BC973MX8"
-    ],
-    "message_id": 35803
-  },
   "ElPromoHunter:100230": {
     "texto": "📦 <b>Producto:</b> Juego de 7 cucharas de madera de bambú carbonizado para cocinar.\n\n⭐️ Calificación: 4.5 (2.282)\n💸 Precio: ~$51.600 COP (antes $70.900 COP)\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS! | ⚡️¡Oferta Relámpago!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FD7G48D4?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
     "url_imagen": "https://m.media-amazon.com/images/I/51g8YY0htbL._SL500_.jpg",
@@ -746,5 +733,16 @@
     "auto_bloqueada": false,
     "cupones": [],
     "message_id": 35871
+  },
+  "Clubgratis:65353": {
+    "texto": "📦 <b>Producto:</b> Reebok - Paquete de 3 tangas suaves y elásticas para mujer, sin etiquetas Comodidad flexible transpirable con acabado invisible\n\n💸 Precio: ~$34.200 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0C381PFRW?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #RopaInterior #Tangas",
+    "url_imagen": "https://m.media-amazon.com/images/I/31Ukm169rfL._SL500_.jpg",
+    "creado": 1798182205.9988818,
+    "texto_original": "➡️  💰9.61\n\nReebok - Paquete de 3 tangas suaves y elásticas para mujer, sin etiquetas | Comodidad flexible transpirable con acabado invisible\n#RopaInterior #Tangas #SinCosturas\n#ad\n\n\n\n Comprar en Amazon https://joylink.io/clubgratis/formidable-flexible-thong-underwear\n\nAportes con @Aclubgrabot",
+    "asin": "B0C381PFRW",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": [],
+    "message_id": 35872
   }
 }
