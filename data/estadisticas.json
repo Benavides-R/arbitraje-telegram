@@ -8,11 +8,11 @@
   "imagenes_origen": {
     "fallo": 1634,
     "navegador": 696,
-    "html": 2804,
+    "html": 2807,
     "captcha": 5896,
     "navegador_tras_captcha": 499,
     "asin": 898,
-    "api_creators": 18529,
+    "api_creators": 18542,
     "catalogo_exito": 28,
     "meli_vista_previa": 2
   },
@@ -25,8 +25,8 @@
     "DescuentosTech": 143,
     "ofertu": 282,
     "Republicadescuentos": 50,
-    "ElPromoHunter": 787,
-    "ReviuDescuentos": 480,
+    "ElPromoHunter": 792,
+    "ReviuDescuentos": 482,
     "Manual": 1
   },
   "descartes": {
