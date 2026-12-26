@@ -1,4 +1,19 @@
 {
-  "pendientes": [],
-  "ultimo_envio": 1798293805.8057911
+  "pendientes": [
+    {
+      "titulo": "Ophanie Alfombra de área suave y lavable para interiores",
+      "precio": "~$67.900 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0852WLH7M?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51aFWO34qmL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Ophanie Alfombra de área suave y lavable para interiores\n\n💸 Precio: ~$67.900 COP\n🅿️ ¡Envío Gratis Con PRIME e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0852WLH7M?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "con_logo": true,
+      "precio_badge": "$67.900 COP",
+      "tienda": "amazon.",
+      "ts": 1798302877.5960674
+    }
+  ],
+  "ultimo_envio": 1798302877.5992248
 }
