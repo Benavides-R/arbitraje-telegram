@@ -1,4 +1,19 @@
 {
-  "pendientes": [],
+  "pendientes": [
+    {
+      "titulo": "Balón de fútbol Champion Prodigy tamaño 5, 32 paneles, acabado mate, con bomba incluida",
+      "precio": "~$56.900 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0F2GF8Q9T?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41V+Sih6-PL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Balón de fútbol Champion Prodigy tamaño 5, 32 paneles, acabado mate, con bomba incluida\n\n💸 Precio: ~$56.900 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0F2GF8Q9T?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Deportes #Deporte",
+      "con_logo": true,
+      "precio_badge": "$56.900 COP",
+      "tienda": "amazon.",
+      "ts": 1798259466.0563126
+    }
+  ],
   "ultimo_envio": 1798252248.8214183
 }
