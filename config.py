@@ -12,7 +12,11 @@ CANALES_ORIGEN = [
     # "ofertu" -- reactivado el 2026-12-03 a pedido del dueño (estuvo
     # apagado desde el 2026-12-02). Retoma su cupo y su avance en
     # data/ultimo_id.json donde quedó.
-    "ofertu",  # Amazon con links joylink.io; ~30 mensajes/hora (canal muy activo)
+    # APAGADO TEMPORALMENTE el 2026-12-26 a pedido del dueño: sus ofertas no
+    # están teniendo en cuenta el IVA/importación. No se borra su cupo en
+    # CUOTA_POR_CANAL ni su avance en data/ultimo_id.json, para retomarlo
+    # donde quedó cuando se reactive.
+    # "ofertu",  # Amazon con links joylink.io; ~30 mensajes/hora (canal muy activo)
     # DescuentosTech -- vuelve a entrar (antes usaba Facebook como
     # intermediario y no se resolvía; ahora publica con joylink.io igual que
     # Reviu/ofertU: ~15 mensajes/hora, ~2/3 son Amazon y el resto Éxito u

@@ -1712,3 +1712,24 @@ Suite completa: **126/126 OK**.
   cupón salen como `[SKIP] ... cupón ... bloqueado (agotado)`, y (c)
   `data/cupones_bloqueados.json` aparece versionado en el commit
   `Actualiza estado` y se mantiene entre corridas.
+
+## 13.24 Pausa temporal del canal `ofertu` (26-dic-2026)
+
+**Motivo.** A pedido del dueño: las ofertas de `ofertu` no están teniendo en
+cuenta el precio con IVA/importación, así que se deja por fuera del escaneo
+hasta nuevo aviso.
+
+**Cambio.** Solo `config.py`: se comenta `"ofertu"` dentro de
+`CANALES_ORIGEN` (igual que la pausa del 2-dic-2026). Se conservan su cupo en
+`CUOTA_POR_CANAL` y su avance en `data/ultimo_id.json`, para retomarlo donde
+quedó cuando se reactive. No se toca el motor de ofertas ni los demás canales.
+
+**Efecto.** En la próxima corrida `revisar_canales.py` ya no lee mensajes de
+`ofertu` (el log dirá `[INFO] ofertu: sin mensajes nuevos` o no aparecerá en
+el repaso; las ofertas nuevas de ese canal dejan de entrar). Las 6 ofertas de
+`ofertu` que ya estaban en `data/pendientes_revision.json` se vencen solas en
+≤24 h y no se publican si no se aprueban.
+
+**Pruebas.** Suite completa: **126/126 OK**; `py_compile` OK.
+
+**Estado.** Cambio local listo; pendiente de OK para commit y push.
