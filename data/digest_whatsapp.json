@@ -1,4 +1,61 @@
 {
-  "pendientes": [],
+  "pendientes": [
+    {
+      "titulo": "2 Cámaras de Seguridad WiFi 1080p con Visión Nocturna y Audio",
+      "precio": "~$167.600 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0G6BJ1SJY?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41CC1xR+J+L._SL500_.jpg",
+      "puntaje": 10,
+      "texto": "📦 Producto: 2 Cámaras de Seguridad WiFi 1080p con Visión Nocturna y Audio\n\n💸 Precio: ~$167.600 COP\n🅿️ ¡Envío Gratis Con PRIME!\n⚡ Ver oferta: https://www.amazon.com/dp/B0G6BJ1SJY?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Seguridad #Tecnologia",
+      "con_logo": true,
+      "precio_badge": "$167.600 COP",
+      "tienda": "amazon.",
+      "ts": 1798387284.6498342
+    },
+    {
+      "titulo": "Bálsamo Hidratante de Sebo de Res Orgánico y Miel Cruda",
+      "precio": "~$36.700 COP",
+      "descuento": null,
+      "cupon": "1ANLXMCG",
+      "link": "https://www.amazon.com/dp/B0G38DHXH5?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41qLWI3N0aL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: Bálsamo Hidratante de Sebo de Res Orgánico y Miel Cruda\n\n💸 Precio: ~$36.700 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: 1ANLXMCG\n⚡ Ver oferta: https://www.amazon.com/dp/B0G38DHXH5?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$36.700 COP",
+      "tienda": "amazon.",
+      "ts": 1798387350.0896873
+    },
+    {
+      "titulo": "Bombillas LED H11 Antiniebla 45.000 lm 6500K Blanco Frío x2",
+      "precio": "~$82.000 COP",
+      "descuento": null,
+      "cupon": "4QTKSG0S",
+      "link": "https://www.amazon.com/dp/B0FQHXV24D?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41zMn3txUYL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: Bombillas LED H11 Antiniebla 45.000 lm 6500K Blanco Frío x2\n\n💸 Precio: ~$82.000 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: 4QTKSG0S\n⚡ Ver oferta: https://www.amazon.com/dp/B0FQHXV24D?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$82.000 COP",
+      "tienda": "amazon.",
+      "ts": 1798387413.6426198
+    },
+    {
+      "titulo": "Set de 6 Tazones de Cerámica de 828 ml Estilo Bohemio",
+      "precio": "~$124.700 COP",
+      "descuento": null,
+      "cupon": "XLDWQ8N7",
+      "link": "https://www.amazon.com/dp/B0G1BRL1DF?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51bJZq14kwL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: Set de 6 Tazones de Cerámica de 828 ml Estilo Bohemio\n\n💸 Precio: ~$124.700 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Cupón: XLDWQ8N7\n⚡ Ver oferta: https://www.amazon.com/dp/B0G1BRL1DF?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$124.700 COP",
+      "tienda": "amazon.",
+      "ts": 1798387483.1575449
+    }
+  ],
   "ultimo_envio": 1798385610.1882033
 }
