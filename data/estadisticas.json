@@ -5,21 +5,21 @@
     "fallo": 1662,
     "navegador": 701,
     "html": 2843,
-    "captcha": 5899,
+    "captcha": 5900,
     "navegador_tras_captcha": 499,
     "asin": 898,
-    "api_creators": 18945,
+    "api_creators": 18953,
     "catalogo_exito": 28,
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
-    "segundos": 30213.2,
-    "intentos": 8700
+    "segundos": 30216.4,
+    "intentos": 8701
   },
   "auto_publicadas": {
     "ElPromoHunter": 43,
     "Republicadescuentos": 3,
-    "ofertu": 4
+    "ofertu": 12
   },
   "descartes": {
     "aviso": 2,
