@@ -274,6 +274,12 @@ PALABRAS_NO_AUTO = [
     # --- Pedido del dueño (2026-12-07) ---
     # Manta y almohada (incluye "almohadón", que se normaliza sin tilde).
     "manta", "almohada", "almohadon",
+    # --- Pedido del dueño (2026-12-27) ---
+    # Tazones (vajilla). Se escribe sin tilde porque el título se normaliza
+    # con _sin_tildes antes de comparar: "tazon" atrapa "tazón", "tazones",
+    # "tazona" y "tazonas" por substring, sin chocar con "taza" (que ya está
+    # arriba y tiene su excepción para cafeteras).
+    "tazon",
 ]
 
 # Palabras de tecnología: no cambian si algo se publica, solo el ORDEN.

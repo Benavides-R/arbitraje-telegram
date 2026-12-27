@@ -193,7 +193,8 @@ def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin
     puede generar solo. Se publica sola en cuanto el admin responde con su
     link.
 
-    auto_bloqueada: el título está en la lista negra (ropa interior/lencería).
+    auto_bloqueada: el título está en la lista negra (ropa interior, vajilla,
+    etc.; ver PALABRAS_NO_AUTO en config.py).
     Esas nunca se publican solas: aunque el admin complete foto y link, hay
     que tocar Publicar."""
     if not ADMIN_CHAT_ID:
@@ -236,8 +237,9 @@ def enviar_para_revision(oferta_id, texto, url_imagen, texto_original=None, asin
         pie = ("\n\n💬 <i>Si falta el precio: responde \"precio: $X\". "
                "Si el título salió mal: \"titulo: ...\".</i>")
         if auto_bloqueada:
-            encabezado += ("⚠️ <b>Lista negra</b> (ropa interior/lencería): esta oferta "
-                           "no se publica sola; si de verdad la quieres, toca Publicar.\n\n")
+            encabezado += ("⚠️ <b>Lista negra</b> (ropa interior, vajilla y otros temas "
+                           "bloqueados): esta oferta no se publica sola; si de verdad "
+                           "la quieres, toca Publicar.\n\n")
     else:
         encabezado = "🕵️ <b>Oferta pendiente de revisión</b>\n\n"
         pie = "\n\n💬 <i>O responde a este mensaje con \"si\" para publicar, o \"no\" para descartar.</i>"
@@ -366,8 +368,9 @@ def _exito_auto(oferta_id, pendientes, publicar_func, marcar_publicado_func):
     if not oferta or _exito_falta(oferta):
         return False
     if oferta.get("auto_bloqueada"):
-        _avisar("⚠️ Esa oferta está en la lista negra (ropa interior/lencería): "
-                "no se publica sola. Toca Publicar si de verdad la quieres.")
+        _avisar("⚠️ Esa oferta está en la lista negra (ropa interior, vajilla y otros "
+                "temas bloqueados): no se publica sola. Toca Publicar si de verdad "
+                "la quieres.")
         return False
     return _exito_publicar(oferta_id, pendientes, publicar_func, marcar_publicado_func)
 

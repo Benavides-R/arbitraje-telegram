@@ -1796,3 +1796,32 @@ reconocen ambas versiones de insignia).
 `impuestos_ya_avisados`). `py_compile` OK; suite completa: **131/131 OK**.
 
 **Estado.** Cambio local listo; commit y push hechos.
+
+## 13.27 Lista negra: tazones (27-dic-2026)
+
+**Motivo.** A pedido del dueño: seguían llegando ofertas de tazones.
+`"taza"` ya estaba en la lista negra desde el 2026-12-03, pero "tazón" y
+"tazones" son palabras distintas y no se bloqueaban.
+
+**Cambio (`config.py`).** Se agregó `"tazon"` a `PALABRAS_NO_AUTO` en una
+sección nueva "Pedido del dueño (2026-12-27)". El título se normaliza sin
+tildes y en minúsculas antes de comparar, así que `"tazon"` atrapa por
+substring "tazón", "tazones", "tazona" y "tazonas". No choca con "taza" ni
+con la excepción de cafeteras (`_RE_TAZA_CAFETERA`, que solo aplica a
+`"taza"`): "Cafetera de goteo 12 tazas" sigue permitida.
+
+**Textos (`aprobaciones.py`).** Los avisos al admin decían "Lista negra
+(ropa interior/lencería)", lo que confundía al ver una oferta de vajilla
+bloqueada. Ahora dicen "ropa interior, vajilla y otros temas bloqueados".
+
+**Efecto.** Títulos con tazón/tazones/tazonas ya no se auto-publican ni se
+mandan como oferta normal: caen en la lista negra y, si tienen foto y
+precio, van a revisión manual con el aviso correspondiente. Si el dueño
+toca Publicar, se publica igual que cualquier oferta en lista negra.
+
+**Pruebas.** Nuevo `test_lista_negra.py` (6 pruebas): bloquea tazón,
+tazones y tazonas; permite cafetera con "12 tazas"; mantiene bloqueada la
+taza de mesa; no bloquea productos de tecnología ni bolsos. Suite
+completa: **137/137 OK**.
+
+**Estado.** Cambio local listo; commit y push hechos.
