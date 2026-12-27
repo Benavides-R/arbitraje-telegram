@@ -112,16 +112,41 @@ class TextoPublicadoTest(unittest.TestCase):
             self.assertIn(badges.BADGE_ENVIO_GRATIS, texto, extra)
             self.assertIn("IMPUESTOS INCLUIDOS", texto, extra)
 
-    def test_elegible_con_iva_mencionado_si_lleva(self):
+    def test_elegible_con_precio_con_iva_lo_dice_la_nota_no_la_insignia(self):
+        # El canal escribió un monto con IVA: la nota bajo el precio ya avisa
+        # del IVA, así que la insignia de envío NO repite "e IMPUESTOS INCLUIDOS".
         texto = self._texto("Elegible para envío GRATIS", "Precio con IVA: $140.000 COP")
-        self.assertIn(badges.BADGE_ENVIO_ELEGIBLE, texto)
-        self.assertIn("IMPUESTOS INCLUIDOS", texto)
+        self.assertIn(badges.BADGE_ENVIO_ELEGIBLE_SIN_IMPUESTOS, texto)
+        self.assertIn("🧾 Este precio ya incluye IVA", texto)
+        self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
 
-    def test_prime_con_importacion_mencionada_si_lleva(self):
+    def test_prime_con_importacion_mencionada_lo_dice_la_nota_no_la_insignia(self):
         texto = self._texto("Envío gratis con Prime", "Total + importación: $150.000 COP")
-        self.assertIn(badges.BADGE_ENVIO_PRIME, texto)
-        self.assertIn("IMPUESTOS INCLUIDOS", texto)
+        self.assertIn(badges.BADGE_ENVIO_PRIME_SIN_IMPUESTOS, texto)
+        self.assertIn("✈️ Este precio ya incluye importación", texto)
+        self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
         self.assertIn("🎁 Prueba gratis de Prime", texto)
+
+    def test_envio_gratis_con_precio_con_impuestos_usa_la_palabra_del_canal(self):
+        texto = self._texto("Envío Gratis", "Precio con impuestos: $140.000 COP")
+        self.assertIn(badges.BADGE_ENVIO_GRATIS_SIN_IMPUESTOS, texto)
+        self.assertIn("🧾 Este precio ya incluye impuestos", texto)
+        self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
+
+    def test_extraer_badges_respeta_impuestos_ya_avisados(self):
+        original = "Envío GRATIS\n\nPrecio con IVA: $140.000 COP"
+        self.assertIn(
+            badges.BADGE_ENVIO_GRATIS,
+            rc.extraer_badges(original, impuestos_ya_avisados=False),
+        )
+        self.assertIn(
+            badges.BADGE_ENVIO_GRATIS_SIN_IMPUESTOS,
+            rc.extraer_badges(original, impuestos_ya_avisados=True),
+        )
+        self.assertNotIn(
+            "IMPUESTOS INCLUIDOS",
+            " | ".join(rc.extraer_badges(original, impuestos_ya_avisados=True)),
+        )
 
     def test_iva_no_se_confunde_dentro_de_otra_palabra(self):
         # "privada"/"derivada" contienen "iva" pero no son IVA.

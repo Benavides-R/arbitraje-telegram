@@ -1442,21 +1442,30 @@ _RE_PRECIO_TOTAL = re.compile(
 )
 
 # Nota que se publica en su propia línea justo debajo de "💸 Precio: ...".
+# "Este precio ya incluye ..." responde directo a la duda de si se paga algo
+# extra al recibir. Se usa la MISMA palabra que escribió el canal ("IVA" o
+# "impuestos") en vez de cambiarla, para no afirmar un impuesto distinto del
+# que el canal mencionó.
 NOTAS_PRECIO_INCLUIDO = {
-    "iva": "🧾 El precio incluye IVA",
-    "importacion": "✈️ El precio incluye importación",
-    "envio": "🚚 El precio incluye envío",
+    "iva": "🧾 Este precio ya incluye IVA",
+    "impuestos": "🧾 Este precio ya incluye impuestos",
+    "importacion": "✈️ Este precio ya incluye importación",
+    "envio": "🚚 Este precio ya incluye envío",
 }
 
 
 def _match_precio_total(texto_original):
     """Busca el precio TOTAL que escribe el canal. Devuelve (match, tipo) con
-    tipo "iva" | "importacion" | "envio", o (None, None) si no hay.
-    "Precio con IVA" va primero: es el precio final con impuestos."""
+    tipo "iva" | "impuestos" | "importacion" | "envio", o (None, None) si no
+    hay. "Precio con IVA/impuestos" va primero: es el precio final con
+    impuestos. "iva" vs "impuestos" se decide por lo que escribió el canal."""
     if not texto_original:
         return None, None
     m = _RE_PRECIO_CON_IVA.search(texto_original)
     if m:
+        etiqueta = _sin_tildes(m.group(0).lower())
+        if "impuesto" in etiqueta:
+            return m, "impuestos"
         return m, "iva"
     m = _RE_PRECIO_TOTAL.search(texto_original)
     if not m:
@@ -1776,7 +1785,7 @@ def _convertir_a_cop(precio_texto, moneda, sin_colchon=False):
         return f"{precio_texto} {moneda}"
 
 
-def extraer_badges(texto_original):
+def extraer_badges(texto_original, impuestos_ya_avisados=False):
     """
     Detecta el estado de envío y otras etiquetas mencionadas en el texto
     ORIGINAL del canal (no se verifica con Amazon en vivo, solo se refleja
@@ -1786,16 +1795,22 @@ def extraer_badges(texto_original):
     sí (no puede requerir casillero Y tener envío gratis directo a la vez).
     Aparte, "Oferta Relámpago" sí puede sumarse junto con cualquier tipo de
     envío, porque son cosas independientes.
+
+    impuestos_ya_avisados=True: la nota de precio ya dice "Este precio ya
+    incluye IVA/impuestos/importación", así que la insignia de envío NO
+    repite "e IMPUESTOS INCLUIDOS" (evita mencionar los impuestos dos veces
+    con palabras distintas).
     """
     badges = []
     texto_normalizado = _sin_tildes(texto_original.lower())
     # "e IMPUESTOS INCLUIDOS" SOLO si el mensaje original lo menciona
-    # (impuestos, IVA o importación). Si el canal solo dijo "Envío Gratis"
-    # no se puede afirmar nada de impuestos: se usa la insignia sin la
-    # coletilla (ej. MercadoLibre de ElPromoHunter).
+    # (impuestos, IVA o importación) Y la nota de precio no lo está diciendo
+    # ya. Si el canal solo dijo "Envío Gratis" no se puede afirmar nada de
+    # impuestos: se usa la insignia sin la coletilla (ej. MercadoLibre de
+    # ElPromoHunter).
     menciona_impuestos = bool(re.search(
         r"\bimpuestos?\b|\biva\b|\bimportaci[oó]n\b", texto_normalizado
-    ))
+    )) and not impuestos_ya_avisados
     badge_prime = (
         BADGE_ENVIO_PRIME if menciona_impuestos
         else BADGE_ENVIO_PRIME_SIN_IMPUESTOS
@@ -2417,7 +2432,15 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     # el precio anterior escrito, porque solo ahí el canal lo trae en el texto.
     es_amazon = detectar_dominio_tienda(link) == "amazon."
     precio = extraer_precio(texto_original, link, sin_colchon=es_cop_exacto)
-    badges = extraer_badges(texto_original)
+    # Nota bajo el precio ("Este precio ya incluye IVA/impuestos/importación/
+    # envío"). Se calcula antes de las insignias para que la insignia de
+    # envío no repita "e IMPUESTOS INCLUIDOS" cuando la nota ya lo dice.
+    _, _tipo_precio = _match_precio_total(texto_original)
+    nota = NOTAS_PRECIO_INCLUIDO.get(_tipo_precio)
+    badges = extraer_badges(
+        texto_original,
+        impuestos_ya_avisados=bool(nota) and _tipo_precio != "envio",
+    )
     calificacion = extraer_calificacion(texto_original)
     cupon = extraer_cupon(texto_original)
     # Link de activación del cupón (cuando el canal no da un código sino un
@@ -2447,13 +2470,12 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
         )
         sufijo = f" {html.escape(anterior, quote=False)}" if anterior else ""
         lineas.append(f"💸 Precio: {html.escape(precio, quote=False)}{sufijo}")
-        # "🧾 El precio incluye IVA" / "✈️ El precio incluye importación" /
-        # "🚚 El precio incluye envío": el canal escribió un total (Precio con
-        # IVA, Total + importación, Total + envío) y hay que decir claro que
-        # el monto mostrado ya lo incluye. Va en su propia línea para no tocar
-        # lo que leen Oferta Radar y el badge de la foto (cortan en "(" o
-        # leen la línea de precio completa).
-        nota = nota_precio_incluido(texto_original)
+        # "🧾 Este precio ya incluye IVA" / "✈️ Este precio ya incluye
+        # importación" / "🚚 Este precio ya incluye envío": el canal escribió
+        # un total (Precio con IVA, Total + importación, Total + envío) y hay
+        # que decir claro que el monto mostrado ya lo incluye. Va en su propia
+        # línea para no tocar lo que leen Oferta Radar y el badge de la foto
+        # (cortan en "(" o leen la línea de precio completa).
         if nota:
             lineas.append(nota)
     if badges:

@@ -1760,3 +1760,39 @@ IVA/impuestos/importación, las ofertas salen sin la nota "El precio incluye
 
 **Pendiente.** Confirmar en la próxima corrida de producción que aparecen
 ofertas nuevas de `ofertu` y que los precios/insignias salen como se espera.
+
+## 13.26 Precio más claro: nota "Este precio ya incluye…" sin repetir impuestos (27-dic-2026)
+
+**Motivo.** A pedido del dueño: que el mensaje final se entienda mejor.
+Antes el bot podía avisar de impuestos dos veces y con palabras distintas:
+la nota bajo el precio decía "El precio incluye IVA" y la insignia de envío
+seguía diciendo "e IMPUESTOS INCLUIDOS". Además, si el canal escribía
+"Precio con impuestos" (no "IVA"), la nota igual decía "IVA".
+
+**Cambio (`revisar_canales.py`).**
+- Textos de la nota (`NOTAS_PRECIO_INCLUIDO`): ahora dicen
+  "🧾 Este precio ya incluye IVA" / "🧾 Este precio ya incluye impuestos" /
+  "✈️ Este precio ya incluye importación" / "🚚 Este precio ya incluye envío".
+- `_match_precio_total` distingue `"iva"` de `"impuestos"` según la palabra
+  que escribió el canal (si la etiqueta contiene "impuesto" → `"impuestos"`;
+  si no → `"iva"`). Se mantiene la prioridad de "Precio con IVA/impuestos"
+  sobre "Total + importación/envío" y nunca se suma nada.
+- `extraer_badges(texto_original, impuestos_ya_avisados=False)`: cuando la
+  nota ya avisa de IVA, impuestos o importación (cualquier tipo salvo
+  `"envio"`), la insignia de envío se escribe en su versión
+  `_SIN_IMPUESTOS` y no repite "e IMPUESTOS INCLUIDOS". Si la nota es de
+  envío, la insignia sí conserva "e IMPUESTOS INCLUIDOS" cuando el original
+  lo menciona. Si no hay nota, todo sigue como en §13.22.
+
+**Efecto.** `💸 Precio: ~$42.100 COP (antes $61.300 COP)` →
+`🧾 Este precio ya incluye IVA` → insignia de envío sin coletilla de
+impuestos. Si el canal dijo "impuestos", la nota dice "impuestos". Oferta
+Radar y `detectar_envio()` no cambian (siguen leyendo la línea de precio y
+reconocen ambas versiones de insignia).
+
+**Pruebas.** `test_precio_impuestos.py` y `test_badges.py` actualizados
+(textos nuevos, insignia sin repetir impuestos, caso "impuestos", caso
+"envío" que conserva impuestos, y prueba directa de
+`impuestos_ya_avisados`). `py_compile` OK; suite completa: **131/131 OK**.
+
+**Estado.** Cambio local listo; commit y push hechos.
