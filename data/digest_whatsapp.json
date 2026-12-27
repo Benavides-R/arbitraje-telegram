@@ -1,6 +1,20 @@
 {
   "pendientes": [
     {
+      "titulo": "Estación de carga plegable 3 en 1 para productos Apple, cargador inalámbrico para iPhone y adaptador de base de viaje para iWatch.",
+      "precio": "~$58.100 COP (antes $91.800 COP)",
+      "descuento": 37,
+      "cupon": "DJ2Z9VZZ",
+      "link": "https://www.amazon.com/dp/B0H3976X75?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41M1RzoLMeL._SL500_.jpg",
+      "puntaje": 52,
+      "texto": "📦 Producto: Estación de carga plegable 3 en 1 para productos Apple, cargador inalámbrico para iPhone y adaptador de base de viaje para iWatch.\n\n⭐️ Calificación: 4.3 (243)\n💸 Precio: ~$58.100 COP (antes $91.800 COP)\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: DJ2Z9VZZ\n⚡ Ver oferta: https://www.amazon.com/dp/B0H3976X75?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Celulares #Tecnologia",
+      "con_logo": true,
+      "precio_badge": "$58.100 COP",
+      "tienda": "amazon.",
+      "ts": 1798335228.2306354
+    },
+    {
       "titulo": "Espátula plana de teca de 12 pulgadas para cocinar.",
       "precio": "~$101.300 COP (antes $173.500 COP)",
       "descuento": 42,
@@ -113,20 +127,6 @@
       "ts": 1798333711.8400404
     },
     {
-      "titulo": "Kit de 200 luces de fibra óptica RGBW para coche.",
-      "precio": "~$107.300 COP (antes $141.100 COP)",
-      "descuento": 24,
-      "cupon": "35VI0KDR",
-      "link": "https://www.amazon.com/dp/B07W1Q159J?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41ag4mrF65L._SL500_.jpg",
-      "puntaje": 29,
-      "texto": "📦 Producto: Kit de 200 luces de fibra óptica RGBW para coche.\n\n⭐️ Calificación: 4.4 (108)\n💸 Precio: ~$107.300 COP (antes $141.100 COP)\n🧾 El precio incluye IVA\n🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: 35VI0KDR\n⚡ Ver oferta: https://www.amazon.com/dp/B07W1Q159J?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$107.300 COP",
-      "tienda": "amazon.",
-      "ts": 1798324918.475497
-    },
-    {
       "titulo": "Zitahli Cinturón de cuero para hombre, ajustable y adecuado para vestir y uso casual.",
       "precio": "~$51.100 COP (antes $70.600 COP)",
       "descuento": 28,
@@ -155,18 +155,18 @@
       "ts": 1798327090.9666417
     },
     {
-      "titulo": "EVGA GeForce RTX 3060 Ti FTW Ultra Gaming, 8GB GDDR6, iCX3 Cooling, ARGB LED, LHR",
-      "precio": "~$1.819.400 COP (antes $2.114.000 COP)",
-      "descuento": 14,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B09FYPKJDP?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/513ktid42BL._SL500_.jpg",
-      "puntaje": 24,
-      "texto": "📦 Producto: EVGA GeForce RTX 3060 Ti FTW Ultra Gaming, 8GB GDDR6, iCX3 Cooling, ARGB LED, LHR\n\n⭐️ Calificación: 4.7 (19)\n💸 Precio: ~$1.819.400 COP (antes $2.114.000 COP)\n🧾 El precio incluye IVA\n🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B09FYPKJDP?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
+      "titulo": "Cargador de iPhone de carga rápida de 10 pies.",
+      "precio": "~$28.400 COP (antes $31.800 COP)",
+      "descuento": 11,
+      "cupon": "EGG8GGXD",
+      "link": "https://www.amazon.com/dp/B0CR5MXXZ3?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51Dmi7C69oL._AC_SX679_.jpg",
+      "puntaje": 26,
+      "texto": "📦 Producto: Cargador de iPhone de carga rápida de 10 pies.\n\n⭐️ Calificación: 4.3 (1.563)\n💸 Precio: ~$28.400 COP (antes $31.800 COP)\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: EGG8GGXD\n⚡ Ver oferta: https://www.amazon.com/dp/B0CR5MXXZ3?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
       "con_logo": true,
-      "precio_badge": "$1.819.400 COP",
+      "precio_badge": "$28.400 COP",
       "tienda": "amazon.",
-      "ts": 1798324472.692831
+      "ts": 1798335291.2607732
     },
     {
       "titulo": "Alfombra de entrada beige, 2 x 3 in (5.1 x 7.6 cm), lavable.",
@@ -239,34 +239,6 @@
       "ts": 1798327027.11652
     },
     {
-      "titulo": "Protector de pantalla de vidrio templado para Nintendo Switch 2, instalación fácil",
-      "precio": "~$40.800 COP",
-      "descuento": null,
-      "cupon": "JGGE4HUK",
-      "link": "https://www.amazon.com/dp/B0DRY2VVHP?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41KzgOfJ9zL._SL500_.jpg",
-      "puntaje": 15,
-      "texto": "📦 Producto: Protector de pantalla de vidrio templado para Nintendo Switch 2, instalación fácil\n\n💸 Precio: ~$40.800 COP\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: JGGE4HUK\n⚡ Ver oferta: https://www.amazon.com/dp/B0DRY2VVHP?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
-      "con_logo": true,
-      "precio_badge": "$40.800 COP",
-      "tienda": "amazon.",
-      "ts": 1798324344.2372568
-    },
-    {
-      "titulo": "Inversor de corriente de onda sinusoidal pura de 400 W, USB-C PD 30 W",
-      "precio": "~$158.300 COP",
-      "descuento": null,
-      "cupon": "669R4NX6",
-      "link": "https://www.amazon.com/dp/B0CQJPL1DW?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41LLnAMk40L._SL500_.jpg",
-      "puntaje": 15,
-      "texto": "📦 Producto: Inversor de corriente de onda sinusoidal pura de 400 W, USB-C PD 30 W\n\n💸 Precio: ~$158.300 COP\n🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: 669R4NX6\n⚡ Ver oferta: https://www.amazon.com/dp/B0CQJPL1DW?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Amazon #Corriente",
-      "con_logo": true,
-      "precio_badge": "$158.300 COP",
-      "tienda": "amazon.",
-      "ts": 1798324407.9404254
-    },
-    {
       "titulo": "Cable USB-C a USB-C de 10 pies, carga rápida de 60 W",
       "precio": "~$33.400 COP",
       "descuento": null,
@@ -321,20 +293,6 @@
       "precio_badge": "$131.800 COP",
       "tienda": "amazon.",
       "ts": 1798333392.4494796
-    },
-    {
-      "titulo": "Smash Herramienta de Cocina para Parrillas",
-      "precio": "~$66.500 COP (antes $70.600 COP)",
-      "descuento": 6,
-      "cupon": "3NDOG42U",
-      "link": "https://www.amazon.com/dp/B0GBVM5757?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51CwULEXupL._SL500_.jpg",
-      "puntaje": 11,
-      "texto": "📦 Producto: Smash Herramienta de Cocina para Parrillas\n\n⭐️ Calificación: 4.7 (378)\n💸 Precio: ~$66.500 COP (antes $70.600 COP)\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: 3NDOG42U\n⚡ Ver oferta: https://www.amazon.com/dp/B0GBVM5757?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$66.500 COP",
-      "tienda": "amazon.",
-      "ts": 1798325176.0903444
     },
     {
       "titulo": "Under Armour Charged Surge 4 - Tenis para hombre",
@@ -477,18 +435,46 @@
       "ts": 1798331647.6862998
     },
     {
-      "titulo": "BRONAX Zapatos deportivos para correr con puntera amplia para mujer, suela de goma.",
-      "precio": "~$210.300 COP (antes $229.400 COP)",
-      "descuento": 8,
+      "titulo": "PreSonus Eris Accent BT 60W, bocina activa con conectividad Bluetooth.",
+      "precio": "~$767.700 COP",
+      "descuento": null,
       "cupon": "",
-      "link": "https://www.amazon.com/dp/B0B4JYBGZY?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51kskZJuemL._SL500_.jpg",
-      "puntaje": 8,
-      "texto": "📦 Producto: BRONAX Zapatos deportivos para correr con puntera amplia para mujer, suela de goma.\n\n⭐️ Calificación: 4.1 (7.347)\n💸 Precio: ~$210.300 COP (antes $229.400 COP)\n🧾 El precio incluye IVA\n🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0B4JYBGZY?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+      "link": "https://www.amazon.com/dp/B0FKVD8P7V?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41yhO9DuEuL._SL500_.jpg",
+      "puntaje": 10,
+      "texto": "📦 Producto: PreSonus Eris Accent BT 60W, bocina activa con conectividad Bluetooth.\n\n⭐️ Calificación: 4.6 (89)\n💸 Precio: ~$767.700 COP\n✈️ El precio incluye importación\n⚡ Ver oferta: https://www.amazon.com/dp/B0FKVD8P7V?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Audio #Tecnologia",
       "con_logo": true,
-      "precio_badge": "$210.300 COP",
+      "precio_badge": "$767.700 COP",
       "tienda": "amazon.",
-      "ts": 1798325046.9712396
+      "ts": 1798335103.4160204
+    },
+    {
+      "titulo": "A-Tech 16 GB RAM DDR5 4800MHz PC5-38400 CL40 UDIMM 1Rx8 1.1V, módulo de memoria de escritorio DIMM no ECC de 288 pines.",
+      "precio": "~$1.054.800 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0B4F7HMTM?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/71u-2PJ6gxL._AC_SX679_.jpg",
+      "puntaje": 10,
+      "texto": "📦 Producto: A-Tech 16 GB RAM DDR5 4800MHz PC5-38400 CL40 UDIMM 1Rx8 1.1V, módulo de memoria de escritorio DIMM no ECC de 288 pines.\n\n⭐️ Calificación: 5.0 (1)\n💸 Precio: ~$1.054.800 COP\n🧾 El precio incluye IVA\n🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0B4F7HMTM?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
+      "con_logo": true,
+      "precio_badge": "$1.054.800 COP",
+      "tienda": "amazon.",
+      "ts": 1798335167.2398257
+    },
+    {
+      "titulo": "SKINNYON Cortador de cinturón de seguridad para automóvil 2 en 1, rompeventanas de emergencia y llavero",
+      "precio": "~$77.600 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0FVR965VG?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41P1vQvpg8L._SL500_.jpg",
+      "puntaje": 10,
+      "texto": "📦 Producto: SKINNYON Cortador de cinturón de seguridad para automóvil 2 en 1, rompeventanas de emergencia y llavero\n\n💸 Precio: ~$77.600 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0FVR965VG?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Seguridad #Tecnologia",
+      "con_logo": true,
+      "precio_badge": "$77.600 COP",
+      "tienda": "amazon.",
+      "ts": 1798335356.5300946
     },
     {
       "titulo": "Under Armour Charged+ Assert 11 para hombre, calzado deportivo.",
@@ -503,48 +489,6 @@
       "precio_badge": "$250.000 COP",
       "tienda": "amazon.",
       "ts": 1798329060.5777202
-    },
-    {
-      "titulo": "Labiim Secador de pelo iónico de alta velocidad",
-      "precio": "~$108.700 COP",
-      "descuento": null,
-      "cupon": "X2HJWAC5",
-      "link": "https://www.amazon.com/dp/B0DY7FCZXG?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41fVD4sgEnL._SL500_.jpg",
-      "puntaje": 5,
-      "texto": "📦 Producto: Labiim Secador de pelo iónico de alta velocidad\n\n💸 Precio: ~$108.700 COP\n🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: X2HJWAC5\n⚡ Ver oferta: https://www.amazon.com/dp/B0DY7FCZXG?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Belleza #CuidadoPersonal",
-      "con_logo": true,
-      "precio_badge": "$108.700 COP",
-      "tienda": "amazon.",
-      "ts": 1798324534.5388827
-    },
-    {
-      "titulo": "Calendario de pared 2027 de 18 meses, de enero de 2027 a junio de 2028",
-      "precio": "~$58.300 COP",
-      "descuento": null,
-      "cupon": "MH28Y5GQ",
-      "link": "https://www.amazon.com/dp/B0GJTK21Y7?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51l88rYJkJL._SL500_.jpg",
-      "puntaje": 5,
-      "texto": "📦 Producto: Calendario de pared 2027 de 18 meses, de enero de 2027 a junio de 2028\n\n💸 Precio: ~$58.300 COP\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: MH28Y5GQ\n⚡ Ver oferta: https://www.amazon.com/dp/B0GJTK21Y7?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Amazon #Calendario",
-      "con_logo": true,
-      "precio_badge": "$58.300 COP",
-      "tienda": "amazon.",
-      "ts": 1798324662.9019084
-    },
-    {
-      "titulo": "MUMREUES Aretes de aro huggie de oro para mujer",
-      "precio": "~$33.100 COP",
-      "descuento": null,
-      "cupon": "HLOSMYU8",
-      "link": "https://www.amazon.com/dp/B0CGXSX6VX?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31XWissoZgL._SL500_.jpg",
-      "puntaje": 5,
-      "texto": "📦 Producto: MUMREUES Aretes de aro huggie de oro para mujer\n\n💸 Precio: ~$33.100 COP\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n🏷️ Cupón: HLOSMYU8\n⚡ Ver oferta: https://www.amazon.com/dp/B0CGXSX6VX?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Amazon #Joyería",
-      "con_logo": true,
-      "precio_badge": "$33.100 COP",
-      "tienda": "amazon.",
-      "ts": 1798324790.22002
     },
     {
       "titulo": "Tapete de calentamiento para alimentos con pantalla LED",
@@ -869,6 +813,20 @@
       "ts": 1798334030.3994703
     },
     {
+      "titulo": "ITEMPOWERS Kit de 32 GB (2 x 16 GB) DDR4 3200 MHz RGB RAM de escritorio",
+      "precio": "~$802.600 COP (antes $843.500 COP)",
+      "descuento": 5,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0HDW76RFQ?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/4139AGjU7yL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Producto: ITEMPOWERS Kit de 32 GB (2 x 16 GB) DDR4 3200 MHz RGB RAM de escritorio\n\n💸 Precio: ~$802.600 COP (antes $843.500 COP)\n🧾 El precio incluye IVA\n🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0HDW76RFQ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
+      "con_logo": true,
+      "precio_badge": "$802.600 COP",
+      "tienda": "amazon.",
+      "ts": 1798335797.1636944
+    },
+    {
       "titulo": "Organizador de herramientas de garaje, 48 con 3 rieles y 6 ganchos, capacidad de 300 lb.",
       "precio": "~$185.800 COP (antes $194.000 COP)",
       "descuento": 4,
@@ -1107,18 +1065,60 @@
       "ts": 1798334223.0353718
     },
     {
-      "titulo": "Sudadera tipo hoodie Southpole para hombre, poliéster 100%, ajuste regular, bolsillo canguro, oyster",
-      "precio": "~$56.900 COP",
+      "titulo": "Protector solar facial SKIN1004 SPF 50 con ácido hialurónico, 1.69 oz",
+      "precio": "~$81.900 COP",
       "descuento": null,
       "cupon": "",
-      "link": "https://www.amazon.com/dp/B0FMC6956T?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41epUUJlVpL._SL500_.jpg",
+      "link": "https://www.amazon.com/dp/B0FXH5LHN8?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/31Gbv036mjL._SL500_.jpg",
       "puntaje": 0,
-      "texto": "📦 Producto: Sudadera tipo hoodie Southpole para hombre, poliéster 100%, ajuste regular, bolsillo canguro, oyster\n\n💸 Precio: ~$56.900 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0FMC6956T?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #RopaHombre",
+      "texto": "📦 Producto: Protector solar facial SKIN1004 SPF 50 con ácido hialurónico, 1.69 oz\n\n💸 Precio: ~$81.900 COP\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FXH5LHN8?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Amazon #Bloqueador",
       "con_logo": true,
-      "precio_badge": "$56.900 COP",
+      "precio_badge": "$81.900 COP",
       "tienda": "amazon.",
-      "ts": 1798334286.290818
+      "ts": 1798335479.8126447
+    },
+    {
+      "titulo": "SKIN1004 set de limpieza facial con centella de 2 pasos",
+      "precio": "~$144.400 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0D9TX8G86?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/410OEBqjaWL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: SKIN1004 set de limpieza facial con centella de 2 pasos\n\n💸 Precio: ~$144.400 COP\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0D9TX8G86?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Amazon #Duo",
+      "con_logo": true,
+      "precio_badge": "$144.400 COP",
+      "tienda": "amazon.",
+      "ts": 1798335606.0143197
+    },
+    {
+      "titulo": "Ophanie Tapetes de baño de felpilla suave, antideslizantes y absorbentes, color gris claro, 30 x 20 cm, lavables a máquina.",
+      "precio": "~$43.800 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0H2J1T7XG?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51YlKPU8SfL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Ophanie Tapetes de baño de felpilla suave, antideslizantes y absorbentes, color gris claro, 30 x 20 cm, lavables a máquina.\n\n⭐️ Calificación: 4.3 (823)\n💸 Precio: ~$43.800 COP\n🧾 El precio incluye IVA\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0H2J1T7XG?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$43.800 COP",
+      "tienda": "amazon.",
+      "ts": 1798335859.5844107
+    },
+    {
+      "titulo": "AMD RYZEN 7 9800X3D, procesador de escritorio de 8 núcleos y 16 hilos.",
+      "precio": "~$1.779.100 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0DKFMSMYK?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41RRIy3PyvL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: AMD RYZEN 7 9800X3D, procesador de escritorio de 8 núcleos y 16 hilos.\n\n⭐️ Calificación: 4.8 (6.986)\n💸 Precio: ~$1.779.100 COP\n🧾 El precio incluye IVA\n🚚 ¡Envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DKFMSMYK?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
+      "con_logo": true,
+      "precio_badge": "$1.779.100 COP",
+      "tienda": "amazon.",
+      "ts": 1798335984.9774134
     }
   ],
   "ultimo_envio": 1798332835.27889
