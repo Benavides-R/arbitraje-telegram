@@ -1733,3 +1733,30 @@ el repaso; las ofertas nuevas de ese canal dejan de entrar). Las 6 ofertas de
 **Pruebas.** Suite completa: **126/126 OK**; `py_compile` OK.
 
 **Estado.** Cambio local listo; pendiente de OK para commit y push.
+
+## 13.25 Reactivación del canal `ofertu` (27-dic-2026)
+
+**Motivo.** A pedido del dueño: las ofertas de `ofertu` ya no dicen IVA ni
+importación en el texto, pero los valores que publica el canal ya concuerdan
+con impuestos/importación incluidos. Se vuelve a incluir en el escaneo.
+
+**Cambio.** Solo `config.py`: se descomenta `"ofertu"` dentro de
+`CANALES_ORIGEN` y se actualiza el comentario. Se conservan su cupo
+(`CUOTA_POR_CANAL["ofertu"] = 8`) y su avance en `data/ultimo_id.json`
+(`ofertu`: 18619), así que retoma justo donde quedó. No se toca el motor de
+ofertas ni los demás canales.
+
+**Efecto.** En la próxima corrida `revisar_canales.py` vuelve a leer
+`ofertu`. Los mensajes acumulados de la pausa con más de 6 h
+(`MAX_ANTIGUEDAD_OFERTA_HORAS`) se descartan solos sin gastar cupo y el
+puntero avanza hasta los recientes. Como el texto de `ofertu` no menciona
+IVA/impuestos/importación, las ofertas salen sin la nota "El precio incluye
+..." y sin la coletilla "e IMPUESTOS INCLUIDOS" en la insignia de envío
+(§13.22); el precio se toma tal cual lo escribe el canal (ya en COP, §13.21).
+
+**Pruebas.** `py_compile` OK; suite completa: **126/126 OK**.
+
+**Estado.** Cambio local listo; commit y push hechos.
+
+**Pendiente.** Confirmar en la próxima corrida de producción que aparecen
+ofertas nuevas de `ofertu` y que los precios/insignias salen como se espera.
