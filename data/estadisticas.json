@@ -4,11 +4,11 @@
   "imagenes_origen": {
     "fallo": 1659,
     "navegador": 701,
-    "html": 2840,
+    "html": 2842,
     "captcha": 5896,
     "navegador_tras_captcha": 499,
     "asin": 898,
-    "api_creators": 18902,
+    "api_creators": 18910,
     "catalogo_exito": 28,
     "meli_vista_previa": 2
   },
@@ -17,7 +17,7 @@
     "intentos": 8694
   },
   "auto_publicadas": {
-    "ElPromoHunter": 16
+    "ElPromoHunter": 21
   },
   "descartes": {
     "aviso": 2,
