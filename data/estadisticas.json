@@ -1,34 +1,22 @@
 {
-  "conteo_por_canal": {
-    "ElPromoHunter": 5,
-    "ReviuDescuentos": 1,
-    "Manual": 1
-  },
-  "ultimo_reporte": "2026-12-20",
+  "conteo_por_canal": {},
+  "ultimo_reporte": "2026-12-27",
   "imagenes_origen": {
-    "fallo": 1647,
+    "fallo": 1653,
     "navegador": 701,
     "html": 2831,
     "captcha": 5896,
     "navegador_tras_captcha": 499,
     "asin": 898,
-    "api_creators": 18883,
+    "api_creators": 18887,
     "catalogo_exito": 28,
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
-    "segundos": 30153.9,
-    "intentos": 8682
+    "segundos": 30173.6,
+    "intentos": 8688
   },
-  "auto_publicadas": {
-    "Clubgratis": 264,
-    "DescuentosTech": 152,
-    "ofertu": 282,
-    "Republicadescuentos": 50,
-    "ElPromoHunter": 920,
-    "ReviuDescuentos": 597,
-    "Manual": 1
-  },
+  "auto_publicadas": {},
   "descartes": {
     "aviso": 2,
     "cupon_agotado": 4
