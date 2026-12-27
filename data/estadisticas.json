@@ -5,19 +5,19 @@
     "fallo": 1659,
     "navegador": 701,
     "html": 2843,
-    "captcha": 5896,
+    "captcha": 5899,
     "navegador_tras_captcha": 499,
     "asin": 898,
-    "api_creators": 18929,
+    "api_creators": 18936,
     "catalogo_exito": 28,
     "meli_vista_previa": 2
   },
   "tiempo_navegador": {
-    "segundos": 30194.2,
-    "intentos": 8694
+    "segundos": 30203.6,
+    "intentos": 8697
   },
   "auto_publicadas": {
-    "ElPromoHunter": 36
+    "ElPromoHunter": 43
   },
   "descartes": {
     "aviso": 2,
