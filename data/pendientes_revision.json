@@ -1,15 +1,4 @@
 {
-  "ElPromoHunter:100929": {
-    "texto": "📦 <b>Producto:</b> Maletero Baúl Moto Dr1 45 litros con espaldar y obsequio.\n\n⭐️ Calificación: 4.9 (429)\n💸 Precio: $157.680 COP\n⚡ Ver oferta: https://www.mercadolibre.com.co/maletero-baul-moto-dr1-70-litros-espaldar-base-obsequio/up/MCOU3968103537?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #automotriz",
-    "url_imagen": null,
-    "creado": 1798397617.274751,
-    "texto_original": "🛒 Oferta de Mercado Libre 🛒\n\n📦 Producto: Maletero Baúl Moto Dr1 45 litros con espaldar y obsequio.\n\n⭐️ Calificación: 4.9 (429)\n💸 Precio: $157.680 COP (original $292.000 COP)\n🏷️ Cupón: ¡No necesita!\n🔗 Ir a Mercado Libre: https://meli.la/1MoxzTk\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #automotriz",
-    "asin": "MELI:MCOU3968103537",
-    "exito_manual": false,
-    "auto_bloqueada": false,
-    "cupones": [],
-    "message_id": 36162
-  },
   "ofertu:18706": {
     "texto": "📦 <b>Producto:</b> Dr.Melaxin - Bálsamo múltiple de colágeno de calcio para ojos\n\n💸 Precio: ~$56.400 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0CNCL35CH?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
     "url_imagen": "https://m.media-amazon.com/images/I/41Roitqp3aL._SL500_.jpg",
@@ -419,5 +408,44 @@
       "Seleccionable 10%"
     ],
     "message_id": 36293
+  },
+  "ofertu:18729": {
+    "texto": "📦 <b>Botines Chelsea para Mujer con Tacón de 4 cm y Suela Antideslizante</b>\n\n💸 Precio: ~$95.800 COP\n🅿️ ¡Envío Gratis Con PRIME!\n🏷️ Código de cupón: <code>SKKM5GCW</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0F596PQTC?tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+    "url_imagen": "https://m.media-amazon.com/images/I/414X6KzDhWL._SL500_.jpg",
+    "creado": 1798485740.0915554,
+    "texto_original": "Botines Chelsea para Mujer con Tacón de 4 cm y Suela Antideslizante\n💲 $ 92.317💰\n🔻 Código: SKKM5GCW🏷️\n🚚 ¡Envío Prime!🚀\n🔗 https://joylink.io/amazon/incandescent-chelsea-booties",
+    "asin": "B0F596PQTC",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": [
+      "SKKM5GCW"
+    ],
+    "message_id": 36298
+  },
+  "ofertu:18730": {
+    "texto": "📦 <b>Vestido Corto Bohemio para Mujer con Cuello en V y Bolsillos</b>\n\n💸 Precio: ~$86.700 COP\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Código de cupón: <code>40RTHXO5</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0HGR4YWF7?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+    "url_imagen": "https://m.media-amazon.com/images/I/41pX6bJWKRL._SL500_.jpg",
+    "creado": 1798485741.7865632,
+    "texto_original": "Vestido Corto Bohemio para Mujer con Cuello en V y Bolsillos\n💲 $ 83.598💰\n🔻 Código: 40RTHXO5🏷️\n🚚 ¡Elegible para envío gratis!🚀\n🔗 https://joylink.io/amazon/nollsom-summer-elastic-waist-dress",
+    "asin": "B0HGR4YWF7",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": [
+      "40RTHXO5"
+    ],
+    "message_id": 36299
+  },
+  "ofertu:18731": {
+    "texto": "📦 <b>Manta eléctrica de piel sintética de burbujas</b>\n\n💸 Precio: ~$183.900 COP\n🚚 ¡Envío GRATIS!\n🏷️ Código de cupón: <code>2IYBAIU3</code>\n⚡ Ver oferta: https://www.amazon.com/dp/B0HDBMVW99?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/51LMWed7IKL._SL500_.jpg",
+    "creado": 1798485744.4568548,
+    "texto_original": "Manta eléctrica de piel sintética de burbujas\n💲 $ 177.283💰\n🔻 Código: 2IYBAIU3🏷️\n🚚 ¡Envío gratis!🚀\n🔗 https://joylink.io/amazon/kooweibed-bubble-faux-fur-blanket-throw",
+    "asin": "B0HDBMVW99",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": [
+      "2IYBAIU3"
+    ],
+    "message_id": 36300
   }
 }
