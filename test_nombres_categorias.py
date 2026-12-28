@@ -107,6 +107,50 @@ class CategoriasHashtagsTest(unittest.TestCase):
             ["#Celulares", "#Tecnologia"],
         )
 
+    def test_labial_con_gato_no_se_clasifica_como_mascota(self):
+        titulo = "Labial líquido mate con diseño de gato para mujer"
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Mascotas #PetLovers"),
+            ["#Belleza", "#Maquillaje"],
+        )
+
+    def test_hashtag_del_canal_queda_con_mayuscula_inicial(self):
+        titulo = "Crema hidratante para piel seca"
+        self.assertEqual(rc.generar_hashtags(titulo, "#ad #salud"), ["#Salud"])
+
+
+class LimpiarTituloTest(unittest.TestCase):
+    def test_quita_cupon_al_final_y_separadores_sobrantes(self):
+        self.assertEqual(
+            rc.limpiar_titulo("HUANUO Reposapiés ergonómico de bambú ajustable - CUPÓN"),
+            "HUANUO Reposapiés ergonómico de bambú ajustable",
+        )
+        self.assertEqual(
+            rc.limpiar_titulo("CUPÓN Reloj inteligente HUAKUA"),
+            "Reloj inteligente HUAKUA",
+        )
+        self.assertEqual(
+            rc.limpiar_titulo("Audífonos Bluetooth  -  CUPÓN  "),
+            "Audífonos Bluetooth",
+        )
+
+    def test_titulo_publicado_queda_limpio(self):
+        original = (
+            "HUANUO Reposapiés ergonómico de bambú ajustable - CUPÓN\n\n"
+            "Precio: $120.000 COP\n"
+            "https://www.amazon.com/dp/B000000000"
+        )
+        texto, titulo, _ = rc.reescribir_texto(
+            original, "https://www.amazon.com/dp/B000000000"
+        )
+        self.assertEqual(
+            titulo, "HUANUO Reposapiés ergonómico de bambú ajustable"
+        )
+        self.assertIn(
+            "📦 <b>HUANUO Reposapiés ergonómico de bambú ajustable</b>", texto
+        )
+        self.assertNotIn("CUPÓN", texto.splitlines()[0])
+
 
 if __name__ == "__main__":
     unittest.main()

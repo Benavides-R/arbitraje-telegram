@@ -116,6 +116,24 @@ class ParseoTest(unittest.TestCase):
         # Formato que usa el bot: "~$164.900 COP (antes $206.900 COP)".
         self.assertEqual(dw._descuento_porcentaje("~$164.900 COP (antes $206.900 COP)"), 20)
 
+    def test_lee_cupon_en_formato_nuevo_de_codigo_y_pagina(self):
+        texto = (
+            "📦 <b>Peptide Glow Serum</b>\n\n"
+            "⭐️ Calificación: 4.7 (17)\n"
+            "💸 Precio: ~$42.100 COP\n"
+            "🏷️ Código de cupón: <code>4BVU7QF5</code>\n"
+            "🎟️ En la página: selecciona el cupón del 15%\n"
+            "⚡ Ver oferta: https://www.amazon.com/dp/B0BTZB7F88\n"
+            "#ad #Salud"
+        )
+        oferta = dw.parsear_oferta(texto)
+        self.assertEqual(oferta["titulo"], "Peptide Glow Serum")
+        self.assertEqual(oferta["cupon"], "4BVU7QF5 + Seleccionable 15%")
+        self.assertIn("🏷️ Código de cupón: 4BVU7QF5", oferta["texto"])
+        self.assertIn(
+            "🎟️ En la página: selecciona el cupón del 15%", oferta["texto"]
+        )
+
 
 class EnvioTest(unittest.TestCase):
     def setUp(self):

@@ -55,20 +55,74 @@ def _guardar_pendientes(pendientes):
     PENDIENTES_FILE.write_text(json.dumps(pendientes, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+_RE_LINEA_CUPON = re.compile(
+    r"^(?:🏷️\s*(?:Cupón|Código de cupón):|🎟️\s*En la página:)\s*([^\n]+)",
+    re.MULTILINE,
+)
+_RE_PORCENTAJE_CUPON = re.compile(r"^(?:seleccionable\s+)?(\d{1,2})\s*%$", re.IGNORECASE)
+_PATRON_LINEAS_CUPON = (
+    r"^(?:🏷️\s*Cupón:[^\n]*"
+    r"|🏷️\s*Código de cupón:[^\n]*(?:\n🎟️\s*En la página:[^\n]*)?"
+    r"|🎟️\s*En la página:[^\n]*)"
+)
+_PATRON_LINEAS_CUPON_BORRAR = _PATRON_LINEAS_CUPON + r"\n?"
+
+
+def _armar_lineas_cupon_admin(valor):
+    """Arma las líneas nuevas de cupón cuando el admin corrige una oferta
+    pendiente: códigos en <code> y lo seleccionable en su propia línea."""
+    partes = [c.strip() for c in re.split(r"[+,]", valor) if c.strip()]
+    codigos, porcentajes = [], []
+    for parte in partes:
+        m = _RE_PORCENTAJE_CUPON.match(parte)
+        if m:
+            porcentajes.append(f"{m.group(1)}%")
+        else:
+            codigos.append(parte)
+    lineas = []
+    if codigos:
+        lineas.append(
+            "🏷️ Código de cupón: "
+            + " + ".join(f"<code>{c}</code>" for c in codigos)
+        )
+    if porcentajes:
+        if len(porcentajes) == 1:
+            accion = f"selecciona el cupón del {porcentajes[0]}"
+        else:
+            accion = (
+                "selecciona los cupones del "
+                + ", ".join(porcentajes[:-1])
+                + f" y del {porcentajes[-1]}"
+            )
+        lineas.append(f"🎟️ En la página: {accion}")
+    return "\n".join(lineas)
+
+
 def _cupones_de_oferta(datos):
     """Cupones que usa una oferta pendiente (para el bloqueo de agotados).
 
     Primero usa la lista guardada al prepararla; si es una oferta vieja que
-    no la trae, la saca de la línea '🏷️ Cupón: ...' del mensaje armado."""
+    no la trae, la saca de las líneas de cupón del mensaje armado (formato
+    viejo '🏷️ Cupón: ...' o nuevo '🏷️ Código de cupón:' / '🎟️ En la página:')."""
     cupones = datos.get("cupones") if isinstance(datos, dict) else None
     if cupones:
         return list(cupones)
     texto = (datos or {}).get("texto") or ""
-    m = re.search(r"🏷️\s*Cupón:\s*([^\n]+)", texto)
-    if not m:
-        return []
-    valor = re.sub(r"<[^>]+>", "", m.group(1))
-    return [parte.strip() for parte in re.split(r"\s*\+\s*|,\s*", valor) if parte.strip()]
+    resultado = []
+    for match in _RE_LINEA_CUPON.finditer(texto):
+        linea_completa = match.group(0)
+        valor = re.sub(r"<[^>]+>", "", match.group(1)).strip()
+        if linea_completa.lstrip().startswith("🎟️"):
+            m_pct = re.search(r"(\d{1,2})\s*%", valor)
+            if m_pct:
+                resultado.append(f"Seleccionable {m_pct.group(1)}%")
+            continue
+        resultado.extend(
+            parte.strip()
+            for parte in re.split(r"\s*\+\s*|,\s*", valor)
+            if parte.strip()
+        )
+    return resultado
 
 
 # Cuánto dura una oferta en la cola de revisión antes de descartarse sola.
@@ -80,7 +134,10 @@ HORAS_PENDIENTE_SIN_CUPON = 24
 
 # Mismo criterio que extraer_cupon() de revisar_canales.py, copiado aquí
 # porque ese módulo ya importa este (importarlo al revés sería circular).
-_RE_CUPON = re.compile(r"(?:c[oó]digo|cup[oó]n|code)[:\s]+([^\n]+)", re.IGNORECASE)
+_RE_CUPON = re.compile(
+    r"(?:c[oó]digo\s+de\s+cup[oó]n|c[oó]digo|cup[oó]n|code)[:\s]+([^\n]+)",
+    re.IGNORECASE,
+)
 _CUPON_NEGATIVOS = {
     "no necesita", "ninguno", "no aplica", "sin cupon", "no requiere",
     "no aplica ninguno",
@@ -94,6 +151,12 @@ def _pendiente_tenia_cupon(datos):
     texto = " ".join(
         parte for parte in (datos.get("texto_original"), datos.get("texto")) if parte
     )
+    if re.search(
+        r"^(?:🏷️\s*Código de cupón:|🎟️\s*En la página:)\s*\S",
+        texto,
+        re.MULTILINE,
+    ):
+        return True
     for match in _RE_CUPON.finditer(texto):
         for parte in re.split(r"\s*(?:\+|,|/|\by\b)\s*", match.group(1)):
             candidato = re.sub(r"[^\w\s%-]", "", parte).strip()
@@ -939,13 +1002,13 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 # Acepta uno o varios cupones separados por "+" o ",".
                 _codigos = [c.strip() for c in re.split(r"[+,]", nuevo_valor) if c.strip()]
                 if _codigos and nuevo_valor.lower() not in {"no", "ninguno", "no necesita"}:
-                    patron = r"🏷️ Cupón: .*"
-                    reemplazo = "🏷️ Cupón: " + " + ".join(f"<code>{c}</code>" for c in _codigos)
+                    patron = _PATRON_LINEAS_CUPON
+                    reemplazo = _armar_lineas_cupon_admin(nuevo_valor)
                 else:
                     # Cuando el admin dice que no hay cupón, se QUITA la línea
                     # (igual que en el mensaje original): no se escribe
                     # "¡No necesita!", que afirmaba algo que nadie verificó.
-                    patron = r"🏷️ Cupón: [^\n]*\n?"
+                    patron = _PATRON_LINEAS_CUPON_BORRAR
                     reemplazo = ""
                 etiqueta = "Cupón"
             elif texto_lower.startswith(("link:", "url:", "enlace:")):
@@ -955,7 +1018,13 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 nuevo_valor = texto_respuesta
                 patron, reemplazo, etiqueta = r"📦 <b>(?:Producto:</b> .*|.*</b>)", f"📦 <b>{nuevo_valor}</b>", "Título"
 
-            texto_actualizado, n = re.subn(patron, reemplazo, pendientes[oferta_id_encontrada]["texto"], count=1)
+            texto_actualizado, n = re.subn(
+                patron,
+                reemplazo,
+                pendientes[oferta_id_encontrada]["texto"],
+                count=1,
+                flags=re.MULTILINE,
+            )
             if n == 0 and reemplazo:
                 # No había esa línea (ej. oferta sin precio detectado) -- se
                 # agrega después de la línea del producto en vez de perderla.

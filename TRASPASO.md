@@ -1888,4 +1888,42 @@ rápido. Antes: `📦 <b>Producto:</b> Título` y
 título de respaldo, lectura nueva y vieja en Oferta Radar/digest/estadísticas.
 `py_compile` OK; suite completa: **144/144 OK**.
 
+**Estado.** Subido a `main` (commit `cb04e745`).
+
+## 13.30 Títulos y hashtags limpios, cupones claros y "Calificación:" de vuelta (28-dic-2026)
+
+**Motivo.** A pedido del dueño: implementar los puntos 3 y 4 de la propuesta
+(limpiar títulos/hashtags y separar el cupón que se copia del que se
+selecciona en la página) y devolver la palabra "Calificación:" junto a las
+estrellas.
+
+**Cambio.**
+- `revisar_canales.py`:
+  - `limpiar_titulo()`: quita "- CUPÓN", "CUPÓN" o "CÓDIGO:" al inicio o al
+    final, separadores sueltos y espacios repetidos; no traduce ni cambia
+    marcas. `reescribir_texto()` lo aplica al título final.
+  - `generar_hashtags()`: mira primero el título y solo después el texto
+    original. "perro" y "gato" sueltos ya no cuentan como `#Mascotas`; nueva
+    categoría `maquillaje` (`#Belleza #Maquillaje` para labiales). Los
+    hashtags reusados del canal quedan con mayúscula inicial
+    (`#salud` -> `#Salud`).
+  - Cabecera: `⭐️ Calificación: 4.6 (191)` (se conserva el título compacto
+    `📦 <b>Título</b>`, sin "Producto:").
+  - Cupones con `_armar_lineas_cupon()`: los códigos van en
+    `🏷️ Código de cupón: <code>...</code>` y lo seleccionable/porcentaje en
+    `🎟️ En la página: selecciona el cupón del 15%`. Si hay ambos, van en
+    líneas separadas; el mínimo de compra queda pegado al código.
+- Lectores compatibles con formato nuevo y viejo:
+  - `oferta_radar.py`: arma el mismo `coupon` de antes
+    (`Seleccionable 15% + 4BVU7QF5`).
+  - `digest_whatsapp.py`: lee código y página nuevos.
+  - `aprobaciones.py`: `_cupones_de_oferta()`, `_pendiente_tenia_cupon()` y
+    edición manual de cupón reemplazan/borran ambos formatos.
+- No se tocó link, precio, insignias, filtros, `data/`, Supabase, Facebook,
+  cron, logo/imagen ni cupos.
+
+**Pruebas.** Actualizadas `test_cabecera_compacta.py`, `test_cupones.py`,
+`test_nombres_categorias.py`, `test_cupones_bloqueados.py` y
+`test_digest_whatsapp.py`. `py_compile` OK; suite completa: **153/153 OK**.
+
 **Estado.** Cambio local listo; pendiente de aprobación para push.

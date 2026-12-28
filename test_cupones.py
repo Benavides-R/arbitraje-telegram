@@ -67,11 +67,53 @@ class CuponHoraLocaTest(unittest.TestCase):
         texto, titulo, precio = rc.reescribir_texto(MENSAJE_HORALOCA, LINK_MONITOR)
         self.assertEqual(titulo, "Monitor Samsung Essential 22 120hz Vga Hdmi Fhd 22 S3")
         self.assertEqual(precio, "$184.000 COP")
-        self.assertIn("🏷️ Cupón: <code>HORALOCA</code>\n", texto)
+        self.assertIn("🏷️ Código de cupón: <code>HORALOCA</code>\n", texto)
         # El original solo dice "Envio Gratis": sin mención de impuestos/IVA/
         # importación, la insignia va SIN "e IMPUESTOS INCLUIDOS".
         self.assertIn("🚚 ¡Envío GRATIS!", texto)
         self.assertNotIn("IMPUESTOS INCLUIDOS", texto)
+
+    def test_cupon_seleccionable_se_explica_en_la_pagina(self):
+        original = (
+            "Monitor Samsung 22\n\n"
+            "Precio: $184.000 COP\n"
+            "Cupón: Seleccionable 29%\n\n"
+            f"{LINK_MONITOR}"
+        )
+        texto, _, _ = rc.reescribir_texto(original, LINK_MONITOR)
+        self.assertIn(
+            "🎟️ En la página: selecciona el cupón del 29%", texto
+        )
+        self.assertNotIn("🏷️ Código de cupón:", texto)
+
+    def test_cupon_con_codigo_y_seleccionable_van_en_lineas_separadas(self):
+        original = (
+            "Audífonos Bluetooth\n\n"
+            "Precio: $120.000 COP\n"
+            "Cupón: Seleccionable 15% + 4BVU7QF5\n\n"
+            "https://www.amazon.com/dp/B000000000"
+        )
+        texto, _, _ = rc.reescribir_texto(
+            original, "https://www.amazon.com/dp/B000000000"
+        )
+        lineas = texto.splitlines()
+        self.assertIn("🏷️ Código de cupón: <code>4BVU7QF5</code>", lineas)
+        self.assertIn("🎟️ En la página: selecciona el cupón del 15%", lineas)
+        self.assertFalse(any("🏷️ Cupón:" in l for l in lineas))
+
+    def test_minimo_queda_pegado_al_codigo(self):
+        original = (
+            "Audífonos Bluetooth\n\n"
+            "Precio: $120.000 COP\n"
+            "Cupón: JBL10 · mínimo $150.000\n\n"
+            "https://www.amazon.com/dp/B000000000"
+        )
+        texto, _, _ = rc.reescribir_texto(
+            original, "https://www.amazon.com/dp/B000000000"
+        )
+        self.assertIn(
+            "🏷️ Código de cupón: <code>JBL10</code> · mínimo $150.000", texto
+        )
 
 
 if __name__ == "__main__":

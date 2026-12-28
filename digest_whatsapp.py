@@ -48,7 +48,10 @@ _TIMEOUT_FOTO = 10
 _RE_TITULO = re.compile(r"📦\s*<b>(?:Producto:</b>\s*)?(.+?)(?:</b>)?\s*$", re.MULTILINE)
 _RE_PRECIO = re.compile(r"💸\s*Precio:\s*([^\n]+)")
 _RE_PRECIO_BADGE = re.compile(r"💸 Precio: ([^\n🔻(]+)")
-_RE_CUPON = re.compile(r"🏷️\s*Cupón:\s*([^\n]+)")
+_RE_CUPON = re.compile(
+    r"^(?:🏷️?\s*(?:Cupón|Código de cupón):|🎟️?\s*En la página:)\s*([^\n]+)",
+    re.MULTILINE | re.IGNORECASE,
+)
 _RE_LINK = re.compile(r"⚡\s*Ver oferta:\s*(\S+)")
 _RE_NUMERO = re.compile(r"\$\s*([\d.]+)")
 _RE_ORIGINAL = re.compile(r"(?:original|antes)\s*\$?\s*([\d.]+)", re.IGNORECASE)
@@ -125,9 +128,18 @@ def parsear_oferta(texto_nuevo, url_imagen=None, con_logo=False, tienda=None):
     )
 
     cupon = ""
-    m_cupon = _RE_CUPON.search(texto_nuevo)
-    if m_cupon:
-        cupon = _limpiar_html(m_cupon.group(1))
+    partes_cupon = []
+    for m_cupon in _RE_CUPON.finditer(texto_nuevo):
+        valor_cupon = _limpiar_html(m_cupon.group(1))
+        if re.match(r"^🎟️?\s*En la página:", m_cupon.group(0), re.IGNORECASE):
+            m_pct = re.search(r"(\d{1,2})\s*%", valor_cupon)
+            if m_pct:
+                partes_cupon.append(f"Seleccionable {m_pct.group(1)}%")
+            continue
+        if valor_cupon:
+            partes_cupon.append(valor_cupon)
+    if partes_cupon:
+        cupon = " + ".join(partes_cupon)
 
     link = m_link.group(1).strip()
     descuento = _descuento_porcentaje(precio)

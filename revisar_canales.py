@@ -2261,6 +2261,38 @@ def _titulo_de_respaldo(texto_original):
     return _truncar_en_palabra(max(candidatas, key=len), 160)
 
 
+def limpiar_titulo(titulo):
+    """Quita del título lo que algunos canales le pegan al final (o al
+    inicio) y no es parte del producto: "- CUPÓN", "CUPÓN", "CÓDIGO:",
+    separadores sueltos y espacios repetidos. No traduce ni cambia marcas."""
+    if not titulo:
+        return titulo
+    limpio = re.sub(r"\s+", " ", str(titulo)).strip()
+    for _ in range(3):
+        anterior = limpio
+        limpio = re.sub(
+            r"(?:\s*[-–—|,:(]\s*|\s+)"
+            r"(?:cup[oó]n(?:es)?|c[oó]digo(?:\s+de\s+cup[oó]n)?)"
+            r"\s*[\)\]]*\s*$",
+            "",
+            limpio,
+            flags=re.IGNORECASE,
+        ).strip()
+        limpio = re.sub(
+            r"^\s*(?:cup[oó]n(?:es)?|c[oó]digo(?:\s+de\s+cup[oó]n)?)"
+            r"\s*(?:[:|–—-]\s*|\s+)",
+            "",
+            limpio,
+            flags=re.IGNORECASE,
+        ).strip()
+        if limpio == anterior:
+            break
+    limpio = re.sub(r"[\s\-–—|,;:·]+$", "", limpio).strip()
+    limpio = re.sub(r"^[\-–—|,;:·]+\s*", "", limpio).strip()
+    limpio = re.sub(r"\s+", " ", limpio)
+    return limpio
+
+
 def _truncar_en_palabra(texto, maximo):
     """Recorta a lo sumo a `maximo` caracteres, pero nunca a mitad de una
     palabra -- retrocede hasta el último espacio completo antes del
@@ -2308,7 +2340,13 @@ CATEGORIAS_HASHTAGS = {
                "sabana", "sabanas", "almohada", "edredon", "edredones",
                "toalla", "cortina", "cortinas", "vajilla"],
               ["#Hogar", "#Cocina"]),
-    "belleza": (["maquillaje", "skincare", "perfume", "crema facial", "secador",
+    "maquillaje": (["maquillaje", "labial", "labiales", "pintalabios",
+                    "brillo labial", "balsamo labial", "delineador",
+                    "mascara de pestanas", "pestanas", "sombra de ojos",
+                    "sombras de ojos", "rubor", "base de maquillaje",
+                    "esmalte", "esmalte de unas"],
+                   ["#Belleza", "#Maquillaje"]),
+    "belleza": (["skincare", "perfume", "crema facial", "secador",
                  "plancha de cabello", "cuidado personal", "cepillo electrico"],
                 ["#Belleza", "#CuidadoPersonal"]),
     "fitness": (["proteina", "gimnasio", "fitness", "banda elastica", "mancuerna",
@@ -2324,8 +2362,15 @@ CATEGORIAS_HASHTAGS = {
               "accesorio moda", "reloj", "reloj inteligente", "smartwatch", "bolso",
               "mochila", "gafas de sol", "gorra"],
              ["#Moda", "#Estilo"]),
-    "mascotas": (["mascota", "perro", "gato", "cachorro", "comedero", "correa",
-                  "arenero", "transportadora mascota"],
+    # "perro" y "gato" sueltos NO van: un labial "con diseño de gato" o una
+    # manta "de perrito" terminaban en #Mascotas. Solo frases que de verdad
+    # hablan de una mascota.
+    "mascotas": (["mascota", "mascotas", "cachorro", "comedero", "bebedero",
+                  "correa", "arnes", "arenero", "rascador", "transportadora",
+                  "cama para perro", "cama para gato", "juguete para perro",
+                  "juguete para gato", "alimento para perro", "alimento para gato",
+                  "comida para perro", "comida para gato", "cepillo para perro",
+                  "cepillo para gato", "collar para perro", "collar para gato"],
                  ["#Mascotas", "#PetLovers"]),
     "juguetes": (["juguete", "juguetes", "muneca", "muñeca", "lego", "peluche",
                   "juego de mesa", "drone", "dron", "tren", "pista", "pistas",
@@ -2351,19 +2396,10 @@ CATEGORIAS_HASHTAGS = {
 }
 
 
-def generar_hashtags(titulo, texto_original):
-    """
-    Revisa el título y el texto original buscando palabras clave de
-    categoría (sin tildes y como palabra completa, no como substring
-    suelto -- así "cámara" matchea igual que "camara", y "mando" no
-    matchea por error dentro de "comando"). Si el texto tiene palabras
-    clave de varias categorías, se queda con la que tuvo más coincidencias
-    -- no con la primera que aparezca en el diccionario -- para elegir la
-    más relevante. Si no matchea ninguna categoría, se reusan los hashtags
-    del mensaje original (máximo 2); si ese tampoco trae, genéricos.
-    """
-    base = _sin_tildes(f"{titulo or ''} {texto_original}".lower())
-
+def _categoria_hashtags(texto):
+    """Elige la categoría con más palabras clave en `texto` (sin tildes y
+    como palabra completa). Devuelve sus hashtags o None."""
+    base = _sin_tildes((texto or "").lower())
     mejor_hashtags = None
     mejor_cantidad = 0
     for _categoria, (palabras, hashtags) in CATEGORIAS_HASHTAGS.items():
@@ -2371,9 +2407,25 @@ def generar_hashtags(titulo, texto_original):
         if cantidad > mejor_cantidad:
             mejor_cantidad = cantidad
             mejor_hashtags = hashtags
+    return mejor_hashtags
 
-    if mejor_hashtags:
-        return mejor_hashtags
+
+def generar_hashtags(titulo, texto_original):
+    """
+    Mira PRIMERO el título del producto (es lo que de verdad describe la
+    categoría); solo si ahí no hay pista busca en el texto original. Así un
+    labial "con diseño de gato" no termina en #Mascotas por culpa de una
+    palabra suelta de la descripción. Si hay varias categorías, se queda
+    con la que tuvo más coincidencias. Si no matchea ninguna, reusa los
+    hashtags del mensaje original (máximo 2) con mayúscula inicial; si ese
+    tampoco trae, usa genéricos.
+    """
+    hashtags = _categoria_hashtags(titulo)
+    if hashtags:
+        return hashtags
+    hashtags = _categoria_hashtags(texto_original)
+    if hashtags:
+        return hashtags
 
     # Sin categoría propia: se reusan los hashtags que trajo el mensaje
     # original del canal (ej. "#deportes", "#Amazon") en vez de caer
@@ -2385,13 +2437,53 @@ def generar_hashtags(titulo, texto_original):
         if clave == "ad" or clave in vistos:
             continue
         vistos.add(clave)
-        elegidos.append(f"#{tag}")
+        elegidos.append("#" + tag[:1].upper() + tag[1:])
         if len(elegidos) == 2:
             break
     if elegidos:
         return elegidos
 
     return ["#Ofertas", "#Descuentos"]
+
+
+_RE_CUPON_POR_PAGINA = re.compile(r"^(?:Seleccionable\s+)?(\d{1,2})\s*%$", re.IGNORECASE)
+
+
+def _armar_lineas_cupon(cupon, texto_minimo=""):
+    """Separa lo que se COPIA (códigos, en <code>) de lo que se SELECCIONA
+    en la página ("Seleccionable 29%" o "20%"). Devuelve una o dos líneas."""
+    codigos, porcentajes = [], []
+    for valor in cupon:
+        m = _RE_CUPON_POR_PAGINA.match(valor)
+        if m:
+            porcentajes.append(f"{m.group(1)}%")
+        else:
+            codigos.append(valor)
+
+    lineas = []
+    minimo_en_codigo = bool(codigos)
+    if codigos:
+        partes = [
+            ("<code>" + html.escape(c, quote=False) + "</code>")
+            if re.match(r"^[A-Za-z0-9-]{3,20}$", c)
+            else html.escape(c, quote=False)
+            for c in codigos
+        ]
+        lineas.append(f"🏷️ Código de cupón: {' + '.join(partes)}{texto_minimo}")
+    if porcentajes:
+        if len(porcentajes) == 1:
+            accion = f"selecciona el cupón del {porcentajes[0]}"
+        else:
+            accion = (
+                "selecciona los cupones del "
+                + ", ".join(porcentajes[:-1])
+                + f" y del {porcentajes[-1]}"
+            )
+        lineas.append(
+            f"🎟️ En la página: {accion}"
+            + ("" if minimo_en_codigo else texto_minimo)
+        )
+    return lineas
 
 
 def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario=None):
@@ -2415,9 +2507,9 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     aparte para que quien llama pueda decidir si la oferta cumple el
     mínimo de campos requeridos antes de mandarla a revisión.
     """
-    titulo = _extraer_titulo(texto_original)
+    titulo = limpiar_titulo(_extraer_titulo(texto_original))
     if not titulo and titulo_respaldo:
-        titulo = titulo_respaldo
+        titulo = limpiar_titulo(titulo_respaldo)
     # MercadoLibre y Éxito: precio exacto de la publicación, sin colchón del
     # 3.7% ni redondeo (el cliente paga justo eso, no hay conversión de
     # moneda -- las dos son tiendas colombianas con precio en pesos).
@@ -2461,14 +2553,14 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     # nombre del producto ("Levi&#x27;s", "Women&#x27;s"). El href sí usa
     # quote=True más abajo (ahí un " sí rompería el atributo).
     # Cabecera compacta (28-dic-2026): el título va en negrita sin la
-    # etiqueta "Producto:" y la calificación va como "⭐️ 4.6 (191)" sin
-    # "Calificación:". Los lectores de este formato (Oferta Radar, digest,
-    # estadísticas y edición manual) aceptan también el formato viejo para
-    # los pendientes que ya estaban guardados.
+    # etiqueta "Producto:". La calificación conserva la palabra
+    # "Calificación:" (pedida por el dueño): "⭐️ Calificación: 4.6 (191)".
+    # Los lectores aceptan también el formato viejo para los pendientes que
+    # ya estaban guardados.
     titulo_html = html.escape(titulo, quote=False) if titulo else "Oferta encontrada"
     lineas = [f"📦 <b>{titulo_html}</b>", ""]
     if calificacion:
-        lineas.append(f"⭐️ {html.escape(calificacion, quote=False)}")
+        lineas.append(f"⭐️ Calificación: {html.escape(calificacion, quote=False)}")
     if precio:
         # Amazon: si el canal escribió el precio anterior ("$76.215 COP
         # (original $191.898 COP)"), se muestra al lado para que se vea el
@@ -2492,16 +2584,12 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
             lineas.append(_nota_extra)
     if badges:
         lineas.append(" | ".join(badges))
-    # Uno o varios cupones: cada código va en su propio <code> (se copia por
-    # separado al tocarlo), unidos por " + " en la misma línea.
-    # Los códigos van en <code> (se copian con un toque); "Seleccionable 29%"
-    # va como texto normal porque no se copia, se activa en la página.
-    _partes_cupon = [
-        ("<code>" + html.escape(c, quote=False) + "</code>") if re.match(r"^[A-Za-z0-9-]{3,20}$", c) else html.escape(c, quote=False)
-        for c in cupon
-    ]
-    if cupon:
-        lineas.append(f"🏷️ Cupón: {' + '.join(_partes_cupon)}{texto_minimo}")
+    # Cupones claros: lo que se COPIA va como "🏷️ Código de cupón:" (cada
+    # código en <code>, se copia con un toque) y lo que se SELECCIONA en la
+    # página va en su propia línea "🎟️ En la página: selecciona el cupón del
+    # 29%". Si hay los dos, salen dos líneas separadas.
+    for linea_cupon in _armar_lineas_cupon(cupon, texto_minimo):
+        lineas.append(linea_cupon)
     # Sin cupón Y sin link de cupón: no se escribe ninguna línea. Antes salía
     # "🏷️ Cupón: ¡No necesita!", que se leía como si el canal hubiera
     # confirmado algo que en realidad nadie verificó.

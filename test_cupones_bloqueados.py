@@ -331,6 +331,17 @@ class ComandosEnElBotTest(unittest.TestCase):
         }
         self.assertEqual(ap._cupones_de_oferta(vieja), ["BANCOLMARTES", "JOJOJO"])
 
+    def test_cupones_de_oferta_nueva_se_sacan_de_codigo_y_pagina(self):
+        nueva = {
+            "texto": "📦 <b>X</b>\n"
+                     "🏷️ Código de cupón: <code>JOJOJO</code>\n"
+                     "🎟️ En la página: selecciona el cupón del 15%\n"
+                     "⚡ Ver oferta: https://x.test"
+        }
+        self.assertEqual(
+            ap._cupones_de_oferta(nueva), ["JOJOJO", "Seleccionable 15%"]
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

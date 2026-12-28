@@ -38,7 +38,10 @@ COLA_MAX_DIAS = 7  # a los N días una oferta ya no vale la pena reintentar
 _RE_PRODUCTO = re.compile(r"📦\s*<b>(?:Producto:</b>\s*)?(.+?)(?:</b>)?\s*$", re.MULTILINE)
 _RE_CALIFICACION = re.compile(r"⭐️?\s*(?:Calificación:\s*)?([\d.,]+)\s*\(([\d.,]+)\)")
 _RE_PRECIO = re.compile(r"💸\s*Precio:\s*([^\n🔻(]+)")
-_RE_CUPON_LINEA = re.compile(r"🏷️?\s*Cupón:[^\n]*")
+_RE_CUPON_LINEA = re.compile(
+    r"^(?:🏷️?\s*(?:Cupón|Código de cupón):|🎟️?\s*En la página:)[^\n]*",
+    re.MULTILINE | re.IGNORECASE,
+)
 _RE_CODIGOS_EN_LINEA = re.compile(r"<code>(.+?)</code>")
 _RE_LINK = re.compile(r"⚡\s*Ver oferta:\s*(\S+)")
 _RE_HASHTAGS = re.compile(r"#ad\s+(.+)")
@@ -158,15 +161,30 @@ def _extraer_datos_de_texto(texto_nuevo):
     if m:
         datos["price"], datos["currency"] = _parsear_precio(html.unescape(m.group(1)))
 
-    m = _RE_CUPON_LINEA.search(texto_nuevo)
-    if m:
-        # Toma el texto completo de la línea (códigos + "Seleccionable 29%"),
-        # sin las etiquetas <code>, para que lleguen todos juntos a la página.
-        resto = re.sub(r"🏷️?\s*Cupón:", "", m.group(0))
+    # Cupones: acepta el formato viejo ("🏷️ Cupón: ...") y el nuevo con dos
+    # líneas ("🏷️ Código de cupón: ..." + "🎟️ En la página: ..."). En el JSON
+    # de Oferta Radar sigue llegando el texto completo, sin etiquetas <code>.
+    cupon_partes, cupon_pagina = [], []
+    for m_cupon in _RE_CUPON_LINEA.finditer(texto_nuevo):
+        linea_cupon = m_cupon.group(0)
+        if re.match(r"^🎟️?\s*En la página:", linea_cupon, re.IGNORECASE):
+            limpia = html.unescape(re.sub(r"<[^>]+>", "", linea_cupon))
+            m_pct = re.search(r"(\d{1,2})\s*%", limpia)
+            if m_pct:
+                cupon_pagina.append(f"Seleccionable {m_pct.group(1)}%")
+            continue
+        resto = re.sub(
+            r"^🏷️?\s*(?:Cupón|Código de cupón):\s*",
+            "",
+            linea_cupon,
+            flags=re.IGNORECASE,
+        )
         resto = html.unescape(re.sub(r"</?code>", "", resto)).strip()
         if resto and "no necesita" not in resto.lower():
-            datos["coupon"] = resto[:80]
-    # si no hay <code>...</code>, coupon se queda en None (-> null en el JSON)
+            cupon_partes.append(resto)
+    if cupon_pagina or cupon_partes:
+        datos["coupon"] = " + ".join(cupon_pagina + cupon_partes)[:80]
+    # si no hay cupón, coupon se queda en None (-> null en el JSON)
 
     m = _RE_LINK.search(texto_nuevo)
     if m:

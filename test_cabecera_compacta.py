@@ -3,12 +3,13 @@
 Desde el 28-dic-2026 el mensaje sale así:
     📦 <b>Título del producto</b>
 
-    ⭐️ 4.6 (191)
+    ⭐️ Calificación: 4.6 (191)
     💸 Precio: ...
 
-sin las etiquetas "Producto:" ni "Calificación:". Los lectores que ya
-existían (Oferta Radar, digest de WhatsApp, estadísticas y edición manual)
-siguen aceptando también el formato viejo para los pendientes guardados.
+sin la etiqueta "Producto:" pero conservando la palabra "Calificación:"
+junto a las estrellas. Los lectores que ya existían (Oferta Radar, digest
+de WhatsApp, estadísticas y edición manual) siguen aceptando también el
+formato viejo para los pendientes guardados.
 
 Se ejecutan con:
     python -m unittest test_cabecera_compacta.py
@@ -56,10 +57,9 @@ class CabeceraCompactaTest(unittest.TestCase):
         )
         self.assertNotIn("Producto:", texto)
 
-    def test_calificacion_sin_etiqueta(self):
+    def test_calificacion_con_la_palabra_calificacion(self):
         texto, _, _ = rc.reescribir_texto(ORIGINAL, LINK)
-        self.assertIn("⭐️ 4.6 (191)", texto)
-        self.assertNotIn("Calificación:", texto)
+        self.assertIn("⭐️ Calificación: 4.6 (191)", texto)
 
     def test_sin_titulo_usa_oferta_encontrada_en_negrita(self):
         texto, _, _ = rc.reescribir_texto(
