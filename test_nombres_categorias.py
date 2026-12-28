@@ -267,6 +267,29 @@ class CategoriasHashtagsTest(unittest.TestCase):
                 "#ad #Hogar",
                 ["#Herramientas", "#Hogar"],
             ),
+            (
+                "TOLOCO Pistola de masaje de tejido profundo con 10 cabezales "
+                "y motor silencioso.",
+                "#ad #Manualidades",
+                ["#Fitness", "#Salud"],
+            ),
+            (
+                "Molinillo eléctrico de sal y pimienta",
+                "#ad #Alimentos",
+                ["#Hogar", "#Cocina"],
+            ),
+            (
+                "Máquina selladora al vacío para alimentos secos/húmedos, con "
+                "cortador integrado",
+                "#ad #Alimentos",
+                ["#Hogar", "#Cocina"],
+            ),
+            (
+                "Asiento de entrenamiento para ir al baño WHFIFHD, ajustable "
+                "en 8 alturas",
+                "#ad #Fitness",
+                ["#Bebes", "#Maternidad"],
+            ),
         ]
         for titulo, original, esperado in casos:
             with self.subTest(titulo=titulo):

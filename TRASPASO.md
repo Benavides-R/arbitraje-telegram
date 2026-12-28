@@ -2004,10 +2004,16 @@ títulos reales de `data/aprobadas.json` y `data/pendientes_revision.json`.
   - `automotriz`: `alforjas`, `maletero`, `baul`, `carplay`, `android auto`,
     `pantalla para coche/automovil`, `dash cam`/`camara de tablero`,
     `casco de motocross`, `llantas`, `aceite de motor`.
-  - `bebes`: `pañal`, `biberon`, `cuna`, `andador`, `monitor de bebe`.
+  - `bebes`: `pañal`, `biberon`, `cuna`, `andador`, `monitor de bebe`,
+    `asiento de entrenamiento` / `para ir al bano` (antes una bacinilla de
+    entrenamiento salía como `#Fitness` por "entrenamiento").
   - `bebidas` (nueva): `aguardiente`, `cerveza`, `vino`, `licor`, `gaseosa`.
   - `alimentos`: `lacteo`, `yogur`, `queso`, `cereal`, `galleta`, `cafe`,
     `salsa`, `enlatado`, etc.
+  - Ajustes extra detectados en la revisión: `molinillo` y `selladora al
+    vacio` van a `hogar`; `pistola de masaje` va a `fitness` (antes caía en
+    `manualidades` por la palabra "tejido"); se quitó `tejido` de
+    `manualidades`.
 - Resultado sobre los datos reales: de 305 ofertas aprobadas, 304 caen en
   una categoría clara (antes muchas terminaban con el hashtag del canal o
   genéricos); los 44 pendientes también quedan categorizados.
@@ -2016,7 +2022,8 @@ títulos reales de `data/aprobadas.json` y `data/pendientes_revision.json`.
 televisor, caminadora, monitor, celular con RAM, suéter para perro, gomitas
 de creatina, botines, etiquetadora, crema hidratante, HOT WHEELS, audífonos
 y una tabla de casos mal clasificados (plancha de vapor, inflador, tableta,
-escritorio, herramientas, controlador, auto RC, pistola de pintar).
+escritorio, herramientas, controlador, auto RC, pistola de pintar, pistola
+de masaje, molinillo, selladora al vacío y asiento de entrenamiento).
 `py_compile` OK; suite completa: **166/166 OK**.
 
 **Estado.** Cambio local listo; pendiente de aprobación para push.
