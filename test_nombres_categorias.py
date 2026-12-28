@@ -115,7 +115,9 @@ class CategoriasHashtagsTest(unittest.TestCase):
         )
 
     def test_hashtag_del_canal_queda_con_mayuscula_inicial(self):
-        titulo = "Crema hidratante para piel seca"
+        # Título sin categoría propia: se reusa el hashtag del canal
+        # normalizado con mayúscula inicial.
+        titulo = "Set de regalo sorpresa"
         self.assertEqual(rc.generar_hashtags(titulo, "#ad #salud"), ["#Salud"])
 
     def test_sartenes_son_hogar_cocina_no_tecnologia(self):
@@ -127,6 +129,148 @@ class CategoriasHashtagsTest(unittest.TestCase):
             rc.generar_hashtags(titulo, "#ad #Tecnologia"),
             ["#Hogar", "#Cocina"],
         )
+
+    def test_televisor_es_televisor_no_pcgamer(self):
+        titulo = "Televisor HISENSE 55 pulgadas ULED Uhd4K Smart TV 55U6ESV"
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Tecnologia"),
+            ["#Televisor", "#Tecnologia"],
+        )
+
+    def test_caminadora_con_monitor_es_fitness_no_computo(self):
+        titulo = (
+            "Caminadora eléctrica Walking Pad con control remoto, plataforma "
+            "vibratoria y monitor digital."
+        )
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Tecnologia"),
+            ["#Fitness", "#Salud"],
+        )
+
+    def test_monitor_con_altavoces_sigue_siendo_computo(self):
+        titulo = (
+            "Sceptre E275B-FW180T, monitor de juegos de 27 con 180Hz, "
+            "DisplayPort x2 y HDMI x2, altavoces integrados"
+        )
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Audio"),
+            ["#Tecnologia", "#PCGamer"],
+        )
+
+    def test_celular_con_ram_es_celulares_no_pcgamer(self):
+        titulo = (
+            "Celular Xiaomi Poco F8 Pro con 12 GB de RAM y 256 GB de "
+            "almacenamiento interno."
+        )
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Tecnologia #PCGamer"),
+            ["#Celulares", "#Tecnologia"],
+        )
+
+    def test_sueter_de_navidad_para_perro_es_mascotas_no_hogar(self):
+        titulo = (
+            "Suéter de Navidad Vehomy para perro, diseño de punto con cuello "
+            "alto y estampados navideños."
+        )
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Moda"),
+            ["#Mascotas", "#PetLovers"],
+        )
+
+    def test_gomitas_de_creatina_son_fitness_no_alimentos(self):
+        titulo = (
+            "Gomitas de monohidrato de creatina, 5000 mg, veganas, sin azúcar, "
+            "sabor cereza, 90 unidades."
+        )
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Alimentos"),
+            ["#Fitness", "#Salud"],
+        )
+
+    def test_botines_de_futbol_son_calzado_no_deportes(self):
+        titulo = "Botines de fútbol Under Armour Spotlight Hammer para hombre."
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Deportes"),
+            ["#Zapatillas", "#Moda"],
+        )
+
+    def test_etiquetadora_para_la_escuela_es_oficina_no_hogar(self):
+        titulo = "Etiquetadora NIIMBOT B1 con cinta para hogar y escuela"
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Hogar"),
+            ["#Oficina", "#Productividad"],
+        )
+
+    def test_crema_hidratante_es_belleza_cuidado_personal(self):
+        titulo = "Crema hidratante para piel seca"
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #salud"),
+            ["#Belleza", "#CuidadoPersonal"],
+        )
+
+    def test_juguete_hot_wheels_no_se_va_a_automotriz(self):
+        titulo = "Carro HOT WHEELS Paquete de 20"
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Automotriz #Carros"),
+            ["#Juguetes", "#Niños"],
+        )
+
+    def test_audifonos_son_audio_no_pcgamer(self):
+        titulo = "Audífonos Turtle Beach Recon 70p"
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #PCGamer"),
+            ["#Audio", "#Tecnologia"],
+        )
+
+    def test_casos_reales_mal_clasificados_quedan_en_su_categoria(self):
+        casos = [
+            (
+                "Plancha de vapor portátil para ropa (110V)",
+                "#ad #Tecnologia",
+                ["#Hogar", "#Cocina"],
+            ),
+            (
+                "Inflador de neumáticos portátil de 150 PSI con medidor digital",
+                "#ad #Tecnologia",
+                ["#Herramientas", "#Hogar"],
+            ),
+            (
+                "Tableta Android de 11 pulgadas con 128 GB y teclado",
+                "#ad #Tecnologia",
+                ["#Celulares", "#Tecnologia"],
+            ),
+            (
+                "Escritorio pequeño para computadora de juegos de 48 (122 cm) "
+                "con luces LED",
+                "#ad #Tecnologia",
+                ["#Oficina", "#Productividad"],
+            ),
+            (
+                "Juego de herramientas para el hogar de 58 piezas, kit de mano",
+                "#ad #Hogar",
+                ["#Herramientas", "#Hogar"],
+            ),
+            (
+                "GameSir Nova Lite 2 Controlador Inalámbrico para PC con "
+                "Sticks de Efecto Hall",
+                "#ad #Tecnologia",
+                ["#Gaming", "#Videojuegos"],
+            ),
+            (
+                "Auto de control remoto AsyPlaer 114, velocidad de 30 km/h, "
+                "camión RC todo terreno de 2.4 GHz.",
+                "#ad #Automotriz",
+                ["#Juguetes", "#Niños"],
+            ),
+            (
+                "Pistola para pintar eléctrica Shark600",
+                "#ad #Hogar",
+                ["#Herramientas", "#Hogar"],
+            ),
+        ]
+        for titulo, original, esperado in casos:
+            with self.subTest(titulo=titulo):
+                self.assertEqual(rc.generar_hashtags(titulo, original), esperado)
 
 
 class LimpiarTituloTest(unittest.TestCase):

@@ -1943,4 +1943,80 @@ ollas, sartenes y utensilios de cocina: `sarten`, `sartenes`, `cacerola`,
 **Pruebas.** Nuevo caso en `test_nombres_categorias.py` para las sartenes.
 `py_compile` OK; suite completa: **154/154 OK**.
 
+**Estado.** Cambio local en commit `5ba49a14`; pendiente de aprobación para push.
+
+## 13.32 Revisión de hashtags en varias categorías (28-dic-2026)
+
+**Motivo.** A pedido del dueño, revisar que los hashtags queden bien en varias
+categorías y no solo en las sartenes. Se probó el clasificador contra los
+títulos reales de `data/aprobadas.json` y `data/pendientes_revision.json`.
+
+**Cambio (`revisar_canales.py`).**
+- `_categoria_hashtags()`: normaliza también las palabras clave con
+  `_sin_tildes` (antes "muñeca"/"pañal" nunca coincidían) y da más peso a las
+  frases de varias palabras que a una palabra suelta; así "caminadora...
+  monitor" queda en fitness y no en computo, o "para perro" gana a "abrigo".
+- Categorías corregidas/ampliadas:
+  - `audio`: `altavoces`, `bocina`, `parlante`, `torre de sonido`,
+    `headphones`, `noise cancelling`.
+  - `gaming`: `gamepad`, `hyperx`, `game console`, `controlador de juegos`,
+    `control inalambrico`.
+  - `celulares`: `tableta(s)`, `magsafe`, `cartera magsafe`, `estabilizador`.
+  - `computo`: `mini pc`, `ddr4/ddr5`, `monitor de juegos`, `camara(s)`,
+    `camara digital/accion/deportiva`, `tripode`, `grabadora de voz`,
+    `regleta`, `multitoma`, `protector de sobretensiones`, `microsd`,
+    `marco de fotos digital`, `kindle`.
+  - `seguridad`: `camara de timbre`, `timbre de video`, `tracker`.
+  - `televisores` (nueva): `televisor`, `smart tv`, `roku tv`, `fire tv`.
+  - `hogar`: ollas/sartenes/utensilios, `sandwichera`, `waflera`, `nevera`,
+    `nevecon`, `vajilla`, `cubiertos`, `tabla de cortar`, `contenedor`,
+    `almacenamiento`, `estante`, `alfombra`, `lampara`, `navidad`, `comedor`,
+    `botella`, `termo`, `trapeador`, `aspirador`, `ducha`, `calentador`,
+    `vaporera`, `plancha de ropa/de vapor`, `prensa panini`.
+  - `maquillaje`: `rimel`, `lapiz labial`, `paleta de maquillaje`,
+    `balsamos labiales`; se quitó `rubor` suelto (mandaba una prensa térmica
+    "color rosa rubor" a maquillaje).
+  - `belleza`: `crema hidratante/facial/corporal`, `serum/suero`,
+    `protector solar`, `perfume`/`eau de toilette`, `desodorante`, `shampoo`,
+    `afeitadora`, `recortadora`, `cortadora de pelo`, `rizador`,
+    `plancha alisadora`, `masajeador`, `terapia de luz roja`, etc.
+  - `fitness`: `creatina`, `suplemento`, `vitamina(s)`, `omega 3`,
+    `walking pad`, `caminadora`, `chaleco con peso`, `gomitas de creatina`
+    (gana a "gomitas... sin azúcar" de alimentos).
+  - `deportes`: `boxeo`, `maquina de boxeo`, `tenis de mesa`, `raqueta de
+    tenis`, `natacion`, `voleibol`, `patineta`.
+  - `calzado`: `botines de futbol`, `guayos`, `sandalia`, `tacones`, etc.
+  - `moda`: `boxer(s)`, `calzoncillos`, `sueter`, `cardigan`, `lenceria`,
+    `tankini`, `bandolera`, `anillos`, `joyeria`, `impermeable`.
+  - `mascotas`: solo frases con contexto (`para perro/gato`,
+    `fuente de agua para gatos`, `abrigo para perro`); ya no `gato`/`perro`
+    sueltos ni `niño(s)`/`niña(s)` en juguetes.
+  - `juguetes`: `funko`, `figura de vinilo`, `hot wheels`, `nerf`,
+    `pistolas de burbujas`, `auto/coche rc`, `carro de control remoto`,
+    `disfraz`, `play-doh`, `lego`, `trompo`, `camara infantil`.
+  - `manualidades` (nueva): `cricut`, `prensa termica`, `resina`, `crochet`,
+    `costura`, etc.
+  - `oficina`: `etiquetadora`, `laminadora`, `escuela`, `escritorio pequeño`,
+    `silla ergonomica`, `impresora`, `proyector`.
+  - `herramientas`: `hidrolavadora`, `inflador de neumaticos`, `taladro`,
+    `juego de herramientas`, `detector de metales`, `lavadora a presion`,
+    `pistola para pintar`.
+  - `automotriz`: `alforjas`, `maletero`, `baul`, `carplay`, `android auto`,
+    `pantalla para coche/automovil`, `dash cam`/`camara de tablero`,
+    `casco de motocross`, `llantas`, `aceite de motor`.
+  - `bebes`: `pañal`, `biberon`, `cuna`, `andador`, `monitor de bebe`.
+  - `bebidas` (nueva): `aguardiente`, `cerveza`, `vino`, `licor`, `gaseosa`.
+  - `alimentos`: `lacteo`, `yogur`, `queso`, `cereal`, `galleta`, `cafe`,
+    `salsa`, `enlatado`, etc.
+- Resultado sobre los datos reales: de 305 ofertas aprobadas, 304 caen en
+  una categoría clara (antes muchas terminaban con el hashtag del canal o
+  genéricos); los 44 pendientes también quedan categorizados.
+
+**Pruebas.** Ampliado `test_nombres_categorias.py` con casos reales de
+televisor, caminadora, monitor, celular con RAM, suéter para perro, gomitas
+de creatina, botines, etiquetadora, crema hidratante, HOT WHEELS, audífonos
+y una tabla de casos mal clasificados (plancha de vapor, inflador, tableta,
+escritorio, herramientas, controlador, auto RC, pistola de pintar).
+`py_compile` OK; suite completa: **166/166 OK**.
+
 **Estado.** Cambio local listo; pendiente de aprobación para push.
