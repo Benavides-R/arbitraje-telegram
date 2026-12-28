@@ -2460,9 +2460,15 @@ def reescribir_texto(texto_original, link, titulo_respaldo=None, link_secundario
     # con quote=True el apóstrofe ' se volvía &#x27; y salía literal en el
     # nombre del producto ("Levi&#x27;s", "Women&#x27;s"). El href sí usa
     # quote=True más abajo (ahí un " sí rompería el atributo).
-    lineas = [f"📦 <b>Producto:</b> {html.escape(titulo, quote=False) if titulo else 'Oferta encontrada'}", ""]
+    # Cabecera compacta (28-dic-2026): el título va en negrita sin la
+    # etiqueta "Producto:" y la calificación va como "⭐️ 4.6 (191)" sin
+    # "Calificación:". Los lectores de este formato (Oferta Radar, digest,
+    # estadísticas y edición manual) aceptan también el formato viejo para
+    # los pendientes que ya estaban guardados.
+    titulo_html = html.escape(titulo, quote=False) if titulo else "Oferta encontrada"
+    lineas = [f"📦 <b>{titulo_html}</b>", ""]
     if calificacion:
-        lineas.append(f"⭐️ Calificación: {html.escape(calificacion, quote=False)}")
+        lineas.append(f"⭐️ {html.escape(calificacion, quote=False)}")
     if precio:
         # Amazon: si el canal escribió el precio anterior ("$76.215 COP
         # (original $191.898 COP)"), se muestra al lado para que se vea el

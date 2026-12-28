@@ -51,7 +51,9 @@ def registrar_publicacion(canal, texto=None, con_imagen=None):
 
 
 def _registrar_aprobacion_detalle(canal, texto, con_imagen):
-    titulo = re.search(r"📦 <b>Producto:</b> (.+)", texto)
+    titulo = re.search(
+        r"📦 <b>(?:Producto:</b>\s*)?(.+?)(?:</b>)?\s*$", texto, re.MULTILINE
+    )
     precio = re.search(r"💸 Precio: (.+)", texto)
     categoria = re.search(r"#ad\s+(.+)$", texto, re.MULTILINE)
 

@@ -933,7 +933,7 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 patron, reemplazo, etiqueta = r"💸 Precio: .*", f"💸 Precio: {nuevo_valor}", "Precio"
             elif texto_lower.startswith(("titulo:", "título:", "nombre:")):
                 nuevo_valor = texto_respuesta.split(":", 1)[-1].strip()
-                patron, reemplazo, etiqueta = r"📦 <b>Producto:</b> .*", f"📦 <b>Producto:</b> {nuevo_valor}", "Título"
+                patron, reemplazo, etiqueta = r"📦 <b>(?:Producto:</b> .*|.*</b>)", f"📦 <b>{nuevo_valor}</b>", "Título"
             elif texto_lower.startswith(("cupon:", "cupón:", "codigo:", "código:")):
                 nuevo_valor = texto_respuesta.split(":", 1)[-1].strip()
                 # Acepta uno o varios cupones separados por "+" o ",".
@@ -953,7 +953,7 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 patron, reemplazo, etiqueta = r"⚡ Ver oferta: .*", f"⚡ Ver oferta: {nuevo_valor}", "Link"
             else:
                 nuevo_valor = texto_respuesta
-                patron, reemplazo, etiqueta = r"📦 <b>Producto:</b> .*", f"📦 <b>Producto:</b> {nuevo_valor}", "Título"
+                patron, reemplazo, etiqueta = r"📦 <b>(?:Producto:</b> .*|.*</b>)", f"📦 <b>{nuevo_valor}</b>", "Título"
 
             texto_actualizado, n = re.subn(patron, reemplazo, pendientes[oferta_id_encontrada]["texto"], count=1)
             if n == 0 and reemplazo:
@@ -962,7 +962,7 @@ def revisar_actividad_admin(publicar_func, manual_func=None, marcar_publicado_fu
                 # Si el reemplazo es vacío (quitar el cupón) no hay nada que
                 # agregar: se deja el texto tal cual.
                 texto_actualizado = re.sub(
-                    r"(📦 <b>Producto:</b> .*)",
+                    r"(📦 <b>(?:Producto:</b> .*|.*</b>))",
                     r"\1\n" + reemplazo,
                     pendientes[oferta_id_encontrada]["texto"],
                     count=1,

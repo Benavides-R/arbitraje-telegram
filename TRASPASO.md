@@ -1861,3 +1861,31 @@ viejas, sin repetición cuando ya hay nota de IVA/impuestos/importación).
 `py_compile` OK; suite completa: **137/137 OK**.
 
 **Estado.** Cambio local listo; pendiente de aprobación para push.
+
+## 13.29 Cabecera compacta: título en negrita y calificación corta (28-dic-2026)
+
+**Motivo.** A pedido del dueño (único punto que eligió de la propuesta
+estética): quitar las etiquetas repetidas para que el post se lea más
+rápido. Antes: `📦 <b>Producto:</b> Título` y
+`⭐️ Calificación: 4.6 (191)`. Ahora: `📦 <b>Título</b>` y `⭐️ 4.6 (191)`.
+
+**Cambio.**
+- `revisar_canales.py` → `reescribir_texto()`: arma la cabecera nueva. El
+  título sigue escapado para HTML y en negrita; si no hay título usa
+  `Oferta encontrada` en negrita. La calificación va sola, sin etiqueta.
+- Lectores actualizados para aceptar formato nuevo y viejo (los pendientes
+  ya guardados conservan el formato anterior):
+  - `oferta_radar.py`: `_RE_PRODUCTO` y `_RE_CALIFICACION`.
+  - `digest_whatsapp.py`: `_RE_TITULO`.
+  - `estadisticas.py`: `_registrar_aprobacion_detalle()`.
+  - `aprobaciones.py`: edición manual del título (`titulo: ...` o texto
+    suelto) reemplaza ambos formatos y escribe el nuevo; el fallback para
+    insertar precio/cupón cuando falta la línea también reconoce ambos.
+- No se tocó el link, el precio, las insignias, los cupones, los filtros,
+  `data/`, Supabase, Facebook, cron ni el logo/imagen.
+
+**Pruebas.** Nuevo `test_cabecera_compacta.py` (7 pruebas): cabecera nueva,
+título de respaldo, lectura nueva y vieja en Oferta Radar/digest/estadísticas.
+`py_compile` OK; suite completa: **144/144 OK**.
+
+**Estado.** Cambio local listo; pendiente de aprobación para push.

@@ -32,8 +32,11 @@ COLA_MAX_DIAS = 7  # a los N días una oferta ya no vale la pena reintentar
 
 # Mismo formato que arma reescribir_texto() en revisar_canales.py -- si ese
 # formato cambia algún día, estos patrones hay que actualizarlos junto con él.
-_RE_PRODUCTO = re.compile(r"📦\s*<b>Producto:</b>\s*(.+)")
-_RE_CALIFICACION = re.compile(r"⭐️?\s*Calificación:\s*([\d.,]+)\s*\(([\d.,]+)\)")
+# Acepta el formato nuevo ("📦 <b>Título</b>" / "⭐️ 4.6 (191)") y el viejo
+# ("📦 <b>Producto:</b> Título" / "⭐️ Calificación: 4.6 (191)") para los
+# mensajes que ya estaban guardados en pendientes.
+_RE_PRODUCTO = re.compile(r"📦\s*<b>(?:Producto:</b>\s*)?(.+?)(?:</b>)?\s*$", re.MULTILINE)
+_RE_CALIFICACION = re.compile(r"⭐️?\s*(?:Calificación:\s*)?([\d.,]+)\s*\(([\d.,]+)\)")
 _RE_PRECIO = re.compile(r"💸\s*Precio:\s*([^\n🔻(]+)")
 _RE_CUPON_LINEA = re.compile(r"🏷️?\s*Cupón:[^\n]*")
 _RE_CODIGOS_EN_LINEA = re.compile(r"<code>(.+?)</code>")

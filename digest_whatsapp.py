@@ -43,7 +43,9 @@ BOGOTA = timezone(timedelta(hours=-5))
 CAPTION_MAX_CHARS = 1024
 _TIMEOUT_FOTO = 10
 
-_RE_TITULO = re.compile(r"📦\s*<b>Producto:</b>\s*(.+)")
+# Acepta el formato nuevo ("📦 <b>Título</b>") y el viejo
+# ("📦 <b>Producto:</b> Título") para mensajes pendientes ya guardados.
+_RE_TITULO = re.compile(r"📦\s*<b>(?:Producto:</b>\s*)?(.+?)(?:</b>)?\s*$", re.MULTILINE)
 _RE_PRECIO = re.compile(r"💸\s*Precio:\s*([^\n]+)")
 _RE_PRECIO_BADGE = re.compile(r"💸 Precio: ([^\n🔻(]+)")
 _RE_CUPON = re.compile(r"🏷️\s*Cupón:\s*([^\n]+)")
