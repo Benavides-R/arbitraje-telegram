@@ -2338,7 +2338,14 @@ CATEGORIAS_HASHTAGS = {
                "purificador de aire", "bombillo inteligente",
                "taza", "tazas", "cafe", "cafetera", "manta", "cobija",
                "sabana", "sabanas", "almohada", "edredon", "edredones",
-               "toalla", "cortina", "cortinas", "vajilla"],
+               "toalla", "cortina", "cortinas", "vajilla",
+               # Ollas, sartenes y utensilios de cocina (un juego de
+               # sartenes estaba saliendo con #Tecnologia por caer al
+               # hashtag original del canal).
+               "sarten", "sartenes", "cacerola", "cacerolas", "wok",
+               "cuchillo", "cuchillos", "tabla de picar", "cubiertos",
+               "utensilios de cocina", "bateria de cocina",
+               "plato", "platos", "bowl", "vaso", "vasos"],
               ["#Hogar", "#Cocina"]),
     "maquillaje": (["maquillaje", "labial", "labiales", "pintalabios",
                     "brillo labial", "balsamo labial", "delineador",

@@ -118,6 +118,16 @@ class CategoriasHashtagsTest(unittest.TestCase):
         titulo = "Crema hidratante para piel seca"
         self.assertEqual(rc.generar_hashtags(titulo, "#ad #salud"), ["#Salud"])
 
+    def test_sartenes_son_hogar_cocina_no_tecnologia(self):
+        titulo = (
+            "Juego de 3 sartenes antiadherentes Lunalua, incluye tamaños de "
+            "14 (35.6 cm), 16 (40.6 cm) y 18 (45.7 cm)."
+        )
+        self.assertEqual(
+            rc.generar_hashtags(titulo, "#ad #Tecnologia"),
+            ["#Hogar", "#Cocina"],
+        )
+
 
 class LimpiarTituloTest(unittest.TestCase):
     def test_quita_cupon_al_final_y_separadores_sobrantes(self):

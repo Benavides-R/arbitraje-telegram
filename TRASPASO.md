@@ -1926,4 +1926,21 @@ estrellas.
 `test_nombres_categorias.py`, `test_cupones_bloqueados.py` y
 `test_digest_whatsapp.py`. `py_compile` OK; suite completa: **153/153 OK**.
 
+**Estado.** Subido a `main` (commit `3f6a91fd`).
+
+## 13.31 Sartenes y utensilios de cocina en #Hogar #Cocina (28-dic-2026)
+
+**Motivo.** Una oferta de "Juego de 3 sartenes antiadherentes Lunalua" salió
+con `#ad #Tecnologia`: la palabra "sartén/sartenes" no estaba en la categoría
+de hogar y el bot terminó reusando el hashtag original del canal.
+
+**Cambio (`revisar_canales.py`).** Se agregaron a `hogar` las palabras de
+ollas, sartenes y utensilios de cocina: `sarten`, `sartenes`, `cacerola`,
+`cacerolas`, `wok`, `cuchillo`, `cuchillos`, `tabla de picar`, `cubiertos`,
+`utensilios de cocina`, `bateria de cocina`, `plato`, `platos`, `bowl`,
+`vaso`, `vasos`.
+
+**Pruebas.** Nuevo caso en `test_nombres_categorias.py` para las sartenes.
+`py_compile` OK; suite completa: **154/154 OK**.
+
 **Estado.** Cambio local listo; pendiente de aprobación para push.
