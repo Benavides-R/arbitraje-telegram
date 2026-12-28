@@ -1,4 +1,61 @@
 {
-  "pendientes": [],
+  "pendientes": [
+    {
+      "titulo": "Dr.Melaxin Peel Shot Spray Corporal Exfoliante Ácido Kójico, 200 ml",
+      "precio": "~$127.300 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0FLCP2X8L?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/312K28EXKxL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Producto: Dr.Melaxin Peel Shot Spray Corporal Exfoliante Ácido Kójico, 200 ml\n\n⭐️ Calificación: 4.3 (5.959)\n💸 Precio: ~$127.300 COP\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FLCP2X8L?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$127.300 COP",
+      "tienda": "amazon.",
+      "ts": 1798466462.852703
+    },
+    {
+      "titulo": "Zapatillas Skechers Go Walk Max Effort para hombre.",
+      "precio": "~$209.400 COP (antes $229.400 COP)",
+      "descuento": 9,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0721ZYBFS?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/316aO1+L11L._SL500_.jpg",
+      "puntaje": 9,
+      "texto": "📦 Producto: Zapatillas Skechers Go Walk Max Effort para hombre.\n\n⭐️ Calificación: 4.6 (36.878)\n💸 Precio: ~$209.400 COP (antes $229.400 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0721ZYBFS?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+      "con_logo": true,
+      "precio_badge": "$209.400 COP",
+      "tienda": "amazon.",
+      "ts": 1798466528.4346874
+    },
+    {
+      "titulo": "Sudadera con capucha New Balance para niños, de forro polar de algodón suave y ligero, con bolsillos.",
+      "precio": "~$82.600 COP (antes $88.200 COP)",
+      "descuento": 6,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0D6PSN9GG?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/316CNF3J5gL._SL500_.jpg",
+      "puntaje": 6,
+      "texto": "📦 Producto: Sudadera con capucha New Balance para niños, de forro polar de algodón suave y ligero, con bolsillos.\n\n⭐️ Calificación: 4.5 (274)\n💸 Precio: ~$82.600 COP (antes $88.200 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0D6PSN9GG?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Juguetes #Niños",
+      "con_logo": true,
+      "precio_badge": "$82.600 COP",
+      "tienda": "amazon.",
+      "ts": 1798466595.034864
+    },
+    {
+      "titulo": "Cortinas térmicas 100% opacas de lino rosa, 2 paneles de 84 (213 cm) con forro de bloqueo de luz.",
+      "precio": "~$98.000 COP (antes $134.100 COP)",
+      "descuento": 27,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0GF1F78JJ?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41UcF3P9cBL._SL500_.jpg",
+      "puntaje": 27,
+      "texto": "📦 Producto: Cortinas térmicas 100% opacas de lino rosa, 2 paneles de 84 (213 cm) con forro de bloqueo de luz.\n\n⭐️ Calificación: 4.6 (93)\n💸 Precio: ~$98.000 COP (antes $134.100 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GF1F78JJ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "con_logo": true,
+      "precio_badge": "$98.000 COP",
+      "tienda": "amazon.",
+      "ts": 1798466658.16021
+    }
+  ],
   "ultimo_envio": 1798464794.678281
 }
