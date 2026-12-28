@@ -1,15 +1,4 @@
 {
-  "ElPromoHunter:101003": {
-    "texto": "📦 <b>Producto:</b> 2 estatuas de renos de lujo de latón puro para decoración navideña.\n\n⭐️ Calificación: 5.0 (1)\n💸 Precio: ~$196.700 COP (antes $303.400 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0H74DMXSS?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://m.media-amazon.com/images/I/31xYq6acl4L._SL500_.jpg",
-    "creado": 1798412927.6248293,
-    "texto_original": "🚚¡Envío GRATIS!🚚\n\n📦 Producto: 2 estatuas de renos de lujo de latón puro para decoración navideña.\n\n⭐️ Calificación: 5.0 (1)\n💸 Precio: $146.251 COP (original $292.537 COP)\n🧾 Precio con IVA incluido\n🧾 Precio con IVA: $189.627 COP\n🏷️ Cupón: ¡No necesita!\n🔗 Ver oferta: https://elph.site/jaWCgz\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #hogar",
-    "asin": "B0H74DMXSS",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "cupones": [],
-    "message_id": 36209
-  },
   "ReviuDescuentos:119761": {
     "texto": "📦 <b>Producto:</b> Avidlove Lencería Babydoll Roja de Encaje para Mujer\n\n💸 Precio: ~$51.200 COP\n🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!\n⚡ Ver oferta: https://www.amazon.com/dp/B074131XY7?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
     "url_imagen": "https://m.media-amazon.com/images/I/41b3UxV57+L._SL500_.jpg",
@@ -764,5 +753,18 @@
     "auto_bloqueada": true,
     "cupones": [],
     "message_id": 36354
+  },
+  "ElPromoHunter:101231": {
+    "texto": "📦 <b>Almohada Ortopédica Memory Foam Gel Cervical Viscoelástica, color blanco.</b>\n\n⭐️ Calificación: 4.7 (709)\n💸 Precio: $41.999 COP\n🏷️ Código de cupón: <code>BIENVENIDO</code>\n⚡ Ver oferta: https://www.mercadolibre.com.co/almohada-ortopedica-memory-foam-gel-cervical-viscoelastica-color-blanco/p/MCO65065408?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://http2.mlstatic.com/D_NQ_NP_957223-MLA105504846278_012026-P.webp",
+    "creado": 1798501203.0191627,
+    "texto_original": "🛒 Oferta de Mercado Libre 🛒\n\n📦 Producto: Almohada Ortopédica Memory Foam Gel Cervical Viscoelástica, color blanco.\n\n⭐️ Calificación: 4.7 (709)\n💸 Precio: $41.999 COP (original $79.900 COP)\n🏷️ Cupón: BIENVENIDO\n🔗 Ir a Mercado Libre: https://meli.la/2Cb8eJv\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #hogar",
+    "asin": "MELI:MCO65065408",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": [
+      "BIENVENIDO"
+    ],
+    "message_id": 36356
   }
 }
