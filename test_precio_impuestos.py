@@ -157,9 +157,10 @@ class PrecioTotalTest(unittest.TestCase):
         self.assertEqual(precio, "~$551.600 COP")
         self.assertIn("🚚 Este precio ya incluye envío", texto)
 
-    def test_total_mas_envio_no_quita_impuestos_de_la_insignia(self):
-        # La nota habla del ENVÍO, no de impuestos: si el original sí trae
-        # "e IMPUESTOS INCLUIDOS" en su insignia, se conserva.
+    def test_total_mas_envio_conserva_aviso_de_impuestos_en_linea_aparte(self):
+        # La nota del precio habla del ENVÍO, no de impuestos: si el original
+        # también trae "e IMPUESTOS INCLUIDOS", se conserva el aviso en su
+        # propia línea debajo del precio y la insignia de envío queda limpia.
         original = (
             "🚚¡Envío GRATIS e IMPUESTOS INCLUIDOS!🚚\n\n"
             "📦 Producto: Prueba\n\n"
@@ -169,7 +170,9 @@ class PrecioTotalTest(unittest.TestCase):
         )
         texto, _, _ = rc.reescribir_texto(original, LINK_AMAZON)
         self.assertIn("🚚 Este precio ya incluye envío", texto)
-        self.assertIn("IMPUESTOS INCLUIDOS", texto)
+        self.assertIn("🧾 Este precio ya incluye impuestos", texto)
+        self.assertIn("🚚 ¡Envío GRATIS!", texto)
+        self.assertNotIn("e IMPUESTOS INCLUIDOS", texto)
 
     def test_mensaje_normal_no_lleva_nota(self):
         self.assertIsNone(rc.nota_precio_incluido(MSG_NORMAL))

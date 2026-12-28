@@ -1825,3 +1825,39 @@ taza de mesa; no bloquea productos de tecnología ni bolsos. Suite
 completa: **137/137 OK**.
 
 **Estado.** Cambio local listo; commit y push hechos.
+
+## 13.28 "Impuestos incluidos" en su propia línea, como la nota de IVA (28-dic-2026)
+
+**Motivo.** A pedido del dueño: la coletilla `e IMPUESTOS INCLUIDOS` pegada
+a la insignia de envío se veía fea. Quiere que los impuestos se avisen en
+una línea aparte debajo del precio, igual que la nota de IVA.
+
+**Cambio (`badges.py`, `revisar_canales.py`, pruebas).**
+- `badges.py`: las insignias de envío (`BADGE_ENVIO_PRIME`,
+  `BADGE_ENVIO_ELEGIBLE`, `BADGE_ENVIO_GRATIS`) vuelven a su texto limpio
+  sin `e IMPUESTOS INCLUIDOS`. Las versiones viejas con la coletilla quedan
+  como `*_CON_IMPUESTOS` y en `BADGES_ENVIO_ANTERIORES` solo para que
+  `detectar_envio()` siga reconociendo mensajes viejos guardados.
+- `revisar_canales.py` → `nota_impuestos_por_envio(texto_original)`: si el
+  original menciona impuestos/IVA/importación junto al envío y NO hay ya una
+  nota de precio que lo diga, devuelve la misma nota de siempre
+  (`🧾 Este precio ya incluye impuestos` / `... IVA` / `✈️ ... importación`)
+  usando la palabra que escribió el canal. `extraer_badges()` ya no recibe
+  `impuestos_ya_avisados` ni pega impuestos a la insignia.
+- `reescribir_texto()`: imprime esa nota en su propia línea justo debajo del
+  precio y antes de la insignia de envío, sin repetirla si la nota de precio
+  ya habla de IVA/impuestos/importación. Casillero no la lleva (ahí el
+  impuesto de importación no viene incluido). Si la nota de precio es solo
+  de envío y el original también menciona impuestos, salen las dos líneas.
+
+**Efecto.** Antes: `💸 Precio: ~$36.500 COP` →
+`🚚 ¡Elegible para envío GRATIS e IMPUESTOS INCLUIDOS!`. Ahora:
+`💸 Precio: ~$36.500 COP` → `🧾 Este precio ya incluye impuestos` →
+`🚚 ¡Elegible para envío GRATIS!`.
+
+**Pruebas.** `test_badges.py` y `test_precio_impuestos.py` actualizados
+(insignias limpias, nota en línea aparte, retrocompatibilidad con insignias
+viejas, sin repetición cuando ya hay nota de IVA/impuestos/importación).
+`py_compile` OK; suite completa: **137/137 OK**.
+
+**Estado.** Cambio local listo; pendiente de aprobación para push.
