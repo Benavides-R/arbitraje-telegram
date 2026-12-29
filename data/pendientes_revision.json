@@ -362,19 +362,6 @@
     "cupones": [],
     "message_id": 36361
   },
-  "ElPromoHunter:101234": {
-    "texto": "📦 <b>Lavaplatos moderno en acero inoxidable gris oscuro.</b>\n\n⭐️ Calificación: 4.9 (158)\n💸 Precio: $658.903 COP\n🏷️ Código de cupón: <code>BIENVENIDO</code>\n⚡ Ver oferta: https://www.mercadolibre.com.co/lavaplatos-moderno-en-acero-inoxidable-gris-oscuro/p/MCO61233746?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://http2.mlstatic.com/D_NQ_NP_655856-MLA120900104257_112026-P.webp",
-    "creado": 1798502742.0564654,
-    "texto_original": "🛒 Oferta de Mercado Libre 🛒\n\n📦 Producto: Lavaplatos moderno en acero inoxidable gris oscuro.\n\n⭐️ Calificación: 4.9 (158)\n💸 Precio: $658.903 COP (original $1.100.000 COP)\n🏷️ Cupón: BIENVENIDO\n🔗 Ir a Mercado Libre: https://meli.la/2ujKNDi\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
-    "asin": "MELI:MCO61233746",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "cupones": [
-      "BIENVENIDO"
-    ],
-    "message_id": 36362
-  },
   "ElPromoHunter:101242": {
     "texto": "📦 <b>Saco de boxeo de 120 cm con relleno y un par de guantes.</b>\n\n⭐️ Calificación: 4.6 (34)\n💸 Precio: $135.922 COP\n🏷️ Código de cupón: <code>BIENVENIDO</code>\n⚡ Ver oferta: https://www.mercadolibre.com.co/saco-boxeo-sin-relleno-120-cm-soporte-2-pares-guantes/up/MCOU5922490181?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
     "url_imagen": null,
@@ -604,6 +591,26 @@
     "creado": 1798524387.4165485,
     "texto_original": "🔥¡Oferta Imperdible!🔥📦AMAZON🛒  \n¡25% Off! ✅$20.48 ¡Elegible para ENVÍO GRATIS e IMPUESTOS INCLUIDOS 🇨🇴! \n\nJuego de utensilios de cocina de bambú oscuro, 7 piezas\n\nCompra aquí➡️: https://joylink.io/reviudescuentos/0NznijC\n\n#ad #Amazon #utensilios",
     "asin": "B0FD7G48D4",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": []
+  },
+  "DescuentosTech:56899": {
+    "texto": "📦 <b>Licuadora portátil Turelar 20000 RPM motor potente con 2 vasos viajeros 24oz negra</b>\n\n💸 Precio: ~$123.800 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0H38Z5DF1?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+    "url_imagen": "https://m.media-amazon.com/images/I/515Quikrw2L._SL500_.jpg",
+    "creado": 1798525853.5315347,
+    "texto_original": "#Licuadora ✨Por solo✨ USD$35✅ IVA incluido\n\nLicuadora portátil Turelar 20000 RPM motor potente con 2 vasos viajeros 24oz negra\n\n👉 Ver oferta: https://joylink.io/turelar-portable-smoothie-blender\n\n¿Viste una promo? ¡Compártela aquí! 📩",
+    "asin": "B0H38Z5DF1",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": []
+  },
+  "ReviuDescuentos:119986": {
+    "texto": "📦 <b>Body de mujer de manga larga con cuello alto</b>\n\n💸 Precio: ~$72.300 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B09JJZS7L7?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Amazon #Body",
+    "url_imagen": "https://m.media-amazon.com/images/I/31Qxl+uNUEL._SL500_.jpg",
+    "creado": 1798525978.1164436,
+    "texto_original": "🔥¡Oferta Imperdible!🔥📦AMAZON🛒  \n¡40% Off! ✅$20.45 ¡Elegible para ENVÍO GRATIS e IMPUESTOS INCLUIDOS 🇨🇴! \n\nBody de mujer de manga larga con cuello alto\n\nCompra aquí➡️: https://joylink.io/reviudescuentos/Ssf2fr8\n\n#ad #Amazon #Body",
+    "asin": "B09JJZS7L7",
     "exito_manual": false,
     "auto_bloqueada": true,
     "cupones": []
