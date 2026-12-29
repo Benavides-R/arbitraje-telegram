@@ -1,15 +1,4 @@
 {
-  "ElPromoHunter:101024": {
-    "texto": "📦 <b>Producto:</b> Stanley Quencher H2.0 - Vaso de acero inoxidable de 30 oz con asa, pajilla y tapa FlowState giratoria.\n\n⭐️ Calificación: 4.7 (211.609)\n💸 Precio: ~$95.600 COP (antes $141.200 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DQY65BX6?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-    "url_imagen": "https://m.media-amazon.com/images/I/31QLG6Hhx7L._SL500_.jpg",
-    "creado": 1798418724.2734811,
-    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Stanley Quencher H2.0 - Vaso de acero inoxidable de 30 oz con asa, pajilla y tapa FlowState giratoria.\n\n⭐️ Calificación: 4.7 (211.609)\n💸 Precio: $68.040 COP (original $136.080 COP)\n🧾 Precio con IVA: $92.160 COP\n🏷️ Cupón: ¡No necesita!\n🔗 Ver oferta: https://elph.site/WxZjYg\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #cocina",
-    "asin": "B0DQY65BX6",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "cupones": [],
-    "message_id": 36229
-  },
   "ElPromoHunter:101026": {
     "texto": "📦 <b>Producto:</b> Soporte para tazas de 3 niveles, estación de café, estante acrílico Fitzkor.\n\n⭐️ Calificación: 4.8 (27)\n💸 Precio: ~$70.600 COP (antes $95.300 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FLXM9RNQ?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
     "url_imagen": "https://m.media-amazon.com/images/I/41rMwS2SQcL._SL500_.jpg",
@@ -768,5 +757,18 @@
       "BIENVENIDO"
     ],
     "message_id": 36363
+  },
+  "ElPromoHunter:101257": {
+    "texto": "📦 <b>Notebook Lenovo AMD Ryzen 5, 16 GB de RAM, 512 GB SSD, color gris.</b>\n\n⭐️ Calificación: 4.9 (336)\n💸 Precio: $1.949.900 COP\n🏷️ Código de cupón: <code>BIENVENIDO</code>\n⚡ Ver oferta: https://www.mercadolibre.com.co/notebook-asus-vivobook-16-de-16-con-ryzen-ai-5-512-gb-ssd-y-16-gb-ram-gris/p/MCO79067490?matt_tool=78241955&matt_word=mm20260910150339745\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
+    "url_imagen": null,
+    "creado": 1798506911.2747726,
+    "texto_original": "🛒 Oferta de Mercado Libre 🛒\n\n📦 Producto: Notebook Lenovo AMD Ryzen 5, 16 GB de RAM, 512 GB SSD, color gris.\n\n⭐️ Calificación: 4.9 (336)\n💸 Precio: $1.949.900 COP (original $2.900.000 COP)\n🏷️ Cupón: BIENVENIDO\n🔗 Ir a Mercado Libre: https://meli.la/2neFMeP\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #tecnologia",
+    "asin": "MELI:MCO79067490",
+    "exito_manual": false,
+    "auto_bloqueada": false,
+    "cupones": [
+      "BIENVENIDO"
+    ],
+    "message_id": 36368
   }
 }
