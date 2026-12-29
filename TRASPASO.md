@@ -2027,3 +2027,37 @@ de masaje, molinillo, selladora al vacío y asiento de entrenamiento).
 `py_compile` OK; suite completa: **166/166 OK**.
 
 **Estado.** Cambio local listo; pendiente de aprobación para push.
+
+## 13.33 Armador LOCAL para publicar a mano (29-dic-2026)
+
+**Motivo.** El bot @Descuentos_Col_bot está bloqueado por Telegram (apelación
+enviada el 29-dic-2026). Mientras esperan, el dueño necesita pasar un mensaje
+de canal y recibir todo listo para copiar y pegar (texto con su link de
+afiliado + imagen con precio y logo) sin usar el bot ni publicar solos.
+
+**Cambio (nuevo, no toca el bot).**
+- armar_publicacion.py: reutiliza el pipeline real del bot
+  (revisar_canales.preparar_oferta con oferta Manual:local para saltar
+  bloqueo de duplicados y cupones agotados) y preparar_imagen_con_logo.
+  Genera el texto en formato actual (con tag de Amazon o matt_tool de
+  MercadoLibre), la imagen con badge de precio + logos + redes, y guarda
+  ambos en salida/ (ignorada por git). No envía nada a Telegram, Facebook,
+  Oferta Radar ni Supabase. Neutraliza la escritura de
+  estadisticas._guardar para no ensuciar data/.
+- Modo página local (por defecto): python armar_publicacion.py abre
+  http://127.0.0.1:8765 con un cuadro para pegar el mensaje, botón para
+  copiar el texto y vista previa/descarga de la imagen. También
+  armar_publicacion.bat para doble clic en Windows.
+- Modo consola: --consola (y opcional --texto / --archivo).
+- Avisos en pantalla: para Éxito recuerda que el link de Clickam es manual;
+  si falta imagen o precio lo indica.
+- .gitignore: agrega salida/.
+
+**Pruebas.** Nuevo test_armar_publicacion.py (9 pruebas sin red: precio,
+texto plano con links visibles, guardado de .txt/.jpg, avisos de Éxito y de
+imagen faltante, error sin precio, texto vacío y no escritura en
+data/estadisticas.json). py_compile OK; suite completa: **176/176 OK**.
+Probado en vivo con una oferta real de Amazon: resolvió el link, puso
+tag=benatechs00-20 y generó la imagen con el precio y los logos. También probado el flujo completo en el navegador (botón Armar, copiar y vista previa de imagen).
+
+**Estado.** Cambio local listo; pendiente de aprobación para push.
