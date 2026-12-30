@@ -15,6 +15,7 @@ Se ejecutan con:
 
 import os
 import unittest
+from unittest.mock import patch
 
 # revisar_canales importa aprobaciones/config y exige estas variables al
 # importarse; en producción vienen de los Secrets de GitHub Actions.
@@ -232,6 +233,61 @@ class OfertaRadarNoSeRompeTest(unittest.TestCase):
         # La nota ("Este precio ya incluye importación") no es una insignia de envío.
         self.assertIsNone(datos["shipping"])
         self.assertFalse(datos["isPrime"])
+
+
+class PrecioSinSeparadorMilesTest(unittest.TestCase):
+    """Clubgratis escribe precios enteros en USD sin separador de miles
+    ("💰1123 IVA Incluido"). Antes la regex tomaba solo 3 cifras ("112") y
+    publicó la RTX 5070 de US$1123 en ~$397.000 COP (30-dic-2026)."""
+
+    MSG_CLUBGRATIS_RTX = (
+        "➡️  💰1123 IVA Incluido\n\n"
+        "msi Tarjeta gráfica Gaming RTX 5070 12G Doctor Doom Edition OC\n"
+        "#TarjetaGrafica #Gaming #PC\n"
+        "#ad\n\n\n"
+        " Comprar en Amazon https://joylink.io/clubgratis/flawless-doctor-doom-graphics-card\n\n"
+        "Aportes con @Aclubgrabot"
+    )
+
+    def test_precio_entero_de_4_cifras_no_se_corta(self):
+        # Tasa fija para que la prueba no dependa de la red.
+        with patch.object(rc, "_obtener_tasa_a_cop", return_value=4000):
+            precio = rc.extraer_precio(self.MSG_CLUBGRATIS_RTX, LINK_AMAZON)
+        # 1123 USD x 4000 x 1.037 = 4.658.204 -> redondea a la centena arriba.
+        self.assertEqual(precio, "~$4.658.300 COP")
+
+    def test_precio_decimal_de_4_cifras_no_se_corta(self):
+        # Clubgratis: "💰1399.99" (MacBook Air M5) se leía como 139.
+        texto = "➡️  💰1399.99\n#ad\n\nApple MacBook Air 13 pulgadas M5"
+        with patch.object(rc, "_obtener_tasa_a_cop", return_value=4000):
+            precio = rc.extraer_precio(texto, LINK_AMAZON)
+        # 1399.99 USD x 4000 x 1.037 = 5.807.158,52 -> centena arriba.
+        self.assertEqual(precio, "~$5.807.200 COP")
+
+    def test_precio_con_espacio_como_separador_de_miles(self):
+        # Mensaje real de Clubgratis (22-dic-2026): "💰 117 915".
+        texto = (
+            "➡️ 💰 117 915\n"
+            "🎟️ Cupón: YOREGALO\n\n"
+            "Ventilador de Pedestal Samurai Air Power de 40.64 cm Negro con 3 Velocidades\n\n"
+            "🛒 Comprar en Mercado Libre: https://meli.la/1Wje39C\n\n"
+            "Aportes con @Aclubgrabot"
+        )
+        link_meli = (
+            "https://www.mercadolibre.com.co/ventilador-de-pedestal-samurai-air-power-"
+            "de-4064-cm-negro-con-3-velocidades/p/MCO28324014"
+        )
+        self.assertEqual(
+            rc.extraer_precio(texto, link_meli, sin_colchon=True), "$117.915 COP"
+        )
+
+    def test_total_con_iva_de_varias_cifras_lee_el_monto_completo(self):
+        texto = "Precio con IVA: $112 300 COP\n"
+        self.assertEqual(rc.extraer_precio(texto, LINK_AMAZON), "~$116.500 COP")
+
+    def test_precio_anterior_de_varias_cifras_lee_el_monto_completo(self):
+        texto = "Precio: $900.000 COP (original $1 123 000 COP)"
+        self.assertEqual(rc.extraer_precio_original(texto, LINK_AMAZON), 1164600)
 
 
 if __name__ == "__main__":

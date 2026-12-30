@@ -1426,16 +1426,21 @@ _RE_PRECIO_SUELTO = re.compile(
 # Se prefiere ese monto sobre el precio base y se agrega una nota debajo de
 # la línea de precio (NOTAS_PRECIO_INCLUIDO) para que quede claro que ya trae
 # IVA / importación / envío. Nunca se SUMA nada: el total ya viene del canal.
+# OJO con el monto: \d+ (no \d{1,3}) para leer completos los precios enteros
+# de 4+ cifras escritos SIN separador de miles, y se acepta el espacio como
+# separador (Clubgratis escribe "💰1123 IVA Incluido" y "💰 117 915"). Con
+# \d{1,3} se tomaba solo "112" y la RTX 5070 de US$1123 salió publicada en
+# ~$397.000 COP (30-dic-2026); "117 915" salía como "$117 COP".
 _RE_PRECIO_CON_IVA = re.compile(
     r"(?:precio\s+con\s+iva|precio\s+con\s+impuestos|total\s+con\s+iva|"
     r"total\s+con\s+impuestos|(?:iva|impuestos)\s+incluid[oa]s?\s*:)\s*:?\s*"
-    r"([\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?)",
+    r"([\$💰]\s?\d+(?:[., ]\d{3})*(?:[.,]\d{1,2})?)",
     re.IGNORECASE,
 )
 _RE_PRECIO_TOTAL = re.compile(
     r"(?:total\s*\+?\s*(?:env[ií]o|importaci[oó]n)|env[ií]o\s+incluido|"
     r"total\s+con\s+env[ií]o)\s*:?\s*"
-    r"([\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?)",
+    r"([\$💰]\s?\d+(?:[., ]\d{3})*(?:[.,]\d{1,2})?)",
     re.IGNORECASE,
 )
 
@@ -1535,8 +1540,11 @@ def extraer_precio(texto_original, link, sin_colchon=False):
         if m_unidad and _precio_exacto(link):
             return _convertir_a_cop("$" + m_unidad.group(1), "COP", sin_colchon=True)
         # Primer monto con símbolo que NO sea cupón/mínimo/tope/descuento.
+        # \d+ (no \d{1,3}) para no cortar precios enteros de 4+ cifras sin
+        # separador de miles: "💰1123" (Clubgratis) se leía como "💰112".
+        # El espacio también cuenta como separador de miles ("💰 117 915").
         for candidato in re.finditer(
-            r"[\$💰]\s?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?", texto_original
+            r"[\$💰]\s?\d+(?:[., ]\d{3})*(?:[.,]\d{1,2})?", texto_original
         ):
             # Si la línea entera es una condición de la promo ("Reciba un
             # descuento ... (COP $30.000) sobre una compra mínima..."), el
@@ -1619,7 +1627,7 @@ _RE_PRECIO_ORIGINAL = re.compile(
     # "Antes: $129.900" / "Precio de lista: $129.900" / "~~$129.900~~"
     r"(?:\(\s*original|(?:precio\s+de\s+lista|precio\s+normal|precio\s+anterior|"
     r"antes(?:\s+costaba)?)\s*:?|~~)\s*[\$💰]?\s?"
-    r"(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?)",
+    r"(\d+(?:[., ]\d{3})*(?:[.,]\d{1,2})?)",
     re.IGNORECASE,
 )
 
