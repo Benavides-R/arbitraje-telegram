@@ -1,20 +1,6 @@
 {
   "pendientes": [
     {
-      "titulo": "Honeywell Home RTH9585WF1004 Termostato inteligente Wi-Fi a color",
-      "precio": "~$474.100 COP (antes $637.900 COP)",
-      "descuento": 26,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B075BF6V58?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41HMKAadvlL._SL500_.jpg",
-      "puntaje": 26,
-      "texto": "📦 Honeywell Home RTH9585WF1004 Termostato inteligente Wi-Fi a color\n\n⭐️ Calificación: 4.3 (20.275)\n💸 Precio: ~$474.100 COP (antes $637.900 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Envío GRATIS! | ⚡️¡Oferta Relámpago!\n⚡ Ver oferta: https://www.amazon.com/dp/B075BF6V58?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-      "con_logo": true,
-      "precio_badge": "$474.100 COP",
-      "tienda": "amazon.",
-      "ts": 1798718941.8240337
-    },
-    {
       "titulo": "Sanyun SW208 altavoces activos de estantería con Bluetooth 5.0.",
       "precio": "~$267.100 COP",
       "descuento": null,
@@ -643,6 +629,90 @@
       "precio_badge": "$226.200 COP",
       "tienda": "amazon.",
       "ts": 1798729729.9112334
+    },
+    {
+      "titulo": "Amazon Echo Dot 5.ª Generación con Alexa y Sensor de Temperatura",
+      "precio": "~$234.200 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B09B8MV3F1?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51lUym-OXcL._SL500_.jpg",
+      "puntaje": 10,
+      "texto": "📦 Amazon Echo Dot 5.ª Generación con Alexa y Sensor de Temperatura\n\n💸 Precio: ~$234.200 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B09B8MV3F1?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Seguridad #Tecnologia",
+      "con_logo": true,
+      "precio_badge": "$234.200 COP",
+      "tienda": "amazon.",
+      "ts": 1798731056.046988
+    },
+    {
+      "titulo": "Metallica Master of Puppets Álbum",
+      "precio": "~$32.900 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0757HTJCZ?smid=A2XZ7JICGUQ1CX&tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51I0zpq4CYL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Metallica Master of Puppets Álbum\n\n💸 Precio: ~$32.900 COP\n🅿️ ¡Envío Gratis Con PRIME! | ⚡️¡Oferta Relámpago!\n⚡ Ver oferta: https://www.amazon.com/dp/B0757HTJCZ?smid=A2XZ7JICGUQ1CX&tag=benatechs00-20\n\n🎁 Prueba gratis de Prime (se renueva solo; cancela cuando quieras): https://www.amazon.com/prime?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
+      "con_logo": true,
+      "precio_badge": "$32.900 COP",
+      "tienda": "amazon.",
+      "ts": 1798731118.830298
+    },
+    {
+      "titulo": "Pack de 5 Camisetas Deportivas Dry Fit para Hombre de Secado Rápido",
+      "precio": "~$95.400 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B09B5BQ3YX?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41JQHbd9+rL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Pack de 5 Camisetas Deportivas Dry Fit para Hombre de Secado Rápido\n\n💸 Precio: ~$95.400 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B09B5BQ3YX?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+      "con_logo": true,
+      "precio_badge": "$95.400 COP",
+      "tienda": "amazon.",
+      "ts": 1798731181.0642025
+    },
+    {
+      "titulo": "Juego de Sábanas de Satén Individual de 3 Piezas Gris",
+      "precio": "~$128.600 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B08C7SM3QV?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41IDrKkkwIL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Juego de Sábanas de Satén Individual de 3 Piezas Gris\n\n💸 Precio: ~$128.600 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B08C7SM3QV?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "con_logo": true,
+      "precio_badge": "$128.600 COP",
+      "tienda": "amazon.",
+      "ts": 1798731247.13571
+    },
+    {
+      "titulo": "Comfort Protector de Colchón Queen Impermeable y Silencioso",
+      "precio": "~$96.700 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B074V2VCV2?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41R-LOKVvPL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Comfort Protector de Colchón Queen Impermeable y Silencioso\n\n💸 Precio: ~$96.700 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B074V2VCV2?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "con_logo": true,
+      "precio_badge": "$96.700 COP",
+      "tienda": "amazon.",
+      "ts": 1798731309.647025
+    },
+    {
+      "titulo": "Bolso Térmico para Almuerzo ExtraCharm 2.4 gal con Correa Ajustable Color Negro",
+      "precio": "~$49.500 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B08DQTTFQB?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41HuLR6gNxL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Bolso Térmico para Almuerzo ExtraCharm 2.4 gal con Correa Ajustable Color Negro\n\n💸 Precio: ~$49.500 COP\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B08DQTTFQB?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+      "con_logo": true,
+      "precio_badge": "$49.500 COP",
+      "tienda": "amazon.",
+      "ts": 1798731373.0713665
     }
   ],
   "ultimo_envio": 1798515453.0018134
