@@ -1,6 +1,34 @@
 {
   "pendientes": [
     {
+      "titulo": "Dr.Melaxin Peel Shot Ampolla Exfoliante de Arroz Negro, 2.7 fl oz",
+      "precio": "~$65.800 COP (antes $138.300 COP)",
+      "descuento": 52,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0DJPB7H94?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41oadtrgS9L._SL500_.jpg",
+      "puntaje": 52,
+      "texto": "📦 Dr.Melaxin Peel Shot Ampolla Exfoliante de Arroz Negro, 2.7 fl oz\n\n⭐️ Calificación: 4.4 (10.391)\n💸 Precio: ~$65.800 COP (antes $138.300 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DJPB7H94?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Alimentos #Mercado",
+      "con_logo": true,
+      "precio_badge": "$65.800 COP",
+      "tienda": "amazon.",
+      "ts": 1798679278.1229436
+    },
+    {
+      "titulo": "Juego de edredón Queen color verde.",
+      "precio": "~$99.900 COP (antes $198.600 COP)",
+      "descuento": 50,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0H6MDHJQB?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51D1utyRj9L._SL500_.jpg",
+      "puntaje": 50,
+      "texto": "📦 Juego de edredón Queen color verde.\n\n⭐️ Calificación: 4.9 (21)\n💸 Precio: ~$99.900 COP (antes $198.600 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0H6MDHJQB?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "con_logo": true,
+      "precio_badge": "$99.900 COP",
+      "tienda": "amazon.",
+      "ts": 1798679216.099698
+    },
+    {
       "titulo": "Cortinas 100% opacas de terciopelo gris pardo, 72 (183 cm) de largo, 2 paneles.",
       "precio": "~$89.900 COP (antes $152.500 COP)",
       "descuento": 41,
@@ -69,20 +97,6 @@
       "precio_badge": "$71.200 COP",
       "tienda": "amazon.",
       "ts": 1798674187.0869098
-    },
-    {
-      "titulo": "Cinta de doble cara resistente Nano Doble Stick Tape de 360 pulgadas.",
-      "precio": "~$63.200 COP (antes $78.000 COP)",
-      "descuento": 19,
-      "cupon": "5XEZAXF2",
-      "link": "https://www.amazon.com/dp/B0DNQ14DNC?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/412-hKaoZdL._SL500_.jpg",
-      "puntaje": 24,
-      "texto": "📦 Cinta de doble cara resistente Nano Doble Stick Tape de 360 pulgadas.\n\n⭐️ Calificación: 4.4 (3.641)\n💸 Precio: ~$63.200 COP (antes $78.000 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Código de cupón: 5XEZAXF2\n⚡ Ver oferta: https://www.amazon.com/dp/B0DNQ14DNC?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Ofertas #Descuentos",
-      "con_logo": true,
-      "precio_badge": "$63.200 COP",
-      "tienda": "amazon.",
-      "ts": 1798668539.5481968
     },
     {
       "titulo": "Juego de estantes flotantes para baño con dispensador de jabón de 16 oz, soporte para cepillos de dientes y 2 soportes para Qtip.",
@@ -155,20 +169,6 @@
       "ts": 1798677118.2909806
     },
     {
-      "titulo": "Cargador inalámbrico 3 en 1 de 15 W para MagSafe, ajustable",
-      "precio": "~$114.900 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0H38MQTLL?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41aV6PPjHSL._SL500_.jpg",
-      "puntaje": 10,
-      "texto": "📦 Cargador inalámbrico 3 en 1 de 15 W para MagSafe, ajustable\n\n💸 Precio: ~$114.900 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0H38MQTLL?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Celulares #Tecnologia",
-      "con_logo": true,
-      "precio_badge": "$114.900 COP",
-      "tienda": "amazon.",
-      "ts": 1798668097.1821365
-    },
-    {
       "titulo": "gogtesi Monitor portátil de 15,6 pulgadas para el ordenador portátil Segunda pantalla para portátil, USB-C dual y mini HDMI, soporte de cubierta inteligente",
       "precio": "~$181.100 COP",
       "descuento": null,
@@ -225,18 +225,18 @@
       "ts": 1798677179.9380589
     },
     {
-      "titulo": "Organizador inalámbrico de herramientas para almacenamiento de garaje",
-      "precio": "~$275.700 COP",
+      "titulo": "HTVRONT - Mini máquina de prensa de calor",
+      "precio": "~$102.600 COP",
       "descuento": null,
-      "cupon": "WPM8457O",
-      "link": "https://www.amazon.com/dp/B0H9Y2JMP2?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/51vipowqEvL._SL500_.jpg",
-      "puntaje": 5,
-      "texto": "📦 Organizador inalámbrico de herramientas para almacenamiento de garaje\n\n💸 Precio: ~$275.700 COP\n🏷️ Código de cupón: WPM8457O\n⚡ Ver oferta: https://www.amazon.com/dp/B0H9Y2JMP2?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0B22XRY2P?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41xPBplarkL._SL500_.jpg",
+      "puntaje": 10,
+      "texto": "📦 HTVRONT - Mini máquina de prensa de calor\n\n💸 Precio: ~$102.600 COP\n⚡ Ver oferta: https://www.amazon.com/dp/B0B22XRY2P?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Juguetes #Niños",
       "con_logo": true,
-      "precio_badge": "$275.700 COP",
+      "precio_badge": "$102.600 COP",
       "tienda": "amazon.",
-      "ts": 1798668286.060481
+      "ts": 1798678901.5814326
     },
     {
       "titulo": "Cabezal de ducha de alta presión con 3 modos de pulverización",
@@ -351,6 +351,34 @@
       "ts": 1798677435.159545
     },
     {
+      "titulo": "Trendy Queen Camiseta de manga corta para mujer",
+      "precio": "~$30.200 COP",
+      "descuento": null,
+      "cupon": "JDJ2LPB1",
+      "link": "https://www.amazon.com/dp/B0HNNHNQ5Z?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41Ohrj7XE7L._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Trendy Queen Camiseta de manga corta para mujer\n\n💸 Precio: ~$30.200 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Código de cupón: JDJ2LPB1\n⚡ Ver oferta: https://www.amazon.com/dp/B0HNNHNQ5Z?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+      "con_logo": true,
+      "precio_badge": "$30.200 COP",
+      "tienda": "amazon.",
+      "ts": 1798678964.3672044
+    },
+    {
+      "titulo": "Fisoew Conjuntos de Dos Piezas para Mujer",
+      "precio": "~$122.800 COP",
+      "descuento": null,
+      "cupon": "X1IOKF6V",
+      "link": "https://www.amazon.com/dp/B0HN1QSCGD?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41+Bpf9ZjwL._SL500_.jpg",
+      "puntaje": 5,
+      "texto": "📦 Fisoew Conjuntos de Dos Piezas para Mujer\n\n💸 Precio: ~$122.800 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Envío GRATIS!\n🏷️ Código de cupón: X1IOKF6V\n⚡ Ver oferta: https://www.amazon.com/dp/B0HN1QSCGD?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+      "con_logo": true,
+      "precio_badge": "$122.800 COP",
+      "tienda": "amazon.",
+      "ts": 1798679088.9059227
+    },
+    {
       "titulo": "Placa base Asrock B650M Pro RS para procesadores AMD Socket AM5, compatible con Ryzen 7000/8000/9000, DDR5 hasta 7200+ MHz.",
       "precio": "~$475.900 COP (antes $496.400 COP)",
       "descuento": 4,
@@ -365,74 +393,18 @@
       "ts": 1798672466.0606472
     },
     {
-      "titulo": "Juego de cuchillos de cocina de acero inoxidable, 13 piezas con protectores de hoja",
-      "precio": "~$95.000 COP",
-      "descuento": null,
+      "titulo": "MSI B760 Gaming Plus WiFi, placa base para juegos compatible con procesadores Intel de 12ª/13ª/14ª generación.",
+      "precio": "~$686.000 COP (antes $709.200 COP)",
+      "descuento": 3,
       "cupon": "",
-      "link": "https://www.amazon.com/dp/B0D9B96TBX?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41TYDhehQAL._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Juego de cuchillos de cocina de acero inoxidable, 13 piezas con protectores de hoja\n\n💸 Precio: ~$95.000 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0D9B96TBX?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "link": "https://www.amazon.com/dp/B0C15THTK7?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/91uLE4tvpyL._AC_SX425_.jpg",
+      "puntaje": 3,
+      "texto": "📦 MSI B760 Gaming Plus WiFi, placa base para juegos compatible con procesadores Intel de 12ª/13ª/14ª generación.\n\n⭐️ Calificación: 4.5 (891)\n💸 Precio: ~$686.000 COP (antes $709.200 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0C15THTK7?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
       "con_logo": true,
-      "precio_badge": "$95.000 COP",
+      "precio_badge": "$686.000 COP",
       "tienda": "amazon.",
-      "ts": 1798668158.9161513
-    },
-    {
-      "titulo": "Juego de cuchillos de cocina de 15 piezas con bloque y afilador",
-      "precio": "~$142.500 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0GJYKD6JR?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31ETDPl2n8L._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Juego de cuchillos de cocina de 15 piezas con bloque y afilador\n\n💸 Precio: ~$142.500 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0GJYKD6JR?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$142.500 COP",
-      "tienda": "amazon.",
-      "ts": 1798668221.8012102
-    },
-    {
-      "titulo": "Juego de cuchillos de cocina de 13 piezas con revestimiento cerámico",
-      "precio": "~$94.700 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0DPMWVQX1?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41afgXNF58L._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Juego de cuchillos de cocina de 13 piezas con revestimiento cerámico\n\n💸 Precio: ~$94.700 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DPMWVQX1?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$94.700 COP",
-      "tienda": "amazon.",
-      "ts": 1798668349.9992025
-    },
-    {
-      "titulo": "Set de cuchillos de acero inoxidable, 12 piezas, con protectores de hoja",
-      "precio": "~$94.900 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0DLWN71N9?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/41YY0bl+7SL._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Set de cuchillos de acero inoxidable, 12 piezas, con protectores de hoja\n\n💸 Precio: ~$94.900 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0DLWN71N9?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$94.900 COP",
-      "tienda": "amazon.",
-      "ts": 1798668411.6577203
-    },
-    {
-      "titulo": "Juego de cuchillos de 8 piezas con bloque y mangos ergonómicos",
-      "precio": "~$158.100 COP",
-      "descuento": null,
-      "cupon": "",
-      "link": "https://www.amazon.com/dp/B0FQHTXPLD?tag=benatechs00-20",
-      "foto": "https://m.media-amazon.com/images/I/31BFE8ipYCL._SL500_.jpg",
-      "puntaje": 0,
-      "texto": "📦 Juego de cuchillos de 8 piezas con bloque y mangos ergonómicos\n\n💸 Precio: ~$158.100 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0FQHTXPLD?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
-      "con_logo": true,
-      "precio_badge": "$158.100 COP",
-      "tienda": "amazon.",
-      "ts": 1798668476.4727876
+      "ts": 1798679152.6896555
     },
     {
       "titulo": "Camiseta gráfica PUMA Nations 90S para hombre, negra y verde salvaje",
@@ -1119,6 +1091,34 @@
       "precio_badge": "$39.600 COP",
       "tienda": "amazon.",
       "ts": 1798676391.3890288
+    },
+    {
+      "titulo": "Amazon Basics Bolsas de almacenamiento de alimentos de galón",
+      "precio": "~$39.000 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B093WMWKBP?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/41Eap1btJ1L._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Amazon Basics Bolsas de almacenamiento de alimentos de galón\n\n💸 Precio: ~$39.000 COP\n🧾 Este precio ya incluye impuestos\n🚚 ¡Elegible para envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B093WMWKBP?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Hogar #Cocina",
+      "con_logo": true,
+      "precio_badge": "$39.000 COP",
+      "tienda": "amazon.",
+      "ts": 1798679025.3182468
+    },
+    {
+      "titulo": "Placa base ASUS PRIME B760M-A AX D4, mATX, LGA 1700, compatible con Intel de 12ª y 13ª generación.",
+      "precio": "~$475.900 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0BR8SH6PD?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/51eMTrjDkFL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 Placa base ASUS PRIME B760M-A AX D4, mATX, LGA 1700, compatible con Intel de 12ª y 13ª generación.\n\n⭐️ Calificación: 4.2 (19)\n💸 Precio: ~$475.900 COP\n🧾 Este precio ya incluye IVA\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0BR8SH6PD?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Tecnologia #PCGamer",
+      "con_logo": true,
+      "precio_badge": "$475.900 COP",
+      "tienda": "amazon.",
+      "ts": 1798679342.3370752
     }
   ],
   "ultimo_envio": 1798515453.0018134
