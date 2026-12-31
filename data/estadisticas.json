@@ -2,22 +2,22 @@
   "conteo_por_canal": {},
   "ultimo_reporte": "2026-12-27",
   "imagenes_origen": {
-    "fallo": 1967,
+    "fallo": 1968,
     "navegador": 708,
     "html": 2866,
     "captcha": 5913,
     "navegador_tras_captcha": 499,
     "asin": 917,
-    "api_creators": 20351,
+    "api_creators": 20360,
     "catalogo_exito": 28,
     "meli_vista_previa": 6
   },
   "tiempo_navegador": {
-    "segundos": 31431.5,
-    "intentos": 9046
+    "segundos": 31435.1,
+    "intentos": 9047
   },
   "auto_publicadas": {
-    "ElPromoHunter": 714,
+    "ElPromoHunter": 720,
     "Republicadescuentos": 43,
     "ofertu": 143,
     "Clubgratis": 139,
