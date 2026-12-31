@@ -579,19 +579,6 @@
     "auto_bloqueada": false,
     "cupones": []
   },
-  "ElPromoHunter:101945": {
-    "texto": "📦 <b>PRETTYGARDEN Falda vaquera de verano para mujer, pantalones cortos.</b>\n\n⭐️ Calificación: 4.5 (37)\n💸 Precio: ~$80.300 COP (antes $127.700 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Código de cupón: <code>9CULLVND</code>\n🎟️ En la página: selecciona el cupón del 15%\n⚡ Ver oferta: https://www.amazon.com/dp/B0HD666ZYT?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
-    "url_imagen": "https://m.media-amazon.com/images/I/41a1pmLgt+L._SL500_.jpg",
-    "creado": 1798666368.3997502,
-    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: PRETTYGARDEN Falda vaquera de verano para mujer, pantalones cortos.\n\n⭐️ Calificación: 4.5 (37)\n💸 Precio: $48.048 COP (original $123.064 COP)\n🧾 Precio con IVA: $77.421 COP\n🏷️ Cupón: Seleccionable 15% + 9CULLVND\n🔗 Ver oferta: https://elph.site/FkqVXr\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
-    "asin": "B0HD666ZYT",
-    "exito_manual": false,
-    "auto_bloqueada": true,
-    "cupones": [
-      "Seleccionable 15%",
-      "9CULLVND"
-    ]
-  },
   "ElPromoHunter:101949": {
     "texto": "📦 <b>MSI GeForce RTX 5070 12G Gaming Trio OC + Fuente de Poder 850W MAG A850GL</b>\n\n💸 Precio: ~$5.295.200 COP\n🧾 Este precio ya incluye IVA\n⚡ Ver oferta: https://www.amazon.co.jp/dp/B0FN7BNRB2?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Gaming #Videojuegos",
     "url_imagen": "https://m.media-amazon.com/images/P/B0FN7BNRB2.01._SCLZZZZZZZ_.jpg",
@@ -1023,5 +1010,18 @@
     "exito_manual": false,
     "auto_bloqueada": true,
     "cupones": []
+  },
+  "ElPromoHunter:102020": {
+    "texto": "📦 <b>Ekouaer conjunto de pijama para mujer, lencería sexy con abertura lateral.</b>\n\n⭐️ Calificación: 4.3 (62)\n💸 Precio: ~$40.600 COP (antes $70.900 COP)\n🧾 Este precio ya incluye IVA\n🚚 ¡Elegible para envío GRATIS!\n🏷️ Código de cupón: <code>HLM3B3A1</code>\n🎟️ En la página: selecciona el cupón del 5%\n⚡ Ver oferta: https://www.amazon.com/dp/B0HDC8L1DL?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Moda #Estilo",
+    "url_imagen": "https://m.media-amazon.com/images/I/41PFAvM4LKL._SL500_.jpg",
+    "creado": 1798689697.963456,
+    "texto_original": "🚚¡Elegible para envío GRATIS!🚚\n\n📦 Producto: Ekouaer conjunto de pijama para mujer, lencería sexy con abertura lateral.\n\n⭐️ Calificación: 4.3 (62)\n💸 Precio: $20.560 COP (original $68.353 COP)\n🧾 Precio con IVA: $39.127 COP\n🏷️ Cupón: Seleccionable 5% + HLM3B3A1\n🔗 Ver oferta: https://elph.site/TCvpge\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #moda",
+    "asin": "B0HDC8L1DL",
+    "exito_manual": false,
+    "auto_bloqueada": true,
+    "cupones": [
+      "Seleccionable 5%",
+      "HLM3B3A1"
+    ]
   }
 }
