@@ -4,11 +4,11 @@
   "imagenes_origen": {
     "fallo": 2071,
     "navegador": 711,
-    "html": 2873,
+    "html": 2874,
     "captcha": 5914,
     "navegador_tras_captcha": 499,
     "asin": 918,
-    "api_creators": 20619,
+    "api_creators": 20625,
     "catalogo_exito": 29,
     "meli_vista_previa": 7
   },
@@ -17,7 +17,7 @@
     "intentos": 9155
   },
   "auto_publicadas": {
-    "ElPromoHunter": 866,
+    "ElPromoHunter": 869,
     "Republicadescuentos": 50,
     "ofertu": 259,
     "Clubgratis": 142,
