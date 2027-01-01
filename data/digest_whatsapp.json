@@ -1,4 +1,19 @@
 {
-  "pendientes": [],
+  "pendientes": [
+    {
+      "titulo": "New Balance Tenis unisex 204L, plateado metálico/negro",
+      "precio": "~$277.800 COP",
+      "descuento": null,
+      "cupon": "",
+      "link": "https://www.amazon.com/dp/B0G1CT2823?tag=benatechs00-20",
+      "foto": "https://m.media-amazon.com/images/I/21XRArulrGL._SL500_.jpg",
+      "puntaje": 0,
+      "texto": "📦 New Balance Tenis unisex 204L, plateado metálico/negro\n\n💸 Precio: ~$277.800 COP\n🚚 ¡Envío GRATIS!\n⚡ Ver oferta: https://www.amazon.com/dp/B0G1CT2823?tag=benatechs00-20\n\n⚠️ La oferta puede expirar en cualquier momento.\n#ad #Zapatillas #Moda",
+      "con_logo": true,
+      "precio_badge": "$277.800 COP",
+      "tienda": "amazon.",
+      "ts": 1798812042.067625
+    }
+  ],
   "ultimo_envio": 1798515453.0018134
 }
