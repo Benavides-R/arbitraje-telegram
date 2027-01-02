@@ -5,19 +5,19 @@
     "fallo": 2104,
     "navegador": 714,
     "html": 2884,
-    "captcha": 5922,
+    "captcha": 5923,
     "navegador_tras_captcha": 500,
     "asin": 924,
-    "api_creators": 20695,
+    "api_creators": 20704,
     "catalogo_exito": 29,
     "meli_vista_previa": 10
   },
   "tiempo_navegador": {
-    "segundos": 32041.5,
-    "intentos": 9209
+    "segundos": 32044.8,
+    "intentos": 9210
   },
   "auto_publicadas": {
-    "ElPromoHunter": 955,
+    "ElPromoHunter": 962,
     "Republicadescuentos": 50,
     "ofertu": 259,
     "Clubgratis": 142,
